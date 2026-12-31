@@ -10,11 +10,14 @@ import {
   StatusBar,
   Platform,
   ActivityIndicator,
+  Share,
 } from 'react-native';
 import IconWrapper from '../components/IconWrapper';
+import DetailOptionsMenu, {SHARE_BASE_URL} from '../components/DetailOptionsMenu';
+import ReportModal from '../components/ReportModal';
 import {Colors, Radius} from '../utils/colors';
 import {secondaryFont, fontButton, fontDisplay, fontHeading} from '../utils/fonts';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import * as dishesApi from '../services/dishes';
 import * as supplementsApi from '../services/supplements';
 import * as restaurantsApi from '../services/restaurants';
@@ -30,6 +33,7 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
   route,
   navigation,
 }) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t} = useTranslation();
   const {dishId, restaurantId} = route.params || {};
   const {addItem} = useCart();
@@ -40,6 +44,7 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
   const [selectedExtras, setSelectedExtras] = useState<string[]>([]);
   const [supplements, setSupplements] = useState<supplementsApi.SupplementApi[]>([]);
   const [deliveryFee, setDeliveryFee] = useState<number>(0);
+  const [showReportModal, setShowReportModal] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -117,7 +122,7 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
   if (loading) {
     return (
       <View style={styles.container}>
-        <StatusBar barStyle="light-content" />
+        <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={Colors.primary} />
           <Text style={styles.loadingText}>{t('dishDetails.loading')}</Text>
@@ -128,7 +133,7 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
   if (!dish) {
     return (
       <View style={styles.container}>
-        <StatusBar barStyle="light-content" />
+        <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
         <View style={styles.loadingContainer}>
           <Text style={styles.loadingText}>{t('dishDetails.notFound')}</Text>
         </View>
@@ -136,9 +141,16 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
     );
   }
 
+  const dishRestaurantId = dish.restaurantId ?? restaurantId;
+  const shareDish = () => {
+    const url = dishRestaurantId ? `${SHARE_BASE_URL}/restaurant/${dishRestaurantId}` : SHARE_BASE_URL;
+    const where = dish.restaurantName ? ` — ${dish.restaurantName}` : '';
+    Share.share({message: `${dish.name}${where} sur Namké : ${url}`});
+  };
+
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
       <ScrollView showsVerticalScrollIndicator={false}>
         {/* Image header */}
         <View style={styles.imageContainer}>
@@ -160,6 +172,20 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
               color={isFavorite ? Colors.error : Colors.terracotta}
             />
           </TouchableOpacity>
+          <DetailOptionsMenu
+            buttonStyle={styles.optionsButton}
+            options={[
+              {icon: 'share-outline', label: t('detailOptions.share'), onPress: shareDish},
+              ...(dishRestaurantId
+                ? [{
+                    icon: 'storefront-outline',
+                    label: t('detailOptions.viewRestaurant'),
+                    onPress: () => navigation.navigate('RestaurantDetails', {restaurantId: Number(dishRestaurantId)}),
+                  }]
+                : []),
+              {icon: 'flag-outline', label: t('detailOptions.report'), onPress: () => setShowReportModal(true), destructive: true},
+            ]}
+          />
         </View>
 
         {/* Dish Info */}
@@ -175,6 +201,9 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
               {dish.deliveryTime ?? '—'}
             </Text>
             <Text style={styles.description}>{dish.description}</Text>
+            {dish.weightGrams ? (
+              <Text style={styles.metaLine}>{t('dishDetails.weight', {grams: dish.weightGrams})}</Text>
+            ) : null}
           </View>
 
           {/* Ingredients */}
@@ -199,7 +228,7 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
                 {dish.allergens.map((allergen: string, index: number) => (
                   <View key={index} style={styles.allergenTag}>
                     <IconWrapper name="warning-outline" size={16} color={Colors.error} />
-                    <Text style={styles.allergenText}>{allergen}</Text>
+                    <Text style={styles.allergenText}>{t(`allergens.${allergen}`, allergen)}</Text>
                   </View>
                 ))}
               </View>
@@ -245,7 +274,7 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
       </ScrollView>
 
       {/* Bottom Bar */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, {bottom: tabBarHeight}]}>
         <View style={styles.quantityContainer}>
           <TouchableOpacity
             style={styles.quantityButtonMinus}
@@ -283,6 +312,12 @@ const DishDetailsScreen: React.FC<DishDetailsScreenProps> = ({
           </Text>
         </TouchableOpacity>
       </View>
+      <ReportModal
+        visible={showReportModal}
+        onClose={() => setShowReportModal(false)}
+        restaurantId={dishRestaurantId ? Number(dishRestaurantId) : undefined}
+        title={t('detailOptions.reportDish')}
+      />
     </View>
   );
 };
@@ -298,7 +333,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
   },
   imageContainer: {
@@ -311,7 +346,7 @@ const styles = StyleSheet.create({
   },
   headerOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: Colors.black + '40',
+    backgroundColor: 'transparent',
   },
   backButton: {
     position: 'absolute',
@@ -319,8 +354,19 @@ const styles = StyleSheet.create({
     left: 20,
     width: 48,
     height: 48,
-    borderRadius: Radius.pill,
-    backgroundColor: 'rgba(252,251,245,0.92)',
+    borderRadius: 24,
+    backgroundColor: Colors.white,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  optionsButton: {
+    position: 'absolute',
+    top: 16,
+    right: 76,
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -330,12 +376,16 @@ const styles = StyleSheet.create({
     right: 20,
     width: 48,
     height: 48,
-    borderRadius: Radius.pill,
-    backgroundColor: 'rgba(252,251,245,0.92)',
+    borderRadius: 24,
+    backgroundColor: Colors.white,
     justifyContent: 'center',
     alignItems: 'center',
   },
   content: {
+    marginTop: -28,
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
+    backgroundColor: Colors.background,
     padding: 22,
     paddingBottom: 100,
   },
@@ -350,7 +400,8 @@ const styles = StyleSheet.create({
   },
   name: {
     flex: 1,
-    fontSize: 28,
+    fontSize: 32,
+    lineHeight: 38,
     color: Colors.text,
     fontFamily: fontDisplay,
   },
@@ -360,14 +411,14 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   metaLine: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.textLight,
   },
   description: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
-    lineHeight: 24,
+    lineHeight: 25,
     fontFamily: secondaryFont,
     marginTop: 2,
   },
@@ -393,7 +444,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   ingredientText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -404,7 +455,7 @@ const styles = StyleSheet.create({
   allergenTag: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.error + '1A',
+    backgroundColor: Colors.blush,
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: Radius.pill,
@@ -412,22 +463,21 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   allergenText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.error,
     marginLeft: 6,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   extraItem: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.surface,
     padding: 16,
     borderRadius: Radius.md,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: Colors.surface,
   },
   extraItemSelected: {
     borderColor: Colors.darkGreen,
@@ -454,12 +504,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.darkGreen,
   },
   extraItemText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
   extraItemPrice: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     fontFamily: fontHeading,
   },
@@ -470,10 +520,8 @@ const styles = StyleSheet.create({
     right: 0,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.background,
+    backgroundColor: Colors.white,
     padding: 16,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
   },
   quantityContainer: {
     flexDirection: 'row',
@@ -500,7 +548,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   quantity: {
-    fontSize: 18,
+    fontSize: 19,
     color: Colors.text,
     marginHorizontal: 16,
     minWidth: 24,
@@ -518,7 +566,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   addToCartText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.white,
     fontFamily: fontButton,
   },

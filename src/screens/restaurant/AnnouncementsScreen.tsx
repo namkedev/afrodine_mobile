@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import { Colors } from '../../utils/colors';
-import { secondaryFont } from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import { getManagementAnnouncements, type ManagementAnnouncement } from '../../services/restaurantManagement';
 
 const LOCALE_MAP: Record<string, string> = { fr: 'fr-FR', en: 'en-GB', de: 'de-DE' };
@@ -141,10 +141,10 @@ const styles = StyleSheet.create({
   tabBtn: {
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 999,
+    borderRadius: 16,
     overflow: 'hidden',
     fontFamily: secondaryFont,
-    fontSize: 13,
+    fontSize: 14,
   },
   tabBtnActive: {
     backgroundColor: Colors.darkGreen,
@@ -163,10 +163,8 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   card: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 14,
     marginBottom: 12,
   },
@@ -182,25 +180,24 @@ const styles = StyleSheet.create({
   },
   title: {
     flex: 1,
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginRight: 8,
+    fontFamily: fontButton,
   },
   badge: {
     backgroundColor: '#f59e0b',
-    borderRadius: 999,
+    borderRadius: 16,
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
   badgeText: {
     color: Colors.white,
-    fontSize: 10,
-    fontWeight: '700',
+    fontSize: 11,
+    fontFamily: fontButton,
   },
   contentText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
     marginBottom: 8,
@@ -211,13 +208,13 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   metaText: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   expiryText: {
     marginTop: 4,
-    fontSize: 12,
+    fontSize: 13,
     color: '#a16207',
     fontFamily: secondaryFont,
   },

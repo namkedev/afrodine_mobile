@@ -11,7 +11,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 
 export interface FilterDropdownOption<T = string | number | undefined> {
   value: T;
@@ -115,26 +115,23 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   label: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
     color: Colors.textLight,
     marginBottom: 4,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.gray[200],
-    borderRadius: 10,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingVertical: 10,
     paddingHorizontal: 12,
     minHeight: 44,
   },
   triggerText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     flex: 1,
     fontFamily: secondaryFont,
@@ -161,10 +158,9 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.gray[100],
   },
   modalTitle: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 19,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionList: {
     maxHeight: 320,
@@ -182,13 +178,13 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gray[50],
   },
   optionText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
   optionTextActive: {
-    fontWeight: '600',
     color: Colors.primary,
+    fontFamily: fontButton,
   },
 });
 

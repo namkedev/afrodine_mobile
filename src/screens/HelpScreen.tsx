@@ -64,10 +64,10 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 20,
+    lineHeight: 21,
     marginBottom: 22,
   },
   contactRow: {
@@ -77,32 +77,31 @@ const styles = StyleSheet.create({
   },
   contactCard: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 16,
     gap: 4,
   },
   contactLabel: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     color: Colors.textLight,
     marginTop: 6,
   },
   contactValue: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.text,
   },
   sectionTitle: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     letterSpacing: 0.7,
-    textTransform: 'uppercase',
-    color: 'rgba(5,16,4,0.58)',
+    color: 'rgba(11,31,20,0.58)',
     marginBottom: 10,
   },
   faqList: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 4,
   },
@@ -114,15 +113,15 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   faqQuestion: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   faqAnswer: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 20,
+    lineHeight: 21,
   },
 });
 

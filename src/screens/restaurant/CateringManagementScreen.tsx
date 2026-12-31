@@ -12,8 +12,8 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
-import {Colors} from '../../utils/colors';
-import {fontSub, secondaryFont} from '../../utils/fonts';
+import {Colors, Radius} from '../../utils/colors';
+import {fontSub, secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {
   getManagementCateringServices,
   deleteManagementCateringService,
@@ -156,21 +156,21 @@ const CateringManagementScreen = ({navigation}: any) => {
         navigation={navigation}
         title={t('restaurantCateringManagement.title')}
         showBackButton
-        onBackPress={() => navigation.goBack()}
-      />
+        onBackPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.addButton}
+          onPress={() => navigation.navigate('CateringOfferDetail', {serviceId: undefined})}
+          activeOpacity={0.8}>
+          <IconWrapper name="add-outline" size={20} color={Colors.text} />
+          <Text style={styles.addButtonText}>{t('restaurantCateringManagement.newOffer')}</Text>
+        </TouchableOpacity>
+      </TopBar>
       <ScrollView
         style={styles.content}
         contentContainerStyle={styles.contentContainer}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[Colors.darkGreen]} />
         }>
-        <TouchableOpacity
-          style={styles.addButton}
-          onPress={() => navigation.navigate('CateringOfferDetail', {serviceId: undefined})}
-          activeOpacity={0.8}>
-          <IconWrapper name="add-outline" size={20} color={Colors.white} />
-          <Text style={styles.addButtonText}>{t('restaurantCateringManagement.newOffer')}</Text>
-        </TouchableOpacity>
 
         {services.length === 0 ? (
           <View style={styles.empty}>
@@ -431,49 +431,45 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
-    backgroundColor: Colors.darkGreen,
-    paddingVertical: 14,
-    borderRadius: 12,
-    marginBottom: 20,
+    gap: 8,
+    minHeight: 52,
+    backgroundColor: Colors.mustard,
+    paddingHorizontal: 20,
+    borderRadius: Radius.pill,
   },
   addButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: Colors.white,
-    fontFamily: secondaryFont,
+    fontSize: 17,
+    color: Colors.text,
+    fontFamily: fontButton,
   },
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   cardBody: {
     flex: 1,
     marginRight: 12,
   },
   cardName: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   cardType: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     marginTop: 4,
     fontFamily: secondaryFont,
   },
   cardDesc: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginTop: 6,
-    lineHeight: 18,
+    lineHeight: 19,
     fontFamily: secondaryFont,
   },
   cardMeta: {
@@ -487,26 +483,25 @@ const styles = StyleSheet.create({
     flexShrink: 1,
   },
   cardPriceLabel: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   cardPriceValue: {
     fontSize: 22,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   cardGuests: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   inactiveBadge: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.error,
     marginTop: 4,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   cardActions: {
     flexDirection: 'row',
@@ -519,14 +514,13 @@ const styles = StyleSheet.create({
     paddingVertical: 48,
   },
   emptyTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.darkGreen,
     marginTop: 16,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptyText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginTop: 8,
     textAlign: 'center',
@@ -543,20 +537,17 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptyBookings: {
     paddingVertical: 24,
     alignItems: 'center',
   },
   tableWrap: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     overflow: 'hidden',
   },
   tableHeaderRow: {
@@ -569,8 +560,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   tableHeadCell: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: fontSub,
   },
@@ -604,7 +594,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   tableCell: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -612,15 +602,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   tableCellAmount: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
     color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   tableCellStatusWrap: {
     justifyContent: 'center',
   },
   tableRowMeta: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
     paddingHorizontal: 12,
@@ -642,10 +632,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.error + '20',
   },
   bookingStatusText: {
-    fontSize: 11,
-    fontWeight: '600',
+    fontSize: 12,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   bookingStatusTextConfirmed: {
     color: Colors.darkGreen,
@@ -659,22 +648,19 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gray[50],
   },
   detailTitle: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginTop: 10,
+    fontFamily: fontButton,
   },
   detailLabel: {
-    fontSize: 11,
-    fontWeight: '600',
-    textTransform: 'uppercase',
+    fontSize: 12,
     color: Colors.textLight,
     fontFamily: fontSub,
     marginTop: 10,
   },
   detailLine: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.text,
     fontFamily: secondaryFont,
     marginTop: 2,
@@ -689,26 +675,24 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 999,
+    borderRadius: 16,
   },
   actionPrimaryText: {
     color: Colors.white,
-    fontWeight: '600',
-    fontSize: 13,
-    fontFamily: secondaryFont,
+    fontSize: 14,
+    fontFamily: fontButton,
   },
   actionDanger: {
     borderWidth: 1,
     borderColor: Colors.error,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 999,
+    borderRadius: 16,
   },
   actionDangerText: {
     color: Colors.error,
-    fontWeight: '600',
-    fontSize: 13,
-    fontFamily: secondaryFont,
+    fontSize: 14,
+    fontFamily: fontButton,
   },
 });
 

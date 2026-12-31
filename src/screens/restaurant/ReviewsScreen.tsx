@@ -14,7 +14,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {getManagementReviews, replyToReview, type ManagementReview} from '../../services/restaurantManagement';
 
@@ -187,24 +187,22 @@ const styles = StyleSheet.create({
     paddingVertical: 48,
   },
   emptyTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 19,
     color: Colors.text,
     marginTop: 16,
+    fontFamily: fontButton,
   },
   emptyText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginTop: 8,
     textAlign: 'center',
   },
   card: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   cardHeader: {
     flexDirection: 'row',
@@ -218,21 +216,20 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   ratingText: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   clientName: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   comment: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
-    lineHeight: 20,
+    lineHeight: 21,
   },
   replyBlock: {
     marginTop: 12,
@@ -241,13 +238,13 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.border,
   },
   replyLabel: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
     color: Colors.textLight,
     marginBottom: 4,
+    fontFamily: fontButton,
   },
   replyText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -259,10 +256,9 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   replyPromptText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 14,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   replyForm: {
     marginTop: 12,
@@ -273,9 +269,9 @@ const styles = StyleSheet.create({
   replyInput: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     padding: 12,
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
     minHeight: 70,
@@ -290,19 +286,18 @@ const styles = StyleSheet.create({
   replyCancelBtn: {
     paddingVertical: 10,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.gray[100],
   },
   replyCancelText: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   replySubmitBtn: {
     paddingVertical: 10,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.darkGreen,
     minWidth: 84,
     alignItems: 'center',
@@ -311,10 +306,9 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   replySubmitText: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

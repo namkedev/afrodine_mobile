@@ -57,13 +57,13 @@ const LoginScreen = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="dark-content" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Image source={require('../assets/namke-logo-header.png')} style={styles.brandLogo} resizeMode="contain" />
+          <Image source={require('../assets/refonte/logo-vert.png')} style={styles.brandLogo} resizeMode="contain" />
           <Text style={styles.eyebrow}>{t('login.eyebrow')}</Text>
           <Text style={styles.title}>{t('login.title')}</Text>
           <Text style={styles.subtitle}>{t('login.subtitle')}</Text>
@@ -106,6 +106,12 @@ const LoginScreen = () => {
               autoCapitalize="none"
             />
           </View>
+
+          <TouchableOpacity
+            style={styles.forgotButton}
+            onPress={() => (navigation as any).navigate('ForgotPassword', {email: email.trim()})}>
+            <Text style={styles.forgotText}>{t('login.forgotPassword')}</Text>
+          </TouchableOpacity>
 
           <TouchableOpacity
             style={[styles.button, loading && styles.buttonDisabled]}
@@ -166,10 +172,9 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   eyebrow: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontHeading,
     letterSpacing: 1,
-    textTransform: 'uppercase',
     color: Colors.terracotta,
     marginBottom: 8,
   },
@@ -181,10 +186,10 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 22,
+    lineHeight: 23,
   },
   form: {
     width: '100%',
@@ -203,9 +208,21 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontUI,
     color: Colors.text,
+  },
+  forgotButton: {
+    alignSelf: 'flex-end',
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    marginTop: -6,
+    marginBottom: 10,
+  },
+  forgotText: {
+    color: Colors.primary,
+    fontSize: 15,
+    fontFamily: fontHeading,
   },
   button: {
     backgroundColor: Colors.primary,
@@ -221,7 +238,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: Colors.white,
-    fontSize: 16.5,
+    fontSize: 17.5,
     fontFamily: fontButton,
   },
   googleButton: {
@@ -238,7 +255,7 @@ const styles = StyleSheet.create({
   },
   googleButtonText: {
     color: Colors.text,
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontButton,
   },
   footer: {
@@ -248,13 +265,13 @@ const styles = StyleSheet.create({
   },
   footerText: {
     color: Colors.textLight,
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: fontUI,
   },
   footerLink: {
     color: Colors.primary,
     fontFamily: fontHeading,
-    fontSize: 14,
+    fontSize: 15,
   },
   guestButton: {
     padding: 12,
@@ -262,7 +279,7 @@ const styles = StyleSheet.create({
   },
   guestButtonText: {
     color: Colors.primary,
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: fontHeading,
   },
 });

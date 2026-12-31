@@ -5,7 +5,7 @@ import {Colors} from '../utils/colors';
 const SplashScreen = () => {
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.primary} />
+      <StatusBar barStyle="light-content" />
       <Image
         source={require('../assets/namke-logo-splash.png')}
         style={styles.splashLogo}

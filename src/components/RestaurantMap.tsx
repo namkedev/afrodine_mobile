@@ -3,6 +3,7 @@ import {View, Text, StyleSheet, TouchableOpacity, Linking, Platform} from 'react
 import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import {Colors} from '../utils/colors';
+import {fontButton} from '../utils/fonts';
 import {mergeAddressLines} from '../utils/address';
 
 // react-native-webview n'a pas de variante web — chargé uniquement sur Android/iOS
@@ -62,7 +63,7 @@ const styles = StyleSheet.create({
   },
   mapWrapper: {
     height: 220,
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: Colors.gray[200],
@@ -72,7 +73,7 @@ const styles = StyleSheet.create({
   },
   mapFallback: {
     height: 160,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: Colors.gray[100],
     alignItems: 'center',
     justifyContent: 'center',
@@ -80,21 +81,21 @@ const styles = StyleSheet.create({
   mapFallbackText: {
     marginTop: 8,
     color: Colors.textLight,
-    fontSize: 14,
+    fontSize: 15,
   },
   directionsButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: Colors.primary,
-    borderRadius: 10,
+    borderRadius: 16,
     height: 44,
     marginTop: 12,
   },
   directionsButtonText: {
     color: Colors.white,
-    fontWeight: '600',
     marginLeft: 8,
+    fontFamily: fontButton,
   },
 });
 

@@ -17,7 +17,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
   createManagementGroceryProduct,
@@ -306,29 +306,25 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
     color: Colors.darkGreen,
     marginTop: 20,
     marginBottom: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -338,11 +334,9 @@ const styles = StyleSheet.create({
   },
   imagePicker: {
     height: 140,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderRadius: 16,
     borderStyle: 'dashed',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -352,7 +346,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   imagePickerText: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginTop: 8,
     fontFamily: secondaryFont,
@@ -362,16 +356,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.gray[100],
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     marginBottom: 16,
   },
   toggleLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   unitGrid: {
     flexDirection: 'row',
@@ -382,7 +375,7 @@ const styles = StyleSheet.create({
   optionBtn: {
     paddingVertical: 10,
     paddingHorizontal: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -392,10 +385,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.olive + '30',
   },
   optionBtnText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 14,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionBtnTextActive: {
     color: Colors.darkGreen,
@@ -403,7 +395,7 @@ const styles = StyleSheet.create({
   submitBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -412,9 +404,8 @@ const styles = StyleSheet.create({
   },
   submitBtnText: {
     color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
 });
 

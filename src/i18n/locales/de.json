@@ -25,7 +25,20 @@
     "continueAsGuest": "Ohne Konto fortfahren",
     "errorTitle": "Fehler",
     "fillAllFields": "Bitte füllen Sie alle Felder aus",
-    "loginErrorTitle": "Anmeldefehler"
+    "loginErrorTitle": "Anmeldefehler",
+    "forgotPassword": "Passwort vergessen?"
+  },
+  "forgotPassword": {
+    "title": "Passwort vergessen",
+    "subtitle": "Gib die E-Mail-Adresse deines Kontos ein – wir schicken dir einen Link, um ein neues Passwort festzulegen.",
+    "submit": "Link senden",
+    "sending": "Wird gesendet...",
+    "sentTitle": "Prüfe deine E-Mails",
+    "sentMessage": "Falls ein Konto für {{email}} existiert, erhältst du einen Link zum Zurücksetzen. Öffne ihn, lege ein neues Passwort fest und melde dich dann wieder an.",
+    "backToLogin": "Zurück zur Anmeldung",
+    "errorTitle": "Fehler",
+    "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "sendFailed": "Der Link konnte gerade nicht gesendet werden."
   },
   "orderHistory": {
     "status": {
@@ -200,7 +213,18 @@
     "title": "Essen wie zu Hause",
     "subtitle": "Afrikanische Gerichte, morgens von Nachbarn in Neukölln, Kreuzberg und Wedding zubereitet.",
     "start": "Loslegen",
-    "alreadyHaveAccount": "Ich habe bereits ein Konto"
+    "alreadyHaveAccount": "Ich habe bereits ein Konto",
+    "next": "Weiter",
+    "slide2Title": "Küchen aus deinem Kiez",
+    "slide2Subtitle": "Entdecke Restaurants in deiner Nähe, ihre Tagesgerichte, Bewertungen und Öffnungszeiten.",
+    "slide3Title": "Bestellen mit wenigen Klicks",
+    "slide3Subtitle": "Online bezahlen, Bestellung bis zur Haustür verfolgen und Catering für deine Events buchen."
+  },
+  "detailOptions": {
+    "share": "Teilen",
+    "report": "Melden",
+    "viewRestaurant": "Restaurant ansehen",
+    "reportDish": "Dieses Gericht melden"
   },
   "terms": {
     "title": "Nutzungsbedingungen",
@@ -335,7 +359,9 @@
     "addressPlaceholder": "Straße, Postleitzahl, Stadt…",
     "birthDate": "Geburtsdatum (optional)",
     "birthDatePlaceholder": "JJJJ-MM-TT",
-    "saveChanges": "Änderungen speichern"
+    "saveChanges": "Änderungen speichern",
+    "changePhoto": "Foto ändern",
+    "photoUploadError": "Das Foto konnte nicht hochgeladen werden."
   },
   "profile": {
     "errorTitle": "Fehler",
@@ -574,7 +600,10 @@
     "promoBadge": "PROMO",
     "add": "Hinzufügen",
     "trending": "Im Trend",
-    "recommendedForYou": "Für Sie empfohlen"
+    "recommendedForYou": "Für Sie empfohlen",
+    "groceryShops": "Lebensmittelläden",
+    "groceryShopsSoonTitle": "Bald gibt es Lebensmittelläden",
+    "groceryShopsSoonText": "Afrikanische Lebensmittelläden aus deinem Kiez kommen bald zu Namké."
   },
   "dishDetails": {
     "loading": "Wird geladen...",
@@ -583,7 +612,8 @@
     "allergens": "Allergene",
     "sideDishes": "Beilagen",
     "addToCartPrice": "Hinzufügen · {{price}} €",
-    "plusDeliveryFee": "(+ {{fee}} € Lieferung)"
+    "plusDeliveryFee": "(+ {{fee}} € Lieferung)",
+    "weight": "Gewicht: ca. {{grams}} g"
   },
   "cart": {
     "requiredFieldTitle": "Pflichtfeld",
@@ -682,7 +712,8 @@
     "loginToSeeBalance": "Melden Sie sich an, um Ihren Punktestand zu sehen.",
     "restaurantImages": "Bilder des Restaurants",
     "viewCart_one": "Warenkorb ansehen · {{count}} Artikel",
-    "viewCart_other": "Warenkorb ansehen · {{count}} Artikel"
+    "viewCart_other": "Warenkorb ansehen · {{count}} Artikel",
+    "notTakingOrders": "Dieser Anbieter nimmt gerade keine Bestellungen an."
   },
   "promoBanner": {
     "defaultSubtitle": "Auf Ihre erste\nBestellung",
@@ -912,6 +943,9 @@
     "equipmentFeeLabel": "Ausstattungsgebühr (€)"
   },
   "restaurantDashboard": {
+    "earnedToday": "heute eingenommen",
+    "pendingOrders": "Offene Bestellungen: {{count}}",
+    "viewOrders": "Bestellungen ansehen",
     "title": "Übersicht",
     "dayLabels": [
       "So",
@@ -987,7 +1021,13 @@
     "amountToWithdraw": "Auszuzahlender Betrag (€)",
     "balance": "Guthaben: {{amount}} €",
     "cancel": "Abbrechen",
-    "confirm": "Bestätigen"
+    "confirm": "Bestätigen",
+    "shopOpen": "Shop geöffnet",
+    "shopClosed": "Shop geschlossen",
+    "shopOpenHint": "Kunden können bestellen. Schließen Sie, wenn Sie überlastet sind oder sich verspäten.",
+    "shopClosedHint": "Keine neuen Bestellungen möglich.",
+    "shopToggleError": "Der Shop-Status konnte nicht geändert werden.",
+    "kycPending": "Ihr Shop ist noch nicht sichtbar: Laden Sie Ihren Gewerbeschein und Ihr Gesundheitszeugnis auf der namke-Website hoch und warten Sie auf die Freigabe durch das Team."
   },
   "restaurantEmployeeForm": {
     "roles": {
@@ -1106,7 +1146,24 @@
       "cancelled": "Storniert"
     },
     "groceryTitle": "Lebensmittel-Bestellungen",
-    "noGroceryOrders": "Noch keine Produktbestellungen."
+    "noGroceryOrders": "Noch keine Produktbestellungen.",
+    "tabs": {
+      "todo": "Zu bearbeiten",
+      "inProgress": "In Arbeit",
+      "ready": "Fertig",
+      "done": "Abgeschlossen"
+    },
+    "actions": {
+      "accept": "Annehmen",
+      "startPreparing": "Zubereitung starten",
+      "markReady": "Als fertig markieren",
+      "markDelivered": "Als geliefert markieren"
+    },
+    "moreItems_one": "+ {{count}} weiterer",
+    "moreItems_other": "+ {{count}} weitere",
+    "deliveredConfirmTitle": "Bestellung geliefert?",
+    "deliveredConfirmMessage": "Die Bestellung wird als geliefert markiert und der Betrag dem Restaurant gutgeschrieben.",
+    "noOrdersInTab": "Hier ist gerade nichts."
   },
   "restaurantProfile": {
     "title": "Restaurantprofil",
@@ -1138,7 +1195,18 @@
     "savedTitle": "Profil gespeichert",
     "savedMessage": "Die Änderungen wurden erfolgreich gespeichert.",
     "errorTitle": "Fehler",
-    "errorMessage": "Profil konnte nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    "errorMessage": "Profil konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "photos": "Fotos",
+    "logo": "Logo",
+    "banner": "Banner",
+    "mainPhoto": "Hauptfoto",
+    "gallery": "Fotos des Lokals",
+    "addPhoto": "Hinzufügen",
+    "uploadError": "Das Foto konnte nicht hochgeladen werden.",
+    "deletePhotoTitle": "Foto löschen?",
+    "deletePhotoMessage": "Es ist dann auf Ihrer Seite nicht mehr sichtbar.",
+    "delete": "Löschen",
+    "cancel": "Abbrechen"
   },
   "restaurantReviews": {
     "title": "Bewertungen",
@@ -1367,7 +1435,8 @@
     "newDish": "Neues Gericht",
     "dishNamePlaceholder": "Name des Gerichts *",
     "description": "Beschreibung",
-    "pricePlaceholder": "Preis (€) *",
+    "pricePlaceholder": "Sie erhalten (€) *",
+    "clientPriceHint": "Kundenpreis: {{price}} € (inkl. {{rate}} % Provision: {{commission}} €)",
     "dishPhoto": "Foto des Gerichts (URL oder Upload)",
     "imageUrlOptional": "Bild-URL (optional)",
     "uploading": "Wird hochgeladen...",
@@ -1405,6 +1474,47 @@
     "addToMenu": "Zu einem Menü hinzufügen",
     "noMenuCreateFirst": "Kein Menü. Erstellen Sie zuerst ein Menü.",
     "dishAddedToMenu": "Gericht zum Menü „{{name}}“ hinzugefügt.",
-    "addToMenuError": "Zum Menü hinzufügen nicht möglich."
+    "addToMenuError": "Zum Menü hinzufügen nicht möglich.",
+    "tabs": {
+      "dishes": "Gerichte",
+      "menus": "Menüs",
+      "supplements": "Extras"
+    },
+    "noDishes": "Noch keine Gerichte. Tippen Sie auf +, um eines anzulegen.",
+    "noMenus": "Noch keine Menüs. Tippen Sie auf +, um eines anzulegen.",
+    "noSupplements": "Noch keine Extras. Tippen Sie auf +, um eines anzulegen.",
+    "noResults": "Keine Ergebnisse.",
+    "dishCount_one": "{{count}} Gericht",
+    "dishCount_other": "{{count}} Gerichte",
+    "menuEmpty": "Keine Gerichte in diesem Menü. Fügen Sie welche im Tab Gerichte hinzu.",
+    "forDish": "Für: {{name}}",
+    "editDish": "Gericht bearbeiten",
+    "saveDish": "Speichern",
+    "saving": "Wird gespeichert...",
+    "dishUpdated": "Gericht aktualisiert.",
+    "updateDishError": "Das Gericht konnte nicht aktualisiert werden.",
+    "weightPlaceholder": "Ungefähres Gewicht (g) *",
+    "weightRequired": "Geben Sie das ungefähre Gewicht des Gerichts an (in Gramm).",
+    "allergensLabel": "Enthaltene Allergene",
+    "allergensHint": "Tippen Sie jedes Allergen an, das im Gericht enthalten ist.",
+    "available": "Verfügbar",
+    "soldOut": "Ausverkauft",
+    "toggleError": "Die Verfügbarkeit konnte nicht geändert werden."
+  },
+  "allergens": {
+    "gluten": "Gluten",
+    "crustaceans": "Krebstiere",
+    "eggs": "Eier",
+    "fish": "Fisch",
+    "peanuts": "Erdnüsse",
+    "soy": "Soja",
+    "milk": "Milch",
+    "nuts": "Schalenfrüchte",
+    "celery": "Sellerie",
+    "mustard": "Senf",
+    "sesame": "Sesam",
+    "sulphites": "Sulfite",
+    "lupin": "Lupinen",
+    "molluscs": "Weichtiere"
   }
 }

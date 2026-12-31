@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {
   View,
   Text,
+  Image,
   TextInput,
   TouchableOpacity,
   StyleSheet,
@@ -13,7 +14,6 @@ import {
 } from 'react-native';
 import {alert} from '../utils/alert';
 import IconWrapper from '../components/IconWrapper';
-import CustomIcon from '../components/CustomIcon';
 import {useAuth} from '../contexts/AuthContext';
 import {Colors, Radius, Shadows} from '../utils/colors';
 import {fontButton, fontDisplay, fontHeading, fontUI} from '../utils/fonts';
@@ -182,12 +182,10 @@ const SignupScreen = () => {
           style={[styles.roleCard, accountType === 'client' && styles.roleCardActive]}
           onPress={() => setAccountType('client')}
           activeOpacity={0.85}>
-          <View style={[styles.roleIcon, {backgroundColor: Colors.terracotta}]}>
-            <CustomIcon name="catering" fallbackName="restaurant-outline" size={24} color={Colors.namkeWhite} />
-          </View>
+          <Image source={require('../assets/refonte/jollof-brochettes.jpg')} style={styles.rolePhoto} resizeMode="cover" />
           <View style={styles.roleLabels}>
-            <Text style={styles.roleTitle}>{t('signup.typeStep.clientTitle')}</Text>
-            <Text style={styles.roleHint}>{t('signup.typeStep.clientHint')}</Text>
+            <Text style={[styles.roleTitle, accountType === 'client' && styles.roleTextActive]}>{t('signup.typeStep.clientTitle')}</Text>
+            <Text style={[styles.roleHint, accountType === 'client' && styles.roleTextActive]}>{t('signup.typeStep.clientHint')}</Text>
           </View>
           {accountType === 'client' && (
             <View style={styles.roleMark}>
@@ -200,12 +198,10 @@ const SignupScreen = () => {
           style={[styles.roleCard, accountType === 'restaurant' && styles.roleCardActive]}
           onPress={() => setAccountType('restaurant')}
           activeOpacity={0.85}>
-          <View style={[styles.roleIcon, {backgroundColor: Colors.surface}]}>
-            <CustomIcon name="cook" fallbackName="briefcase-outline" size={24} color={Colors.darkGreen} />
-          </View>
+          <Image source={require('../assets/refonte/jollof-poisson.jpg')} style={styles.rolePhoto} resizeMode="cover" />
           <View style={styles.roleLabels}>
-            <Text style={styles.roleTitle}>{t('signup.typeStep.restaurantTitle')}</Text>
-            <Text style={styles.roleHint}>{t('signup.typeStep.restaurantHint')}</Text>
+            <Text style={[styles.roleTitle, accountType === 'restaurant' && styles.roleTextActive]}>{t('signup.typeStep.restaurantTitle')}</Text>
+            <Text style={[styles.roleHint, accountType === 'restaurant' && styles.roleTextActive]}>{t('signup.typeStep.restaurantHint')}</Text>
           </View>
           {accountType === 'restaurant' && (
             <View style={styles.roleMark}>
@@ -415,7 +411,7 @@ const SignupScreen = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={Colors.background} />
+      <StatusBar barStyle="dark-content" />
       {renderCountryPickerModal()}
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {renderProgressHeader()}
@@ -468,7 +464,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.olive,
   },
   progressLabel: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.textLight,
   },
@@ -476,10 +472,9 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   eyebrow: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontHeading,
     letterSpacing: 1,
-    textTransform: 'uppercase',
     color: Colors.terracotta,
   },
   title: {
@@ -489,40 +484,34 @@ const styles = StyleSheet.create({
     lineHeight: 34,
   },
   subtitle: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 21,
+    lineHeight: 22,
     marginBottom: 8,
   },
   roleCards: {
-    gap: 14,
+    flexDirection: 'row',
+    gap: 12,
     marginTop: 4,
   },
   roleCard: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 14,
+    flex: 1,
     borderRadius: Radius.lg,
-    padding: 18,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    overflow: 'hidden',
+    backgroundColor: Colors.surface,
   },
   roleCardActive: {
-    backgroundColor: Colors.surface,
-    borderWidth: 2,
-    borderColor: Colors.terracotta,
+    backgroundColor: Colors.darkGreen,
   },
-  roleIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: Radius.pill,
-    justifyContent: 'center',
-    alignItems: 'center',
+  rolePhoto: {
+    width: '100%',
+    height: 170,
   },
   roleLabels: {
-    flex: 1,
-    gap: 4,
+    padding: 16,
+    minHeight: 150,
+    gap: 6,
   },
   roleTitle: {
     fontSize: 20,
@@ -530,19 +519,24 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   roleHint: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 18,
+    lineHeight: 19,
+  },
+  roleTextActive: {
+    color: Colors.white,
   },
   roleMark: {
-    width: 22,
-    height: 22,
-    borderRadius: Radius.pill,
+    position: 'absolute',
+    top: 12,
+    right: 12,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
     backgroundColor: Colors.terracotta,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 4,
   },
   infoBox: {
     flexDirection: 'row',
@@ -561,16 +555,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   infoBadgeText: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontButton,
     color: Colors.namkeBlack,
   },
   infoText: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontUI,
     color: Colors.text,
-    lineHeight: 18,
+    lineHeight: 19,
   },
   form: {
     marginTop: 6,
@@ -587,10 +581,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   fieldLabel: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     letterSpacing: 0.6,
-    textTransform: 'uppercase',
     color: Colors.textLight,
   },
   inputPill: {
@@ -611,7 +604,7 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontUI,
     color: Colors.text,
     padding: 0,
@@ -624,7 +617,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pwToggleText: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontHeading,
     color: Colors.darkGreen,
   },
@@ -640,7 +633,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   strengthLabel: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontUI,
     color: Colors.textLight,
     marginLeft: 6,
@@ -659,7 +652,7 @@ const styles = StyleSheet.create({
     minHeight: 54,
   },
   countryCodeText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontHeading,
     color: Colors.text,
   },
@@ -695,10 +688,10 @@ const styles = StyleSheet.create({
   },
   termsText: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontUI,
     color: Colors.text,
-    lineHeight: 18,
+    lineHeight: 19,
   },
   primaryButton: {
     backgroundColor: Colors.terracotta,
@@ -714,7 +707,7 @@ const styles = StyleSheet.create({
   },
   primaryButtonText: {
     color: Colors.white,
-    fontSize: 16.5,
+    fontSize: 17.5,
     fontFamily: fontButton,
   },
   footer: {
@@ -724,19 +717,19 @@ const styles = StyleSheet.create({
   },
   footerText: {
     color: Colors.textLight,
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
   },
   footerLink: {
     color: Colors.terracotta,
     fontFamily: fontHeading,
-    fontSize: 15,
+    fontSize: 16,
   },
   modalOverlay: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(5,16,4,0.5)',
+    backgroundColor: 'rgba(11,31,20,0.5)',
     padding: 24,
   },
   countryModalBox: {
@@ -746,7 +739,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.background,
     borderRadius: Radius.lg,
     padding: 24,
-    ...(Platform.OS === 'web' && { boxShadow: '0 8px 32px rgba(5,16,4,0.2)' }),
+    ...(Platform.OS === 'web' && { boxShadow: '0 8px 32px rgba(11,31,20,0.2)' }),
     ...(Platform.OS !== 'web' && Shadows.lg),
   },
   countryList: {
@@ -761,17 +754,17 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   countryRowName: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.text,
   },
   countryRowDial: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontHeading,
     color: Colors.textLight,
   },
   modalTitle: {
-    fontSize: 19,
+    fontSize: 20,
     fontFamily: fontDisplay,
     color: Colors.text,
     textAlign: 'center',
@@ -782,7 +775,7 @@ const styles = StyleSheet.create({
     padding: 8,
   },
   modalCancelText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.textLight,
   },

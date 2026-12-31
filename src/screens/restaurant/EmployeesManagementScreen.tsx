@@ -12,8 +12,8 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
-import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {Colors, Radius} from '../../utils/colors';
+import {secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {
   getEmployees,
   deleteEmployee,
@@ -92,7 +92,15 @@ const EmployeesManagementScreen = ({navigation}: any) => {
 
   return (
     <View style={styles.container}>
-      <TopBar navigation={navigation} title={t('restaurantEmployeesManagement.title')} showBackButton onBackPress={() => navigation.goBack()} />
+      <TopBar navigation={navigation} title={t('restaurantEmployeesManagement.title')} showBackButton onBackPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.addButton}
+          onPress={() => navigation.navigate('EmployeeForm', {employee: undefined})}
+          activeOpacity={0.8}>
+          <IconWrapper name="person-add-outline" size={24} color={Colors.text} />
+          <Text style={styles.addButtonText}>{t('restaurantEmployeesManagement.newEmployee')}</Text>
+        </TouchableOpacity>
+      </TopBar>
       <ScrollView
         style={styles.content}
         contentContainerStyle={styles.contentContainer}
@@ -108,13 +116,6 @@ const EmployeesManagementScreen = ({navigation}: any) => {
           </View>
         </View>
 
-        <TouchableOpacity
-          style={styles.addButton}
-          onPress={() => navigation.navigate('EmployeeForm', {employee: undefined})}
-          activeOpacity={0.8}>
-          <IconWrapper name="person-add-outline" size={24} color={Colors.white} />
-          <Text style={styles.addButtonText}>{t('restaurantEmployeesManagement.newEmployee')}</Text>
-        </TouchableOpacity>
 
         {employees.length === 0 ? (
           <View style={styles.empty}>
@@ -158,7 +159,7 @@ const EmployeesManagementScreen = ({navigation}: any) => {
                     <IconWrapper
                       name={employee.is_active ? 'pause-circle-outline' : 'play-circle-outline'}
                       size={22}
-                      color={employee.is_active ? Colors.warning : Colors.success}
+                      color={employee.is_active ? Colors.text : Colors.success}
                     />
                   )}
                 </TouchableOpacity>
@@ -211,21 +212,18 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   statValue: {
-    fontSize: 20,
-    fontWeight: '700',
+    fontSize: 24,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontDisplayMedium,
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.textLight,
     marginTop: 4,
   },
@@ -234,31 +232,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: Colors.darkGreen,
-    paddingVertical: 14,
+    minHeight: 52,
+    backgroundColor: Colors.mustard,
     paddingHorizontal: 20,
-    borderRadius: 12,
-    marginBottom: 16,
+    borderRadius: Radius.pill,
   },
   addButtonText: {
-    color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    color: Colors.text,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
   empty: {
     alignItems: 'center',
     paddingVertical: 40,
   },
   emptyTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 19,
     color: Colors.text,
     marginTop: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptyText: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     textAlign: 'center',
     marginTop: 6,
@@ -267,10 +262,8 @@ const styles = StyleSheet.create({
   },
   card: {
     flexDirection: 'row',
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 14,
     marginBottom: 12,
   },
@@ -284,15 +277,14 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   cardTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
     flex: 1,
     marginRight: 8,
+    fontFamily: fontDisplayMedium,
   },
   cardMeta: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -304,18 +296,17 @@ const styles = StyleSheet.create({
   },
   roleBadge: {
     backgroundColor: Colors.olive + '30',
-    borderRadius: 999,
+    borderRadius: 16,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
   roleBadgeText: {
-    fontSize: 11,
-    fontWeight: '600',
+    fontSize: 12,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   statusBadge: {
-    borderRadius: 999,
+    borderRadius: 16,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
@@ -326,10 +317,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border,
   },
   statusBadgeText: {
-    fontSize: 11,
-    fontWeight: '600',
+    fontSize: 12,
     color: Colors.textDark,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   cardActions: {
     justifyContent: 'center',

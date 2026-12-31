@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../utils/alert';
 import IconWrapper from './IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import {createComplaint, ComplaintReason} from '../services/complaints';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 420,
     maxHeight: '85%',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: 16,
     padding: 20,
     ...(Platform.OS === 'web' && {
@@ -204,30 +204,26 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   title: {
-    fontSize: 17,
-    fontWeight: '700',
+    fontSize: 18,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   body: {
     marginBottom: 8,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.primaryDark,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 12,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -244,7 +240,7 @@ const styles = StyleSheet.create({
   optionBtn: {
     paddingVertical: 10,
     paddingHorizontal: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -254,10 +250,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primaryLight + '30',
   },
   optionBtnText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 14,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionBtnTextActive: {
     color: Colors.primary,
@@ -269,17 +264,16 @@ const styles = StyleSheet.create({
   button: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: 'center',
   },
   cancelButton: {
     backgroundColor: Colors.gray[100],
   },
   cancelText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   submitButton: {
     backgroundColor: Colors.error,
@@ -288,10 +282,9 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   submitText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

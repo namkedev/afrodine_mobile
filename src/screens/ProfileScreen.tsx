@@ -16,7 +16,7 @@ import IconWrapper from '../components/IconWrapper';
 import {useAuth} from '../contexts/AuthContext';
 import {useTranslation} from 'react-i18next';
 import {Colors, Radius} from '../utils/colors';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import {fontButton, fontDisplay, fontDisplayMedium, fontHeading, fontUI, secondaryFont} from '../utils/fonts';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import {getClientProfile, type ClientProfileRead} from '../services/clientProfile';
@@ -24,6 +24,7 @@ import {getMyOrders} from '../services/orders';
 import {getAbsoluteImageUrl} from '../utils/api';
 
 const ProfileScreen = ({navigation}: any) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t} = useTranslation();
   const {user, isAuthenticated, logout, isRestaurant} = useAuth();
   const [clientProfile, setClientProfile] = useState<ClientProfileRead | null>(null);
@@ -253,7 +254,7 @@ const ProfileScreen = ({navigation}: any) => {
     <View style={styles.container}>
       <ScrollView
         style={styles.content}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, {paddingBottom: tabBarHeight + 40}]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           !isRestaurant ? (
@@ -426,22 +427,22 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   name: {
-    fontSize: 19,
+    fontSize: 20,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   email: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
   role: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     color: Colors.darkGreen,
   },
   editLink: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.terracotta,
   },
@@ -449,18 +450,17 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   sectionLabel: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     letterSpacing: 0.7,
-    textTransform: 'uppercase',
-    color: 'rgba(5,16,4,0.58)',
+    color: 'rgba(11,31,20,0.58)',
     marginBottom: 8,
   },
   rowGroup: {
     backgroundColor: Colors.background,
     borderRadius: Radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(5,16,4,0.06)',
+    borderColor: 'rgba(11,31,20,0.06)',
     paddingHorizontal: 14,
   },
   row: {
@@ -478,19 +478,19 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     flex: 1,
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.text,
   },
   rowValue: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontUI,
-    color: 'rgba(5,16,4,0.56)',
+    color: 'rgba(11,31,20,0.56)',
   },
   rowDivider: {
     height: 1,
     marginLeft: 46,
-    backgroundColor: 'rgba(5,16,4,0.08)',
+    backgroundColor: 'rgba(11,31,20,0.08)',
   },
   logoutRow: {
     minHeight: 48,
@@ -498,7 +498,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   logoutText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontButton,
     color: Colors.terracotta,
   },
@@ -512,17 +512,17 @@ const styles = StyleSheet.create({
     width: 110,
     height: 110,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.surface,
+    backgroundColor: Colors.background,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,
   },
   unauthorizedText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     textAlign: 'center',
     marginBottom: 24,
-    lineHeight: 24,
+    lineHeight: 25,
     fontFamily: secondaryFont,
   },
   loginButton: {
@@ -533,7 +533,7 @@ const styles = StyleSheet.create({
   },
   loginButtonText: {
     color: Colors.namkeWhite,
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontButton,
   },
 });

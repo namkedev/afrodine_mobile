@@ -2,7 +2,7 @@ import React, {useState} from 'react';
 import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../IconWrapper';
-import {Colors, Radius} from '../../utils/colors';
+import {Colors, Radius, Shadows} from '../../utils/colors';
 import {fontButton, fontDisplayMedium, fontSub} from '../../utils/fonts';
 import {getAbsoluteImageUrl, getJpegFallbackUrl} from '../../utils/api';
 
@@ -10,6 +10,7 @@ const namkeFallback = require('../../assets/namke-fallback.png');
 
 interface DishCardCompactProps {
   name: string;
+  description?: string;
   price: number;
   rating?: number;
   restaurantName?: string;
@@ -17,10 +18,13 @@ interface DishCardCompactProps {
   isPromo?: boolean;
   onPress?: () => void;
   onAddPress?: () => void;
+  /** Fond de la carte (sable par défaut, pastel dans les listes). */
+  color?: string;
 }
 
 const DishCardCompact: React.FC<DishCardCompactProps> = ({
   name,
+  description,
   price,
   rating,
   restaurantName,
@@ -28,6 +32,7 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
   isPromo,
   onPress,
   onAddPress,
+  color = Colors.surface,
 }) => {
   const {t} = useTranslation();
   const [imgError, setImgError] = useState(false);
@@ -40,7 +45,8 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
       : null;
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
+    <TouchableOpacity style={[styles.card, {backgroundColor: color}]} onPress={onPress} activeOpacity={0.85}>
+      <View style={styles.cardInner}>
       <View>
         {uri ? (
           <Image
@@ -75,6 +81,11 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
             {rating != null ? `★ ${rating}` : ''}
           </Text>
         )}
+        {description ? (
+          <Text style={styles.description} numberOfLines={2}>
+            {description}
+          </Text>
+        ) : null}
         <View style={styles.footer}>
           <Text style={styles.price}>{price.toFixed(2)} €</Text>
           <TouchableOpacity
@@ -84,9 +95,10 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
               onAddPress?.();
             }}
             activeOpacity={0.8}>
-            <IconWrapper name="add" size={18} color={Colors.white} />
+            <IconWrapper name="add" size={22} color={Colors.white} />
           </TouchableOpacity>
         </View>
+      </View>
       </View>
     </TouchableOpacity>
   );
@@ -94,16 +106,19 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    width: 218,
-    backgroundColor: Colors.background,
+    width: 250,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.lg,
+    ...Shadows.md,
+  },
+  // Coins découpés ici et non sur card : overflow hidden masque l'ombre sur iOS
+  cardInner: {
     borderRadius: Radius.lg,
     overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   image: {
     width: '100%',
-    aspectRatio: 4 / 3,
+    aspectRatio: 1,
     backgroundColor: Colors.gray[100],
   },
   promoBadge: {
@@ -116,26 +131,30 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   promoBadgeText: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontFamily: fontButton,
     color: Colors.white,
     letterSpacing: 0.3,
   },
   body: {
-    padding: 12,
-    paddingTop: 12,
-    paddingBottom: 14,
+    padding: 16,
     gap: 5,
   },
   name: {
-    fontSize: 18.5,
+    fontSize: 19.5,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   ratingText: {
+    fontSize: 14.5,
+    fontFamily: fontSub,
+    color: Colors.textLight,
+  },
+  description: {
     fontSize: 13.5,
     fontFamily: fontSub,
     color: Colors.textLight,
+    lineHeight: 18,
   },
   footer: {
     flexDirection: 'row',
@@ -143,16 +162,16 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   price: {
-    fontSize: 18,
+    fontSize: 19,
     fontFamily: fontButton,
     color: Colors.text,
   },
   addButton: {
     marginLeft: 'auto',
-    width: 34,
-    height: 34,
+    width: 44,
+    height: 44,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.terracotta,
+    backgroundColor: Colors.darkGreen,
     justifyContent: 'center',
     alignItems: 'center',
   },

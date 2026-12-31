@@ -8,10 +8,11 @@ import {
   StatusBar,
   ActivityIndicator,
   RefreshControl,
+  Platform,
 } from 'react-native';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import {useSearch} from '../contexts/SearchContext';
 import SearchBar, {type SearchSuggestion} from '../components/home/SearchBar';
 import DishCard from '../components/home/DishCard';
@@ -132,7 +133,7 @@ const SearchResultsScreen = ({navigation}: any) => {
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
       <SearchBar
         placeholder={t('searchResults.placeholder')}
         onSearch={handleSearch}
@@ -252,7 +253,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   loadingText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -263,14 +264,13 @@ const styles = StyleSheet.create({
     paddingVertical: 64,
   },
   emptyText: {
-    fontSize: 18,
+    fontSize: 19,
     color: Colors.text,
     marginTop: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptySubtext: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginTop: 8,
     fontFamily: secondaryFont,

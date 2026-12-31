@@ -2,18 +2,18 @@ import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {StackActions} from '@react-navigation/native';
-import CustomIcon, {type CustomIconName} from './CustomIcon';
+import IconWrapper from './IconWrapper';
 import {useAuth} from '../contexts/AuthContext';
 import {useNotificationBadges} from '../hooks/useNotificationBadges';
 import {Colors, Shadows} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
-import {getActiveClientTab, navigationRef, GLOBAL_TAB_BAR_HEIGHT, type ClientTabName} from '../navigation/navigationRef';
+import {secondaryFont, fontButton} from '../utils/fonts';
+import {getActiveClientTab, navigationRef, GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight, type ClientTabName} from '../navigation/navigationRef';
 
 interface GlobalTabBarProps {
   currentRoute?: string;
 }
 
-const TABS: {key: ClientTabName; icon: CustomIconName; labelKey: string}[] = [
+const TABS: {key: ClientTabName; icon: string; labelKey: string}[] = [
   {key: 'Home', icon: 'home', labelKey: 'nav.home'},
   {key: 'Restaurants', icon: 'cook', labelKey: 'nav.restaurants'},
   {key: 'Catering', icon: 'catering', labelKey: 'nav.catering'},
@@ -31,6 +31,9 @@ const GlobalTabBar: React.FC<GlobalTabBarProps> = ({currentRoute}) => {
   const {isAuthenticated, isRestaurant} = useAuth();
   const {unreadCount} = useNotificationBadges();
   const activeTab = getActiveClientTab(currentRoute);
+  // iOS : App.tsx ne réserve pas le bas de l'écran ; la barre descend jusqu'au bord et garde
+  // l'indicateur d'accueil dans son propre fond.
+  const height = useGlobalTabBarHeight();
 
   if (isRestaurant || !activeTab) {
     return null;
@@ -43,7 +46,11 @@ const GlobalTabBar: React.FC<GlobalTabBarProps> = ({currentRoute}) => {
 
   return (
     <View style={styles.container} pointerEvents="box-none">
-      <View style={styles.bar}>
+      <View
+        style={[
+          styles.bar,
+          {height, paddingBottom: 8 + height - GLOBAL_TAB_BAR_HEIGHT},
+        ]}>
         {TABS.map(tab => {
           const focused = tab.key === activeTab;
           const color = focused ? Colors.terracotta : Colors.textLight;
@@ -55,7 +62,7 @@ const GlobalTabBar: React.FC<GlobalTabBarProps> = ({currentRoute}) => {
               activeOpacity={0.75}
               onPress={() => goToTab(tab.key)}>
               <View>
-                <CustomIcon name={tab.icon} fallbackName={tab.icon} size={24} color={color} />
+                <IconWrapper name={tab.icon} size={24} color={color} />
                 {badge ? (
                   <View style={styles.badge}>
                     <Text style={styles.badgeText}>{badge}</Text>
@@ -84,11 +91,7 @@ const styles = StyleSheet.create({
   },
   bar: {
     flexDirection: 'row',
-    backgroundColor: Colors.background,
-    borderTopColor: Colors.border,
-    borderTopWidth: 1,
-    height: GLOBAL_TAB_BAR_HEIGHT,
-    paddingBottom: 8,
+    backgroundColor: Colors.white,
     paddingTop: 8,
     ...Shadows.md,
   },
@@ -99,12 +102,12 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   label: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: secondaryFont,
     maxWidth: 72,
   },
   labelActive: {
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   badge: {
     position: 'absolute',
@@ -119,7 +122,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   badgeText: {
-    fontSize: 9,
+    fontSize: 10,
     fontFamily: secondaryFont,
     color: Colors.white,
   },

@@ -18,8 +18,9 @@ import DishCardCompact from '../components/home/DishCardCompact';
 import SectionHeader from '../components/home/SectionHeader';
 import PromoBanner from '../components/home/PromoBanner';
 import GroceryShopProductCard from '../components/home/GroceryShopProductCard';
+import GroceryShopCard from '../components/home/GroceryShopCard';
 import {Colors, Radius, Shadows} from '../utils/colors';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import {fontDisplay, fontDisplayMedium, fontHeading, fontSub, fontUI} from '../utils/fonts';
 import {useSearch} from '../contexts/SearchContext';
 import {useAuth} from '../contexts/AuthContext';
@@ -37,6 +38,7 @@ import {getAbsoluteImageUrl} from '../utils/api';
 const namkeFallback = require('../assets/namke-fallback.png');
 
 const HomeScreen = ({navigation}: any) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t} = useTranslation();
   const {isAuthenticated, isRestaurant} = useAuth();
   const {setSearchQuery, setSearchResults, setIsSearching} = useSearch();
@@ -57,6 +59,7 @@ const HomeScreen = ({navigation}: any) => {
     [promos],
   );
   const [groceryProducts, setGroceryProducts] = useState<groceryShopApi.GroceryShopProductApi[]>([]);
+  const [groceryShops, setGroceryShops] = useState<groceryShopApi.GroceryShopApi[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | null>(null);
   const [categoryDishes, setCategoryDishes] = useState<dishesApi.DishForList[]>([]);
@@ -101,13 +104,14 @@ const HomeScreen = ({navigation}: any) => {
     else setLoading(true);
     setError(null);
     try {
-      const [dishesRes, categoriesRes, recommendedRes, menusRes, promosRes, groceryProductsRes] = await Promise.all([
+      const [dishesRes, categoriesRes, recommendedRes, menusRes, promosRes, groceryProductsRes, groceryShopsRes] = await Promise.all([
         dishesApi.getDishes({limit: 12}),
         categoriesApi.getCategories(),
         dishesApi.getDishes({limit: 12, skip: 12}).catch(() => []),
         menusApi.getMenus().catch(() => []),
         promotionsApi.getActivePromotions({limit: 6}).catch(() => []),
         groceryShopApi.getGroceryShopProducts({limit: 12}).catch(() => []),
+        groceryShopApi.getGroceryShops().catch(() => []),
       ]);
       if (getIsCancelled?.()) return;
 
@@ -120,6 +124,7 @@ const HomeScreen = ({navigation}: any) => {
       setDailyMenus(menusRes);
       setPromos(promosRes);
       setGroceryProducts(groceryProductsRes);
+      setGroceryShops(groceryShopsRes);
     } catch (e: any) {
       if (getIsCancelled?.()) return;
       setError(formatAxiosError(e, t('home.loadError')));
@@ -130,6 +135,7 @@ const HomeScreen = ({navigation}: any) => {
       setDailyMenus([]);
       setPromos([]);
       setGroceryProducts([]);
+      setGroceryShops([]);
     } finally {
       if (!getIsCancelled?.()) {
         setLoading(false);
@@ -286,12 +292,11 @@ const HomeScreen = ({navigation}: any) => {
             navigation.navigate('RestaurantDetails', {restaurantId: item.id});
           }}
           onPress={() => navigation.navigate('SearchResults')}
-          pillColor={Colors.background}
         />
       </View>
       <ScrollView
         style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
+        contentContainerStyle={[styles.scrollContent, {paddingBottom: tabBarHeight + 16}]}
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={() => loadData(true)} colors={[Colors.primary]} />
@@ -338,13 +343,15 @@ const HomeScreen = ({navigation}: any) => {
                   horizontal
                   showsHorizontalScrollIndicator={false}
                   contentContainerStyle={styles.horizontalScroll}>
-                  {featuredDishes.map(dish => (
+                  {featuredDishes.map((dish, index) => (
                     <View key={dish.id} style={styles.dishCardWrap}>
                       <DishCardCompact
+                        color={[Colors.sun, Colors.leaf, Colors.blush][index % 3]}
                         name={dish.name}
                         price={dish.price}
                         rating={dish.rating}
                         restaurantName={dish.restaurantName}
+                        description={dish.description}
                         imageUrl={dish.imageUrl}
                         isPromo={promoDishIds.has(dish.id)}
                         onPress={() => navigation.navigate('DishDetails', {dishId: dish.id, restaurantId: dish.restaurantId})}
@@ -353,6 +360,35 @@ const HomeScreen = ({navigation}: any) => {
                     </View>
                   ))}
                 </ScrollView>
+              )}
+            </View>
+
+            <View style={styles.section}>
+              <SectionHeader
+                title={t('home.groceryShops')}
+                seeAllText={groceryShops.length > 0 ? t('home.seeAll') : undefined}
+                onSeeAllPress={groceryShops.length > 0 ? () => stackNav.navigate('GroceryShops') : undefined}
+              />
+              {groceryShops.length > 0 ? (
+                groceryShops.slice(0, 3).map(shop => (
+                  <GroceryShopCard
+                    key={shop.id}
+                    shop={shop}
+                    onPress={() =>
+                      stackNav.navigate('GroceryShopDetails', {groceryShopId: shop.id, groceryShopName: shop.name})
+                    }
+                  />
+                ))
+              ) : (
+                <View style={styles.groceryEmpty}>
+                  <View style={styles.groceryEmptyIcon}>
+                    <IconWrapper name="basket-outline" size={28} color={Colors.darkGreen} />
+                  </View>
+                  <View style={{flex: 1}}>
+                    <Text style={styles.groceryEmptyTitle}>{t('home.groceryShopsSoonTitle')}</Text>
+                    <Text style={styles.groceryEmptyText}>{t('home.groceryShopsSoonText')}</Text>
+                  </View>
+                </View>
               )}
             </View>
 
@@ -459,7 +495,7 @@ const HomeScreen = ({navigation}: any) => {
                       />
                       {index === 0 && (
                         <View style={styles.menuOfDayBadge}>
-                          <Text style={styles.menuOfDayBadgeText}>🔥 {t('home.mostRequested')}</Text>
+                          <Text style={styles.menuOfDayBadgeText}>{t('home.mostRequested')}</Text>
                         </View>
                       )}
                       {promoMenuIds.has(menu.id) && (
@@ -503,6 +539,7 @@ const HomeScreen = ({navigation}: any) => {
                         price={dish.price}
                         rating={dish.rating}
                         restaurantName={dish.restaurantName}
+                        description={dish.description}
                         imageUrl={dish.imageUrl}
                         isPromo={promoDishIds.has(dish.id)}
                         onPress={() => navigation.navigate('DishDetails', {dishId: dish.id, restaurantId: dish.restaurantId})}
@@ -540,6 +577,7 @@ const HomeScreen = ({navigation}: any) => {
                         price={dish.price}
                         rating={dish.rating}
                         restaurantName={dish.restaurantName}
+                        description={dish.description}
                         imageUrl={dish.imageUrl}
                         isPromo={promoDishIds.has(dish.id)}
                         onPress={() => navigation.navigate('DishDetails', {dishId: dish.id, restaurantId: dish.restaurantId})}
@@ -569,7 +607,7 @@ const styles = StyleSheet.create({
     paddingBottom: GLOBAL_TAB_BAR_HEIGHT + 16,
   },
   headerCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: Colors.background,
     paddingBottom: 4,
   },
   categoryRow: {
@@ -585,7 +623,7 @@ const styles = StyleSheet.create({
   },
   menuOfDayCard: {
     width: 290,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     ...Shadows.md,
@@ -605,7 +643,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   menuOfDayBadgeText: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     color: Colors.white,
   },
@@ -623,15 +661,15 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   menuOfDayName: {
-    fontSize: 19,
+    fontSize: 20,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   menuOfDayDescription: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontSub,
     color: Colors.textLight,
-    lineHeight: 19,
+    lineHeight: 20,
   },
   menuOfDayFooter: {
     flexDirection: 'row',
@@ -640,7 +678,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   menuOfDayPrice: {
-    fontSize: 19,
+    fontSize: 20,
     fontFamily: fontHeading,
     color: Colors.primary,
   },
@@ -651,7 +689,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   menuOfDayAddBtnText: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.white,
   },
@@ -661,7 +699,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
   },
   errorSection: {
@@ -669,7 +707,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.error,
     textAlign: 'center',
   },
@@ -682,17 +720,20 @@ const styles = StyleSheet.create({
   },
   retryText: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontUI,
   },
   emptyText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.textLight,
     fontStyle: 'italic',
   },
+  // Marge verticale : une ScrollView horizontale coupe ce qui dépasse, dont l'ombre des cartes
   horizontalScroll: {
     paddingRight: 22,
+    paddingTop: 4,
+    paddingBottom: 16,
   },
   promoScroll: {
     paddingRight: 22,
@@ -707,6 +748,33 @@ const styles = StyleSheet.create({
   dishCardWrap: {
     marginRight: 14,
   },
+  groceryEmpty: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.lg,
+    padding: 16,
+  },
+  groceryEmptyIcon: {
+    width: 56,
+    height: 56,
+    borderRadius: 28,
+    backgroundColor: Colors.gray[100],
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  groceryEmptyTitle: {
+    fontSize: 17,
+    fontFamily: fontHeading,
+    color: Colors.text,
+  },
+  groceryEmptyText: {
+    fontSize: 15,
+    fontFamily: fontUI,
+    color: Colors.textLight,
+    marginTop: 2,
+  },
   nearbyList: {
     gap: 12,
   },
@@ -717,11 +785,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 12,
+    ...Shadows.md,
   },
   nearbyImage: {
-    width: 62,
-    height: 62,
-    borderRadius: 20,
+    width: 92,
+    height: 92,
+    borderRadius: Radius.md,
     backgroundColor: Colors.gray[100],
   },
   nearbyInfo: {
@@ -729,28 +798,23 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   nearbyName: {
-    fontSize: 16.5,
+    fontSize: 17.5,
     fontFamily: fontDisplay,
     color: Colors.text,
-    alignSelf: 'flex-start',
-    backgroundColor: Colors.mustard,
-    paddingHorizontal: 6,
-    paddingVertical: 1,
-    borderRadius: 6,
   },
   nearbyMeta: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.textLight,
   },
   nearbyDescription: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontHeading,
     color: Colors.textLight,
-    lineHeight: 16,
+    lineHeight: 17,
   },
   nearbyPrice: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontDisplay,
     color: Colors.text,
   },

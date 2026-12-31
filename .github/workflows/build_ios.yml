@@ -1,0 +1,99 @@
+name: Build — iOS IPA (non signée)
+
+# Produit une .ipa non signée, à installer sur iPhone avec xtool
+# (`xtool install afrodine.ipa`), qui la signe avec le compte Apple Developer.
+
+on:
+  push:
+    branches: [ios-build]
+  workflow_dispatch: {}
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Write GoogleService-Info.plist
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.IOS_GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          echo "$GOOGLE_SERVICE_INFO_PLIST" | base64 --decode > ios/AfrodineMobile/GoogleService-Info.plist
+          # REVERSED_CLIENT_ID n'existe que si la connexion Google est activée dans Firebase
+          if REVERSED_CLIENT_ID=$(/usr/libexec/PlistBuddy -c "Print :REVERSED_CLIENT_ID" ios/AfrodineMobile/GoogleService-Info.plist 2>/dev/null); then
+            /usr/libexec/PlistBuddy -c "Set :CFBundleURLTypes:0:CFBundleURLSchemes:0 $REVERSED_CLIENT_ID" ios/AfrodineMobile/Info.plist
+          else
+            echo "::warning::REVERSED_CLIENT_ID absent : Google Sign-In inactif sur iOS"
+          fi
+
+      - name: Add fonts and GoogleService-Info.plist to Xcode project
+        working-directory: ios
+        run: |
+          ruby <<'EOF'
+          require 'xcodeproj'
+          project = Xcodeproj::Project.open('AfrodineMobile.xcodeproj')
+          target = project.targets.find { |t| t.name == 'AfrodineMobile' }
+          group = project.main_group.find_subpath('AfrodineMobile', true)
+          # Ionicons : police des icônes de l'app (IconWrapper), déclarée dans UIAppFonts
+          files = Dir['../src/assets/fonts/*.ttf'] +
+                  ['../node_modules/react-native-vector-icons/Fonts/Ionicons.ttf', 'AfrodineMobile/GoogleService-Info.plist']
+          files.each do |path|
+            ref = group.new_reference(File.expand_path(path))
+            target.resources_build_phase.add_file_reference(ref)
+          end
+          project.save
+          EOF
+
+      - name: Install pods
+        working-directory: ios
+        run: pod install
+
+      - name: Build app (Release, sans signature)
+        working-directory: ios
+        # Journal complet dans xcodebuild.log, seules les erreurs sont affichées
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace AfrodineMobile.xcworkspace \
+            -scheme AfrodineMobile \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build > xcodebuild.log 2>&1 || {
+              grep -nE " error: |fatal error|The following build commands failed" -A3 xcodebuild.log | head -150
+              tail -40 xcodebuild.log
+              exit 1
+            }
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: ios/xcodebuild.log
+          retention-days: 7
+
+      - name: Package IPA
+        run: |
+          mkdir -p ipa/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/AfrodineMobile.app ipa/Payload/
+          cd ipa && zip -qr ../afrodine.ipa Payload
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: afrodine-ios-ipa
+          path: afrodine.ipa
+          retention-days: 30

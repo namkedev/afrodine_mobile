@@ -10,12 +10,14 @@ import {
   StatusBar,
   ActivityIndicator,
   TextInput,
+  Platform,
+  Share,
 } from 'react-native';
 import {alert} from '../utils/alert';
 import IconWrapper from '../components/IconWrapper';
 import RestaurantMap from '../components/RestaurantMap';
 import {Colors, Radius} from '../utils/colors';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import {secondaryFont, fontButton, fontDisplay, fontDisplayMedium, fontHeading} from '../utils/fonts';
 import SectionHeader from '../components/home/SectionHeader';
 import {useFavorites} from '../contexts/FavoritesContext';
@@ -26,6 +28,7 @@ import {getAbsoluteImageUrl} from '../utils/api';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {formatAxiosError} from '../utils/formatApiError';
 import ReportModal from '../components/ReportModal';
+import DetailOptionsMenu, {SHARE_BASE_URL} from '../components/DetailOptionsMenu';
 
 interface RestaurantDetailsScreenProps {
   route: any;
@@ -38,6 +41,7 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
   route,
   navigation,
 }) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t, i18n} = useTranslation();
   const numberLocale = i18n.language === 'en' ? 'en-GB' : i18n.language === 'de' ? 'de-DE' : 'fr-FR';
   const {restaurantId} = route.params || {};
@@ -189,6 +193,7 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
             hours: hoursDisplay,
             minimumOrder: restData.minimum_order ?? undefined,
             isCertified: restData.is_certified === true,
+            isAcceptingOrders: restData.is_accepting_orders !== false,
             loyaltyEnabled: restData.loyalty_enabled !== false,
             loyaltyTrancheEuros:
               restData.loyalty_tranche_euros != null
@@ -339,7 +344,7 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
   if (loading) {
     return (
       <View style={styles.container}>
-        <StatusBar barStyle="light-content" />
+        <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={Colors.primary} />
           <Text style={styles.loadingText}>{t('restaurantDetails.loading')}</Text>
@@ -350,7 +355,7 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
   if (!restaurant) {
     return (
       <View style={styles.container}>
-        <StatusBar barStyle="light-content" />
+        <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
         <View style={styles.loadingContainer}>
           <Text style={styles.loadingText}>{t('restaurantDetails.notFound')}</Text>
         </View>
@@ -360,7 +365,7 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle={Platform.OS === 'ios' ? 'dark-content' : 'light-content'} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* Couverture */}
         <View style={styles.imageContainer}>
@@ -405,11 +410,18 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
               color={isFavorite ? Colors.error : Colors.terracotta}
             />
           </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.reportButton}
-            onPress={() => setShowReportModal(true)}>
-            <IconWrapper name="flag-outline" size={18} color={Colors.text} />
-          </TouchableOpacity>
+          <DetailOptionsMenu
+            buttonStyle={styles.optionsButton}
+            options={[
+              {
+                icon: 'share-outline',
+                label: t('detailOptions.share'),
+                onPress: () =>
+                  Share.share({message: `${restaurant.name} sur Namké : ${SHARE_BASE_URL}/restaurant/${restaurant.id}`}),
+              },
+              {icon: 'flag-outline', label: t('detailOptions.report'), onPress: () => setShowReportModal(true), destructive: true},
+            ]}
+          />
         </View>
 
         <View style={styles.content}>
@@ -440,6 +452,9 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
             </Text>
             {restaurant.minimumOrder != null && (
               <Text style={styles.metaHighlight}>{t('restaurantDetails.minOrder', {amount: Number(restaurant.minimumOrder).toFixed(0)})}</Text>
+            )}
+            {!restaurant.isAcceptingOrders && (
+              <Text style={styles.closedNotice}>{t('restaurantDetails.notTakingOrders')}</Text>
             )}
           </View>
 
@@ -808,7 +823,7 @@ const RestaurantDetailsScreen: React.FC<RestaurantDetailsScreenProps> = ({
       </ScrollView>
 
       {cartForRestaurant.count > 0 && (
-        <View style={styles.cartBar}>
+        <View style={[styles.cartBar, {bottom: tabBarHeight}]}>
           <TouchableOpacity
             style={styles.cartBarButton}
             onPress={() => navigation.popTo('MainTabs', {screen: 'Cart'})}
@@ -844,7 +859,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -883,12 +898,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  reportButton: {
+  optionsButton: {
     position: 'absolute',
-    top: 72,
-    right: 20,
-    width: 40,
-    height: 40,
+    top: 16,
+    right: 76,
+    width: 48,
+    height: 48,
     borderRadius: Radius.pill,
     backgroundColor: 'rgba(252,251,245,0.92)',
     justifyContent: 'center',
@@ -934,14 +949,26 @@ const styles = StyleSheet.create({
     fontFamily: fontDisplay,
   },
   metaLine: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: fontHeading,
   },
   metaHighlight: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.darkGreen,
+  },
+  closedNotice: {
+    alignSelf: 'flex-start',
+    marginTop: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: Radius.pill,
+    overflow: 'hidden',
+    backgroundColor: Colors.terracotta,
+    color: Colors.namkeWhite,
+    fontSize: 13,
+    fontFamily: fontButton,
   },
   tabContainer: {
     flexDirection: 'row',
@@ -954,7 +981,7 @@ const styles = StyleSheet.create({
     paddingBottom: 12,
   },
   tabText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: secondaryFont,
     color: Colors.textLight,
   },
@@ -985,7 +1012,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
   },
   cardSubTabText: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontHeading,
     color: Colors.textLight,
   },
@@ -1005,9 +1032,9 @@ const styles = StyleSheet.create({
     fontFamily: fontDisplay,
   },
   description: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
-    lineHeight: 24,
+    lineHeight: 25,
     fontFamily: secondaryFont,
   },
   contactItem: {
@@ -1016,7 +1043,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   contactText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     marginLeft: 12,
     flex: 1,
@@ -1029,7 +1056,7 @@ const styles = StyleSheet.create({
   galleryItem: {
     width: 140,
     height: 140,
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: 'hidden',
     marginRight: 12,
   },
@@ -1050,20 +1077,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   loyaltyBannerTitle: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.text,
     marginBottom: 4,
     fontFamily: fontDisplayMedium,
   },
   loyaltyBannerSub: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.text,
-    lineHeight: 18,
+    lineHeight: 19,
     fontFamily: secondaryFont,
   },
   loyaltyBalance: {
     marginTop: 8,
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -1073,13 +1100,13 @@ const styles = StyleSheet.create({
   },
   loyaltyHint: {
     marginTop: 6,
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontStyle: 'italic',
     fontFamily: secondaryFont,
   },
   reviewHint: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     fontFamily: secondaryFont,
     marginBottom: 8,
@@ -1096,9 +1123,9 @@ const styles = StyleSheet.create({
   reviewInput: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
     minHeight: 80,
@@ -1115,7 +1142,7 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   reviewSubmitText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.white,
     fontFamily: fontButton,
   },
@@ -1137,14 +1164,14 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   reviewItemRating: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.warning,
     fontFamily: fontHeading,
   },
   reviewItemComment: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
-    lineHeight: 20,
+    lineHeight: 21,
     fontFamily: secondaryFont,
   },
   bubblesScroll: {
@@ -1168,7 +1195,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
   },
   bubbleText: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     color: Colors.text,
     fontFamily: fontHeading,
   },
@@ -1176,7 +1203,7 @@ const styles = StyleSheet.create({
     color: Colors.cream,
   },
   noDishes: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     textAlign: 'center',
     paddingVertical: 24,
@@ -1185,12 +1212,11 @@ const styles = StyleSheet.create({
   dishRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    gap: 14,
     borderRadius: Radius.lg,
     padding: 12,
     marginBottom: 12,
+    backgroundColor: Colors.surface,
   },
   dishRowImage: {
     width: 74,
@@ -1208,12 +1234,12 @@ const styles = StyleSheet.create({
     minWidth: 0,
   },
   dishRowName: {
-    fontSize: 17,
+    fontSize: 18,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   dishRowDescription: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: secondaryFont,
     color: Colors.textLight,
   },
@@ -1223,7 +1249,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   dishRowPrice: {
-    fontSize: 15.5,
+    fontSize: 16.5,
     fontFamily: fontHeading,
     color: Colors.text,
   },
@@ -1248,7 +1274,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   voirMenuButtonText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.primary,
     fontFamily: fontHeading,
   },
@@ -1278,20 +1304,20 @@ const styles = StyleSheet.create({
     marginLeft: 12,
   },
   menuCardName: {
-    fontSize: 18,
+    fontSize: 19,
     color: Colors.text,
     fontFamily: fontDisplayMedium,
     marginBottom: 4,
   },
   menuCardDescription: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
-    lineHeight: 18,
+    lineHeight: 19,
     fontFamily: secondaryFont,
     marginBottom: 4,
   },
   menuCardPlats: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -1306,7 +1332,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   addMenuToCartText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.white,
     fontFamily: fontButton,
     marginLeft: 8,
@@ -1334,12 +1360,12 @@ const styles = StyleSheet.create({
     minHeight: 56,
   },
   cartBarText: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontButton,
     color: Colors.cream,
   },
   cartBarPrice: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontHeading,
     color: Colors.cream,
   },

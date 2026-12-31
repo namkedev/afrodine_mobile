@@ -12,8 +12,8 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
-import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {Colors, Radius} from '../../utils/colors';
+import {fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {
   getManagementPromotions,
   deleteManagementPromotion,
@@ -101,8 +101,15 @@ const PromotionsManagementScreen = ({navigation}: any) => {
         navigation={navigation}
         title={t('restaurantPromotionsManagement.title')}
         showBackButton
-        onBackPress={() => navigation.goBack()}
-      />
+        onBackPress={() => navigation.goBack()}>
+        <TouchableOpacity
+          style={styles.addButton}
+          onPress={() => navigation.navigate('PromotionForm', {promotion: undefined})}
+          activeOpacity={0.8}>
+          <IconWrapper name="add-circle-outline" size={24} color={Colors.text} />
+          <Text style={styles.addButtonText}>{t('restaurantPromotionsManagement.newPromotion')}</Text>
+        </TouchableOpacity>
+      </TopBar>
       <ScrollView
         style={styles.content}
         contentContainerStyle={styles.contentContainer}
@@ -126,13 +133,6 @@ const PromotionsManagementScreen = ({navigation}: any) => {
           </View>
         )}
 
-        <TouchableOpacity
-          style={styles.addButton}
-          onPress={() => navigation.navigate('PromotionForm', {promotion: undefined})}
-          activeOpacity={0.8}>
-          <IconWrapper name="add-circle-outline" size={24} color={Colors.white} />
-          <Text style={styles.addButtonText}>{t('restaurantPromotionsManagement.newPromotion')}</Text>
-        </TouchableOpacity>
 
         {promotions.length === 0 ? (
           <View style={styles.empty}>
@@ -214,21 +214,18 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   statValue: {
-    fontSize: 20,
-    fontWeight: '700',
+    fontSize: 24,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontDisplayMedium,
   },
   statLabel: {
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.textLight,
     marginTop: 4,
   },
@@ -237,31 +234,28 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: Colors.darkGreen,
-    paddingVertical: 14,
+    minHeight: 52,
+    backgroundColor: Colors.mustard,
     paddingHorizontal: 20,
-    borderRadius: 12,
-    marginBottom: 16,
+    borderRadius: Radius.pill,
   },
   addButtonText: {
-    color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    color: Colors.text,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
   empty: {
     alignItems: 'center',
     paddingVertical: 40,
   },
   emptyTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 19,
     color: Colors.text,
     marginTop: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptyText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginTop: 8,
     textAlign: 'center',
@@ -270,24 +264,21 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   cardBody: {
     flex: 1,
   },
   cardTitle: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   cardDesc: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginTop: 4,
   },
@@ -298,18 +289,18 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   statusBadge: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.darkGreen,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   cardPrice: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.text,
   },
   discountBadge: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.error,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   deleteBtn: {
     padding: 8,

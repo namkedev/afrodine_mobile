@@ -15,7 +15,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
   getLedgerBalance,
@@ -249,11 +249,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   section: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
     marginBottom: 16,
   },
   sectionHeaderRow: {
@@ -263,18 +261,16 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginBottom: 12,
+    fontFamily: fontButton,
   },
   walletBalance: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 19,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginBottom: 12,
+    fontFamily: fontButton,
   },
   payoutButton: {
     flexDirection: 'row',
@@ -284,17 +280,16 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
     paddingVertical: 14,
     paddingHorizontal: 20,
-    borderRadius: 12,
+    borderRadius: 16,
     marginTop: 4,
   },
   payoutButtonDisabled: {
     opacity: 0.5,
   },
   payoutButtonText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   connectRow: {
     flexDirection: 'row',
@@ -308,37 +303,35 @@ const styles = StyleSheet.create({
     borderBottomWidth: 0,
   },
   connectLabel: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   connectValue: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.darkGreen,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   connectButton: {
     marginTop: 12,
     backgroundColor: Colors.darkGreen,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: 'center',
   },
   connectButtonText: {
     color: Colors.white,
-    fontWeight: '600',
-    fontSize: 14,
-    fontFamily: secondaryFont,
+    fontSize: 15,
+    fontFamily: fontButton,
   },
   hintText: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: secondaryFont,
     marginTop: 8,
   },
   mutedText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
   },
   payoutRow: {
@@ -353,20 +346,19 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   payoutDate: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
   payoutStatus: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   payoutAmount: {
-    fontSize: 15,
-    fontWeight: '700',
+    fontSize: 16,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

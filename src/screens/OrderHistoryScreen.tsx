@@ -5,14 +5,13 @@ import {
   StyleSheet,
   FlatList,
   TouchableOpacity,
-  Platform,
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import * as ordersApi from '../services/orders';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -193,7 +192,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   loadingText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -202,22 +201,10 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   orderCard: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Colors.gray[100],
-    ...(Platform.OS !== 'web' && {
-      shadowColor: Colors.black,
-      shadowOffset: {width: 0, height: 1},
-      shadowOpacity: 0.05,
-      shadowRadius: 2,
-      elevation: 2,
-    }),
-    ...(Platform.OS === 'web' && {
-      boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
-    }),
   },
   orderHeader: {
     flexDirection: 'row',
@@ -226,7 +213,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   restaurantName: {
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: 'bold',
     color: Colors.text,
     flex: 1,
@@ -238,9 +225,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   statusText: {
-    fontSize: 12,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 13,
+    fontFamily: fontButton,
   },
   orderMeta: {
     flexDirection: 'row',
@@ -249,12 +235,12 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   orderDate: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   orderItems: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -267,12 +253,12 @@ const styles = StyleSheet.create({
     borderTopColor: Colors.gray[100],
   },
   totalLabel: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   totalValue: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: 'bold',
     color: Colors.primary,
     fontFamily: secondaryFont,
@@ -292,22 +278,22 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   emptyText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     textAlign: 'center',
     marginBottom: 24,
-    lineHeight: 24,
+    lineHeight: 25,
     fontFamily: secondaryFont,
   },
   browseButton: {
     backgroundColor: Colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 16,
   },
   browseButtonText: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: 'bold',
     fontFamily: secondaryFont,
   },
@@ -321,9 +307,8 @@ const styles = StyleSheet.create({
   },
   detailButtonText: {
     color: Colors.primary,
-    fontSize: 14,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 15,
+    fontFamily: fontButton,
   },
 });
 

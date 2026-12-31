@@ -15,8 +15,8 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import ConfirmModal from '../../components/ConfirmModal';
-import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {Colors, Radius} from '../../utils/colors';
+import {secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
   getManagementGroceryShop,
@@ -159,7 +159,17 @@ const GroceryManagementScreen = ({navigation}: any) => {
 
   return (
     <View style={styles.container}>
-      <TopBar navigation={navigation} title={t('restaurantGroceryManagement.title')} showBackButton onBackPress={() => navigation.goBack()} />
+      <TopBar navigation={navigation} title={t('restaurantGroceryManagement.title')} showBackButton onBackPress={() => navigation.goBack()}>
+        {shop && !editingShop ? (
+          <TouchableOpacity
+            style={styles.addButton}
+            onPress={() => navigation.navigate('GroceryProductForm', {shopId: shop!.id})}
+            activeOpacity={0.8}>
+            <IconWrapper name="add-circle-outline" size={22} color={Colors.text} />
+            <Text style={styles.addButtonText}>{t('restaurantGroceryManagement.newProduct')}</Text>
+          </TouchableOpacity>
+        ) : null}
+      </TopBar>
       <ScrollView
         style={styles.content}
         contentContainerStyle={styles.contentContainer}
@@ -172,7 +182,7 @@ const GroceryManagementScreen = ({navigation}: any) => {
               {t('restaurantGroceryManagement.noShopText')}
             </Text>
             <TouchableOpacity style={styles.addButton} onPress={openShopEditor} activeOpacity={0.8}>
-              <IconWrapper name="add-circle-outline" size={22} color={Colors.white} />
+              <IconWrapper name="add-circle-outline" size={22} color={Colors.text} />
               <Text style={styles.addButtonText}>{t('restaurantGroceryManagement.createShop')}</Text>
             </TouchableOpacity>
           </View>
@@ -271,13 +281,6 @@ const GroceryManagementScreen = ({navigation}: any) => {
               <Text style={[styles.addButtonText, styles.ordersButtonText]}>{t('restaurantGroceryManagement.viewOrders')}</Text>
             </TouchableOpacity>
 
-            <TouchableOpacity
-              style={styles.addButton}
-              onPress={() => navigation.navigate('GroceryProductForm', {shopId: shop!.id})}
-              activeOpacity={0.8}>
-              <IconWrapper name="add-circle-outline" size={22} color={Colors.white} />
-              <Text style={styles.addButtonText}>{t('restaurantGroceryManagement.newProduct')}</Text>
-            </TouchableOpacity>
 
             {products.length === 0 ? (
               <View style={styles.empty}>
@@ -345,7 +348,7 @@ const GroceryManagementScreen = ({navigation}: any) => {
                         <IconWrapper
                           name={product.is_active ? 'pause-circle-outline' : 'play-circle-outline'}
                           size={22}
-                          color={product.is_active ? Colors.warning : Colors.success}
+                          color={product.is_active ? Colors.text : Colors.success}
                         />
                       </TouchableOpacity>
                       <TouchableOpacity
@@ -394,36 +397,30 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   card: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
     marginBottom: 16,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
     color: Colors.darkGreen,
     marginBottom: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -436,16 +433,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.gray[100],
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     marginBottom: 16,
   },
   toggleLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   formActions: {
     flexDirection: 'row',
@@ -454,7 +450,7 @@ const styles = StyleSheet.create({
   formBtn: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -465,19 +461,17 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gray[100],
   },
   formBtnCancelText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   formBtnConfirm: {
     backgroundColor: Colors.darkGreen,
   },
   formBtnConfirmText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   shopHeaderRow: {
     flexDirection: 'row',
@@ -490,13 +484,12 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   shopName: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   shopDesc: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginTop: 4,
     fontFamily: secondaryFont,
@@ -508,24 +501,21 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingVertical: 12,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   statValue: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 24,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontDisplayMedium,
   },
   statValueWarning: {
     color: Colors.warning,
   },
   statLabel: {
-    fontSize: 10,
+    fontSize: 11,
     color: Colors.textLight,
     marginTop: 4,
     textAlign: 'center',
@@ -535,17 +525,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: Colors.darkGreen,
-    paddingVertical: 14,
+    minHeight: 52,
+    backgroundColor: Colors.mustard,
     paddingHorizontal: 20,
-    borderRadius: 12,
-    marginBottom: 16,
+    borderRadius: Radius.pill,
   },
   addButtonText: {
-    color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    color: Colors.text,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
   ordersButton: {
     backgroundColor: Colors.white,
@@ -560,14 +548,13 @@ const styles = StyleSheet.create({
     paddingVertical: 40,
   },
   emptyTitle: {
-    fontSize: 18,
-    fontWeight: '600',
+    fontSize: 19,
     color: Colors.text,
     marginTop: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptyText: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     textAlign: 'center',
     marginTop: 6,
@@ -576,10 +563,8 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   productCard: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 14,
     marginBottom: 12,
   },
@@ -593,12 +578,11 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   cardTitle: {
-    fontSize: 15,
-    fontWeight: '700',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
     flex: 1,
     marginRight: 8,
+    fontFamily: fontDisplayMedium,
   },
   cardMetaRow: {
     flexDirection: 'row',
@@ -606,21 +590,20 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   cardMeta: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   categoryBadge: {
     backgroundColor: Colors.olive + '30',
-    borderRadius: 999,
+    borderRadius: 16,
     paddingHorizontal: 10,
     paddingVertical: 3,
   },
   categoryBadgeText: {
-    fontSize: 11,
-    fontWeight: '600',
+    fontSize: 12,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   lowStockRow: {
     flexDirection: 'row',
@@ -629,12 +612,12 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   lowStockText: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.warning,
     fontFamily: secondaryFont,
   },
   statusBadge: {
-    borderRadius: 999,
+    borderRadius: 16,
     paddingHorizontal: 10,
     paddingVertical: 3,
     alignSelf: 'flex-start',
@@ -646,10 +629,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border,
   },
   statusBadgeText: {
-    fontSize: 11,
-    fontWeight: '600',
+    fontSize: 12,
     color: Colors.textDark,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   productActions: {
     flexDirection: 'row',
@@ -667,18 +649,17 @@ const styles = StyleSheet.create({
   stepperBtn: {
     width: 28,
     height: 28,
-    borderRadius: 14,
+    borderRadius: 16,
     backgroundColor: Colors.olive + '30',
     alignItems: 'center',
     justifyContent: 'center',
   },
   stockValue: {
-    fontSize: 14,
-    fontWeight: '700',
+    fontSize: 15,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     minWidth: 24,
     textAlign: 'center',
+    fontFamily: fontButton,
   },
   rowActions: {
     flexDirection: 'row',

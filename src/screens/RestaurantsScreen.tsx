@@ -3,7 +3,7 @@ import {useTranslation} from 'react-i18next';
 import {View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl} from 'react-native';
 import FilterModal, {type FilterOptions, type SelectedFilters} from '../components/FilterModal';
 import {Colors, Radius} from '../utils/colors';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import {fontButton, fontDisplay, fontHeading, fontUI} from '../utils/fonts';
 import IconWrapper from '../components/IconWrapper';
 import RestaurantCard from '../components/home/RestaurantCard';
@@ -22,6 +22,7 @@ const defaultFilterOptions: FilterOptions = {
 };
 
 const RestaurantsScreen = ({navigation, route}: any) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t} = useTranslation();
   const {setSearchQuery, setSearchResults, setIsSearching} = useSearch();
   const initialCategory = route.params?.categoryName ?? route.params?.category ?? null;
@@ -229,7 +230,7 @@ const RestaurantsScreen = ({navigation, route}: any) => {
           {loading ? t('restaurantsList.loading') : t('restaurantsList.availableCount', {count: restaurants.length})}
         </Text>
 
-        <View style={styles.restaurantsList}>
+        <View style={[styles.restaurantsList, {paddingBottom: tabBarHeight + 24}]}>
           {loading ? (
             <View style={styles.loadingWrap}>
               <ActivityIndicator size="large" color={Colors.primary} />
@@ -269,7 +270,7 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   title: {
-    fontSize: 30,
+    fontSize: 34,
     fontFamily: fontDisplay,
     color: Colors.text,
   },
@@ -282,36 +283,33 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   chip: {
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 18,
     paddingVertical: 11,
   },
   chipActive: {
     backgroundColor: Colors.darkGreen,
-    borderColor: Colors.darkGreen,
   },
   chipText: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontHeading,
     color: Colors.text,
   },
   chipTextActive: {
-    color: Colors.cream,
+    color: Colors.white,
   },
   filterChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 18,
     paddingVertical: 11,
   },
   countText: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontUI,
     color: Colors.textLight,
     paddingHorizontal: 22,
@@ -330,7 +328,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   errorText: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontUI,
     color: Colors.error,
     textAlign: 'center',
@@ -344,11 +342,11 @@ const styles = StyleSheet.create({
   },
   retryText: {
     color: Colors.white,
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontButton,
   },
   emptyText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.textLight,
     fontStyle: 'italic',

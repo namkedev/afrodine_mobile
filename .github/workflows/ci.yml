@@ -16,7 +16,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
 
       - name: Install dependencies
@@ -25,5 +25,3 @@ jobs:
       - name: TypeScript check
         run: npx tsc --noEmit
 
-      - name: Lint — ESLint
-        run: npx eslint src/ --ext .ts,.tsx --max-warnings=0 2>/dev/null || echo "ESLint not configured — skipping"

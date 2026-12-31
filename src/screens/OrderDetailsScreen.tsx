@@ -6,12 +6,11 @@ import {
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
-  Platform,
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import * as ordersApi from '../services/orders';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -200,7 +199,7 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 12,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -212,7 +211,7 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   errorText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     textAlign: 'center',
     marginTop: 8,
@@ -223,13 +222,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 24,
     backgroundColor: Colors.primary,
-    borderRadius: 12,
+    borderRadius: 16,
   },
   backButtonText: {
     color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
   header: {
     flexDirection: 'row',
@@ -249,12 +247,11 @@ const styles = StyleSheet.create({
     borderRadius: 8,
   },
   statusText: {
-    fontSize: 13,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 14,
+    fontFamily: fontButton,
   },
   date: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginBottom: 20,
     fontFamily: secondaryFont,
@@ -262,37 +259,27 @@ const styles = StyleSheet.create({
   block: {
     marginBottom: 20,
     padding: 16,
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.gray[100],
-    ...(Platform.OS !== 'web' && {
-      shadowColor: Colors.black,
-      shadowOffset: {width: 0, height: 1},
-      shadowOpacity: 0.05,
-      shadowRadius: 2,
-      elevation: 2,
-    }),
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
   },
   blockTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.text,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   blockText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   paymentSuccess: {
     color: Colors.success,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   paymentPending: {
     color: Colors.warning,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   itemRow: {
     flexDirection: 'row',
@@ -303,16 +290,15 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.gray[100],
   },
   itemName: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     flex: 1,
     fontFamily: secondaryFont,
   },
   itemPrice: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.primary,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   totalRow: {
     flexDirection: 'row',
@@ -321,11 +307,11 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 16,
     backgroundColor: Colors.primaryLight + '15',
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: 24,
   },
   totalLabel: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: 'bold',
     color: Colors.text,
     fontFamily: secondaryFont,
@@ -339,14 +325,13 @@ const styles = StyleSheet.create({
   detailButton: {
     backgroundColor: Colors.primary,
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
   },
   detailButtonText: {
     color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
 });
 

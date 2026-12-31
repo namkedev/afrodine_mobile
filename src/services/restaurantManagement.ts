@@ -96,6 +96,11 @@ export interface ManagementDish {
   is_available?: boolean;
   restaurant_id?: number;
   catering_only?: boolean;
+  diet_type?: string;
+  hidden_from_marketplace?: boolean;
+  is_grocery_product?: boolean;
+  allergens?: string[] | null;
+  weight_grams?: number | null;
 }
 
 export interface MenuWithDishes {
@@ -137,6 +142,10 @@ export interface DishCreatePayload {
   diet_type?: string;
   is_available?: boolean;
   catering_only?: boolean;
+  hidden_from_marketplace?: boolean;
+  is_grocery_product?: boolean;
+  allergens?: string[] | null;
+  weight_grams?: number | null;
 }
 
 export interface MenuCreatePayload {
@@ -156,6 +165,8 @@ export async function createDish(payload: DishCreatePayload): Promise<Management
     diet_type: payload.diet_type ?? 'none',
     is_available: payload.is_available ?? true,
     catering_only: payload.catering_only ?? false,
+    allergens: payload.allergens ?? [],
+    weight_grams: payload.weight_grams ?? null,
   });
   return data;
 }
@@ -170,8 +181,28 @@ export async function updateDish(dishId: number, payload: Partial<DishCreatePayl
     diet_type: payload.diet_type ?? 'none',
     is_available: payload.is_available ?? true,
     catering_only: payload.catering_only ?? false,
+    // Le PUT remplace tout le plat : sans ces champs, le backend les remettrait à false
+    hidden_from_marketplace: payload.hidden_from_marketplace ?? false,
+    is_grocery_product: payload.is_grocery_product ?? false,
+    // null = non envoyé : le backend garde les valeurs enregistrées
+    allergens: payload.allergens ?? null,
+    weight_grams: payload.weight_grams ?? null,
   });
   return data;
+}
+
+/** « Épuisé » : bascule la disponibilité d'un plat (masqué de la boutique client quand épuisé) */
+export async function toggleDishAvailability(dishId: number): Promise<ManagementDish> {
+  const { data } = await api.put<ManagementDish>(`${BASE}/dishes/${dishId}/toggle`);
+  return data;
+}
+
+/** Boutique ouverte / fermée : fermée, plus aucune nouvelle commande */
+export async function setAcceptingOrders(isAcceptingOrders: boolean): Promise<boolean> {
+  const { data } = await api.put<{ is_accepting_orders: boolean }>(`${BASE}/accepting-orders`, {
+    is_accepting_orders: isAcceptingOrders,
+  });
+  return data.is_accepting_orders;
 }
 
 export async function createMenu(payload: MenuCreatePayload): Promise<MenuRead> {
@@ -273,6 +304,8 @@ export interface RestaurantProfileRead {
   minimum_order?: number;
   rating?: number;
   is_active?: boolean;
+  is_certified?: boolean;
+  is_accepting_orders?: boolean;
   bio?: string;
   website_url?: string;
   facebook_link?: string;
@@ -727,6 +760,41 @@ export async function uploadManagementImage(
     { headers: { 'Content-Type': 'multipart/form-data' } },
   );
   return { image_url: data?.image_url ?? '' };
+}
+
+// --- Images du restaurant (photo principale, galerie...) ---
+export type RestaurantImageType = 'restaurant' | 'gallery' | 'banner' | 'logo' | 'slide' | 'card';
+
+export interface RestaurantImage {
+  id: number;
+  image_url: string;
+  image_type: RestaurantImageType;
+  is_primary: boolean;
+  sort_order: number;
+}
+
+export async function getRestaurantImages(imageType?: RestaurantImageType): Promise<RestaurantImage[]> {
+  const { data } = await api.get<RestaurantImage[]>(`${BASE}/images`, {
+    params: imageType ? { image_type: imageType } : undefined,
+  });
+  return Array.isArray(data) ? data : [];
+}
+
+export async function addRestaurantImage(
+  imageUrl: string,
+  imageType: RestaurantImageType,
+  isPrimary = false,
+): Promise<RestaurantImage> {
+  const { data } = await api.post<RestaurantImage>(`${BASE}/images`, {
+    image_url: imageUrl,
+    image_type: imageType,
+    is_primary: isPrimary,
+  });
+  return data;
+}
+
+export async function deleteRestaurantImage(imageId: number): Promise<void> {
+  await api.delete(`${BASE}/images/${imageId}`);
 }
 
 /** Upload depuis un File (web) : envoie vers le CDN via l’API management. */

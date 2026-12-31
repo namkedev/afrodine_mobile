@@ -6,7 +6,6 @@ import {
   ScrollView,
   RefreshControl,
   ActivityIndicator,
-  SectionList,
   TouchableOpacity,
   Modal,
   TextInput,
@@ -19,9 +18,10 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
+import CustomToggle from '../../components/CustomToggle';
 import ConfirmModal from '../../components/ConfirmModal';
-import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {Colors, Radius, Shadows} from '../../utils/colors';
+import {secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
   getMenusWithDishes,
@@ -29,10 +29,13 @@ import {
   getManagementSupplements,
   createManagementSupplement,
   createDish,
+  updateDish,
+  toggleDishAvailability,
   createMenu,
   deleteDish,
   deleteMenu,
   addDishesToMenu,
+  uploadManagementImage,
   uploadManagementImageFile,
   type MenuWithDishes,
   type ManagementDish,
@@ -42,12 +45,23 @@ import {getAbsoluteImageUrl} from '../../utils/api';
 
 const DEFAULT_IMAGE_URL = 'https://placehold.co/400x300?text=Plat';
 
-type Section = {
-  title: string;
-  data: { id: number; name: string; description?: string; price: number; dish_image_url?: string }[];
-  isAllDishes?: boolean;
-  menuId?: number;
-};
+// Commission ajoutée au prix voulu par le restaurant (= PLATFORM_COMMISSION_RATE de l'API) :
+// le restaurant saisit ce qu'il touche, le prix enregistré et affiché au client est majoré de 10 %.
+const COMMISSION_RATE = 0.1;
+const round2 = (n: number) => Math.round(n * 100) / 100;
+const toClientPrice = (restaurantPrice: number) => round2(restaurantPrice * (1 + COMMISSION_RATE));
+const toRestaurantPrice = (clientPrice: number) => round2(clientPrice / (1 + COMMISSION_RATE));
+
+// Les 14 allergènes à déclaration obligatoire (LMIV) — mêmes codes que DISH_ALLERGENS de l'API
+const ALLERGEN_CODES = [
+  'gluten', 'crustaceans', 'eggs', 'fish', 'peanuts', 'soy', 'milk',
+  'nuts', 'celery', 'mustard', 'sesame', 'sulphites', 'lupin', 'molluscs',
+];
+
+const ImagePicker = Platform.OS !== 'web' ? require('react-native-image-picker') : null;
+
+// Un onglet par type d'élément ; le bouton + crée un élément du type de l'onglet courant
+type TabKey = 'dishes' | 'menus' | 'supplements';
 
 type DeleteTarget = { type: 'dish'; id: number; name: string } | { type: 'menu'; id: number; name: string } | null;
 
@@ -66,14 +80,18 @@ const RestaurantMenuScreen = ({navigation}: any) => {
   const [dishPrice, setDishPrice] = useState('');
   const [dishImageUrl, setDishImageUrl] = useState('');
   const [dishCateringOnly, setDishCateringOnly] = useState(false);
+  const [dishWeight, setDishWeight] = useState('');
+  const [dishAllergens, setDishAllergens] = useState<string[]>([]);
+  const [togglingDishId, setTogglingDishId] = useState<number | null>(null);
+  // Plat en cours de modification ; null = création
+  const [editingDish, setEditingDish] = useState<ManagementDish | null>(null);
   const [menuName, setMenuName] = useState('');
   const [menuDesc, setMenuDesc] = useState('');
   const [menuPrice, setMenuPrice] = useState('');
   const [menuImageUrl, setMenuImageUrl] = useState('');
   const [uploadingMenuImage, setUploadingMenuImage] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<DeleteTarget>(null);
-  const [confirmCreateDish, setConfirmCreateDish] = useState(false);
-  const [confirmCreateMenu, setConfirmCreateMenu] = useState(false);
+  const [activeTab, setActiveTab] = useState<TabKey>('dishes');
   const [addDishToMenuTarget, setAddDishToMenuTarget] = useState<{ dishId: number; dishName: string } | null>(null);
   const [uploadingImage, setUploadingImage] = useState(false);
   const fileInputRef = useRef<{ click: () => void; value?: string } | null>(null);
@@ -143,16 +161,53 @@ const RestaurantMenuScreen = ({navigation}: any) => {
   };
 
   const openDishModal = () => {
+    setEditingDish(null);
     setDishName('');
     setDishDesc('');
     setDishPrice('');
     setDishImageUrl('');
     setDishCateringOnly(false);
+    setDishWeight('');
+    setDishAllergens([]);
     setModalDish(true);
   };
 
+  const openEditDish = (dish: ManagementDish) => {
+    setEditingDish(dish);
+    setDishName(dish.name);
+    setDishDesc(dish.description ?? '');
+    setDishPrice(String(toRestaurantPrice(dish.price)));
+    setDishImageUrl(dish.dish_image_url ?? '');
+    setDishCateringOnly(!!dish.catering_only);
+    setDishWeight(dish.weight_grams ? String(dish.weight_grams) : '');
+    setDishAllergens(Array.isArray(dish.allergens) ? dish.allergens : []);
+    setModalDish(true);
+  };
+
+  // Mobile : galerie du téléphone puis envoi au CDN (le web passe par un <input type="file">)
+  const pickAndUploadNative = (folder: 'dishes' | 'menus', setUploading: (v: boolean) => void, setUrl: (url: string) => void) => {
+    ImagePicker.launchImageLibrary({mediaType: 'photo', quality: 0.8}, async (response: any) => {
+      if (response.didCancel || response.errorCode) return;
+      const asset = response.assets?.[0];
+      if (!asset?.uri) return;
+      setUploading(true);
+      try {
+        const {image_url} = await uploadManagementImage(asset.uri, asset.fileName || 'image.jpg', asset.type || 'image/jpeg', folder);
+        setUrl(image_url || '');
+      } catch {
+        alert(t('restaurantMenu.errorTitle'), t('restaurantMenu.uploadError'));
+      } finally {
+        setUploading(false);
+      }
+    });
+  };
+
   const handleImagePick = () => {
-    fileInputRef.current?.click();
+    if (Platform.OS === 'web') {
+      fileInputRef.current?.click();
+      return;
+    }
+    pickAndUploadNative('dishes', setUploadingImage, setDishImageUrl);
   };
 
   useEffect(() => {
@@ -234,30 +289,49 @@ const RestaurantMenuScreen = ({navigation}: any) => {
       menuFileInputRef.current?.click();
       return;
     }
-    alert(
-      t('restaurantMenu.menuImageTitle'),
-      t('restaurantMenu.menuImageMobileHint'),
-    );
+    pickAndUploadNative('menus', setUploadingMenuImage, setMenuImageUrl);
   };
 
   const doCreateDish = async () => {
     const name = dishName.trim();
-    const price = parseFloat(dishPrice.replace(',', '.'));
-    setConfirmCreateDish(false);
+    const price = toClientPrice(parseFloat(dishPrice.replace(',', '.')));
     setSubmitting(true);
     try {
-      await createDish({
-        name,
-        description: dishDesc.trim() || undefined,
-        price,
-        dish_image_url: dishImageUrl.trim() || DEFAULT_IMAGE_URL,
-        catering_only: dishCateringOnly,
-      });
+      if (editingDish) {
+        // Champs non modifiables ici repris du plat existant (le PUT remplace tout)
+        await updateDish(editingDish.id, {
+          name,
+          description: dishDesc.trim() || undefined,
+          price,
+          dish_image_url: dishImageUrl.trim() || DEFAULT_IMAGE_URL,
+          catering_only: dishCateringOnly,
+          category_id: editingDish.category_id,
+          diet_type: editingDish.diet_type,
+          is_available: editingDish.is_available,
+          hidden_from_marketplace: editingDish.hidden_from_marketplace,
+          is_grocery_product: editingDish.is_grocery_product,
+          allergens: dishAllergens,
+          weight_grams: parseInt(dishWeight, 10),
+        });
+      } else {
+        await createDish({
+          name,
+          description: dishDesc.trim() || undefined,
+          price,
+          dish_image_url: dishImageUrl.trim() || DEFAULT_IMAGE_URL,
+          catering_only: dishCateringOnly,
+          allergens: dishAllergens,
+          weight_grams: parseInt(dishWeight, 10),
+        });
+      }
       setModalDish(false);
       load();
-      alert(t('restaurantMenu.successTitle'), t('restaurantMenu.dishCreated'));
+      alert(t('restaurantMenu.successTitle'), t(editingDish ? 'restaurantMenu.dishUpdated' : 'restaurantMenu.dishCreated'));
     } catch (e: any) {
-      alert(t('restaurantMenu.errorTitle'), formatAxiosError(e, t('restaurantMenu.createDishError')));
+      alert(
+        t('restaurantMenu.errorTitle'),
+        formatAxiosError(e, t(editingDish ? 'restaurantMenu.updateDishError' : 'restaurantMenu.createDishError')),
+      );
     } finally {
       setSubmitting(false);
     }
@@ -274,13 +348,16 @@ const RestaurantMenuScreen = ({navigation}: any) => {
       alert(t('restaurantMenu.errorTitle'), t('restaurantMenu.invalidPrice'));
       return;
     }
-    setConfirmCreateDish(true);
+    if (!(parseInt(dishWeight, 10) > 0)) {
+      alert(t('restaurantMenu.errorTitle'), t('restaurantMenu.weightRequired'));
+      return;
+    }
+    doCreateDish();
   };
 
   const doCreateMenu = async () => {
     const name = menuName.trim();
     const priceNum = menuPrice.trim() ? parseFloat(menuPrice.replace(',', '.')) : undefined;
-    setConfirmCreateMenu(false);
     setSubmitting(true);
     try {
       await createMenu({
@@ -305,7 +382,7 @@ const RestaurantMenuScreen = ({navigation}: any) => {
       alert(t('restaurantMenu.errorTitle'), t('restaurantMenu.menuNameRequired'));
       return;
     }
-    setConfirmCreateMenu(true);
+    doCreateMenu();
   };
 
   const handleConfirmDelete = async () => {
@@ -326,57 +403,33 @@ const RestaurantMenuScreen = ({navigation}: any) => {
     }
   };
 
-  const allSections: Section[] = [
-    ...(allDishes.length > 0 ? [{ title: t('restaurantMenu.allDishes'), data: allDishes, isAllDishes: true as const }] : []),
-    ...menus.map((m) => ({
-      title: m.name,
-      data: (m.dishes ?? []).map((d) => ({ ...d, dish_image_url: d.dish_image_url ?? (d as any).image_url })),
-      isAllDishes: false as const,
-      menuId: m.id,
-    })),
-  ];
-
   const searchLower = searchQuery.trim().toLowerCase();
-  const sections: Section[] = searchLower
-    ? allSections
-        .map((sec) => ({
-          ...sec,
-          data: sec.data.filter(
-            (item) =>
-              item.name.toLowerCase().includes(searchLower) ||
-              sec.title.toLowerCase().includes(searchLower),
-          ),
-        }))
-        .filter((sec) => sec.data.length > 0)
-    : allSections;
-
-  const renderSectionHeader = ({ section }: { section: Section }) => {
-    const menu = menus.find(m => m.name === section.title);
-    return (
-      <View style={styles.sectionHeader}>
-        <View style={styles.sectionHeaderLeft}>
-          <IconWrapper name="restaurant-outline" size={22} color={Colors.darkGreen} />
-          <Text style={styles.sectionTitle}>{section.title}</Text>
-        </View>
-        {menu != null && (
-          <TouchableOpacity
-            hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-            onPress={() => setDeleteTarget({ type: 'menu', id: menu.id, name: menu.name })}
-            style={styles.deleteIconBtn}>
-            <IconWrapper name="trash-outline" size={22} color={Colors.white} />
-          </TouchableOpacity>
-        )}
-      </View>
-    );
-  };
-
+  const matches = (text?: string) => !searchLower || (text ?? '').toLowerCase().includes(searchLower);
+  const getDishName = (dishId: number) => allDishes.find((d) => d.id === dishId)?.name;
   const getSupplementsForDish = (dishId: number) => supplements.filter((s) => s.dish_id === dishId);
 
-  const renderItem = ({ item, section }: { item: { id: number; name: string; description?: string; price: number; dish_image_url?: string }; section: Section }) => {
+  const visibleDishes = allDishes.filter((d) => matches(d.name) || matches(d.description));
+  const visibleMenus = menus.filter((m) => matches(m.name) || (m.dishes ?? []).some((d) => matches(d.name)));
+  const visibleSupplements = supplements.filter((s) => matches(s.name) || matches(getDishName(s.dish_id)));
+
+  // « Épuisé » en un geste : le plat disparaît (ou réapparaît) aussitôt de la boutique client
+  const handleToggleAvailability = async (dish: ManagementDish) => {
+    setTogglingDishId(dish.id);
+    try {
+      const updated = await toggleDishAvailability(dish.id);
+      setAllDishes(prev => prev.map(d => (d.id === dish.id ? { ...d, is_available: updated.is_available } : d)));
+    } catch (e: any) {
+      alert(t('restaurantMenu.errorTitle'), formatAxiosError(e, t('restaurantMenu.toggleError')));
+    } finally {
+      setTogglingDishId(null);
+    }
+  };
+
+  const renderDishCard = (item: ManagementDish) => {
     const dishSupplements = getSupplementsForDish(item.id);
     const imageUrl = item.dish_image_url ?? (item as any).image_url;
     return (
-      <View style={styles.dishRow}>
+      <View key={item.id} style={styles.card}>
         <View style={styles.dishThumbWrap}>
           {imageUrl ? (
             <Image
@@ -389,7 +442,7 @@ const RestaurantMenuScreen = ({navigation}: any) => {
           )}
         </View>
         <View style={styles.dishInfo}>
-          <Text style={styles.dishName}>{item.name}</Text>
+          <Text style={styles.dishName} numberOfLines={1}>{item.name}</Text>
           {item.description ? (
             <Text style={styles.dishDesc} numberOfLines={2}>{item.description}</Text>
           ) : null}
@@ -400,28 +453,88 @@ const RestaurantMenuScreen = ({navigation}: any) => {
               ))}
             </View>
           )}
-        </View>
-        <View style={styles.dishRight}>
           <Text style={styles.dishPrice}>{item.price.toFixed(2)} €</Text>
-          {!section.isAllDishes ? (
-            <TouchableOpacity
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-              onPress={() => setDeleteTarget({ type: 'dish', id: item.id, name: item.name })}
-              style={styles.deleteIconBtnRow}>
-              <IconWrapper name="trash-outline" size={20} color={Colors.error} />
-            </TouchableOpacity>
-          ) : (
-            <TouchableOpacity
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-              onPress={() => setAddDishToMenuTarget({ dishId: item.id, dishName: item.name })}
-              style={styles.addToMenuBtn}>
-              <IconWrapper name="add-outline" size={20} color={Colors.darkGreen} />
-            </TouchableOpacity>
-          )}
+          <View style={styles.availabilityRow}>
+            <CustomToggle
+              value={item.is_available !== false}
+              onValueChange={() => handleToggleAvailability(item)}
+              disabled={togglingDishId === item.id}
+            />
+            <Text style={styles.metaText}>
+              {item.is_available === false ? t('restaurantMenu.soldOut') : t('restaurantMenu.available')}
+            </Text>
+          </View>
+        </View>
+        <View style={styles.cardActions}>
+          <TouchableOpacity
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            onPress={() => openEditDish(item)}
+            style={styles.iconBtn}>
+            <IconWrapper name="create-outline" size={21} color={Colors.darkGreen} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            onPress={() => setAddDishToMenuTarget({ dishId: item.id, dishName: item.name })}
+            style={styles.iconBtn}>
+            <IconWrapper name="add-circle-outline" size={22} color={Colors.darkGreen} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            onPress={() => setDeleteTarget({ type: 'dish', id: item.id, name: item.name })}
+            style={styles.iconBtn}>
+            <IconWrapper name="trash-outline" size={20} color={Colors.error} />
+          </TouchableOpacity>
         </View>
       </View>
     );
   };
+
+  const renderMenuCard = (menu: MenuWithDishes) => {
+    const dishes = menu.dishes ?? [];
+    return (
+      <View key={menu.id} style={styles.menuCard}>
+        <View style={styles.menuCardHeader}>
+          <View style={styles.menuCardTitleWrap}>
+            <Text style={styles.menuCardTitle} numberOfLines={1}>{menu.name}</Text>
+            <Text style={styles.metaText}>{t('restaurantMenu.dishCount', {count: dishes.length})}</Text>
+          </View>
+          <TouchableOpacity
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            onPress={() => setDeleteTarget({ type: 'menu', id: menu.id, name: menu.name })}
+            style={styles.iconBtn}>
+            <IconWrapper name="trash-outline" size={20} color={Colors.error} />
+          </TouchableOpacity>
+        </View>
+        {dishes.length === 0 ? (
+          <Text style={styles.metaText}>{t('restaurantMenu.menuEmpty')}</Text>
+        ) : (
+          dishes.map((d) => (
+            <View key={d.id} style={styles.menuDishRow}>
+              <Text style={styles.menuDishName} numberOfLines={1}>{d.name}</Text>
+              <Text style={styles.menuDishPrice}>{d.price.toFixed(2)} €</Text>
+            </View>
+          ))
+        )}
+      </View>
+    );
+  };
+
+  const renderSupplementRow = (s: ManagementSupplement) => (
+    <View key={s.id} style={styles.supplementCard}>
+      <View style={styles.menuCardTitleWrap}>
+        <Text style={styles.dishName} numberOfLines={1}>{s.name}</Text>
+        <Text style={styles.metaText}>{t('restaurantMenu.forDish', {name: getDishName(s.dish_id) ?? '—'})}</Text>
+      </View>
+      <Text style={styles.dishPrice}>+{s.price.toFixed(2)} €</Text>
+    </View>
+  );
+
+  const renderEmpty = (emptyKey: 'restaurantMenu.noDishes' | 'restaurantMenu.noMenus' | 'restaurantMenu.noSupplements') => (
+    <View style={styles.empty}>
+      <IconWrapper name="restaurant-outline" size={48} color={Colors.textLight} />
+      <Text style={styles.emptyText}>{searchLower ? t('restaurantMenu.noResults') : t(emptyKey)}</Text>
+    </View>
+  );
 
   const openSupplementModal = () => {
     setSupplementName('');
@@ -458,8 +571,51 @@ const RestaurantMenuScreen = ({navigation}: any) => {
     }
   };
 
-  const ListHeader = (
-    <>
+  const tabs: { key: TabKey; count: number }[] = [
+    { key: 'dishes', count: allDishes.length },
+    { key: 'menus', count: menus.length },
+    { key: 'supplements', count: supplements.length },
+  ];
+  const openCreateModal =
+    activeTab === 'dishes' ? openDishModal : activeTab === 'menus' ? openMenuModal : openSupplementModal;
+
+  if (loading) {
+    return (
+      <View style={styles.container}>
+        <TopBar navigation={navigation} title={t('restaurantMenu.title')} />
+        <View style={styles.centered}>
+          <ActivityIndicator size="large" color={Colors.darkGreen} />
+        </View>
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.container}>
+      <TopBar navigation={navigation} title={t('restaurantMenu.title')}>
+        <TouchableOpacity style={styles.createBtn} onPress={openCreateModal} activeOpacity={0.85}>
+          <IconWrapper name="add" size={20} color={Colors.text} />
+          <Text style={styles.createBtnText}>
+            {t(activeTab === 'dishes' ? 'restaurantMenu.newDish' : activeTab === 'menus' ? 'restaurantMenu.newMenu' : 'restaurantMenu.newSupplement')}
+          </Text>
+        </TouchableOpacity>
+      </TopBar>
+      <View style={styles.tabs}>
+        {tabs.map((tab) => {
+          const active = tab.key === activeTab;
+          return (
+            <TouchableOpacity
+              key={tab.key}
+              style={[styles.tab, active && styles.tabActive]}
+              onPress={() => setActiveTab(tab.key)}
+              activeOpacity={0.8}>
+              <Text style={[styles.tabText, active && styles.tabTextActive]} numberOfLines={1}>
+                {t(`restaurantMenu.tabs.${tab.key}`)} ({tab.count})
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
       <View style={styles.searchWrap}>
         <IconWrapper name="search-outline" size={20} color={Colors.textLight} />
         <TextInput
@@ -475,75 +631,28 @@ const RestaurantMenuScreen = ({navigation}: any) => {
           </TouchableOpacity>
         ) : null}
       </View>
-      <View style={styles.addActionsBlock}>
-        <View style={styles.addRow}>
-          <TouchableOpacity style={styles.addButton} onPress={openDishModal}>
-            <IconWrapper name="add" size={22} color={Colors.white} />
-            <Text style={styles.addButtonText}>{t('restaurantMenu.dish')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.addButton} onPress={openMenuModal}>
-            <IconWrapper name="add" size={22} color={Colors.white} />
-            <Text style={styles.addButtonText}>{t('restaurantMenu.menu')}</Text>
-          </TouchableOpacity>
-        </View>
-        <TouchableOpacity style={styles.addButtonSupplement} onPress={openSupplementModal}>
-          <IconWrapper name="add-outline" size={22} color={Colors.white} />
-          <Text style={styles.addButtonSupplementText}>{t('restaurantMenu.supplement')}</Text>
-        </TouchableOpacity>
-      </View>
-    </>
-  );
-
-  if (loading) {
-    return (
-      <View style={styles.container}>
-        <TopBar navigation={navigation} title={t('restaurantMenu.title')} />
-        <View style={styles.centered}>
-          <ActivityIndicator size="large" color={Colors.darkGreen} />
-        </View>
-      </View>
-    );
-  }
-
-  return (
-    <View style={styles.container}>
-      <TopBar navigation={navigation} title={t('restaurantMenu.title')} />
-      {sections.length === 0 ? (
-        <ScrollView
-          style={styles.content}
-          contentContainerStyle={styles.emptyScroll}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[Colors.darkGreen]} />
-          }>
-          {ListHeader}
-          <View style={styles.empty}>
-            <IconWrapper name="restaurant-outline" size={56} color={Colors.textLight} />
-            <Text style={styles.emptyTitle}>{t('restaurantMenu.noDishOrMenu')}</Text>
-            <Text style={styles.emptyText}>{t('restaurantMenu.noDishOrMenuSubtitle')}</Text>
-          </View>
-        </ScrollView>
-      ) : (
-        <SectionList
-          sections={sections}
-          keyExtractor={(item) => String(item.id)}
-          renderItem={renderItem}
-          renderSectionHeader={renderSectionHeader}
-          ListHeaderComponent={ListHeader}
-          stickySectionHeadersEnabled
-          contentContainerStyle={styles.listContent}
-          refreshControl={
-            <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[Colors.darkGreen]} />
-          }
-          ListFooterComponent={<View style={{ height: 24 }} />}
-        />
-      )}
-
+      <ScrollView
+        style={styles.content}
+        contentContainerStyle={styles.listContent}
+        keyboardShouldPersistTaps="handled"
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[Colors.darkGreen]} />
+        }>
+        {activeTab === 'dishes' &&
+          (visibleDishes.length > 0 ? visibleDishes.map(renderDishCard) : renderEmpty('restaurantMenu.noDishes'))}
+        {activeTab === 'menus' &&
+          (visibleMenus.length > 0 ? visibleMenus.map(renderMenuCard) : renderEmpty('restaurantMenu.noMenus'))}
+        {activeTab === 'supplements' &&
+          (visibleSupplements.length > 0
+            ? visibleSupplements.map(renderSupplementRow)
+            : renderEmpty('restaurantMenu.noSupplements'))}
+      </ScrollView>
       <Modal visible={modalDish} animationType="fade" presentationStyle="pageSheet">
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
           style={styles.modalFullScreen}>
           <View style={styles.modalFullHeader}>
-            <Text style={styles.modalFullTitle}>{t('restaurantMenu.newDish')}</Text>
+            <Text style={styles.modalFullTitle}>{t(editingDish ? 'restaurantMenu.editDish' : 'restaurantMenu.newDish')}</Text>
             <TouchableOpacity
               onPress={() => setModalDish(false)}
               style={styles.modalCloseBtn}
@@ -580,6 +689,15 @@ const RestaurantMenuScreen = ({navigation}: any) => {
               placeholderTextColor={Colors.textLight}
               keyboardType="decimal-pad"
             />
+            {parseFloat(dishPrice.replace(',', '.')) > 0 && (
+              <Text style={styles.clientPriceHint}>
+                {t('restaurantMenu.clientPriceHint', {
+                  price: toClientPrice(parseFloat(dishPrice.replace(',', '.'))).toFixed(2),
+                  rate: COMMISSION_RATE * 100,
+                  commission: (toClientPrice(parseFloat(dishPrice.replace(',', '.'))) - parseFloat(dishPrice.replace(',', '.'))).toFixed(2),
+                })}
+              </Text>
+            )}
             <View style={styles.imageUploadSection}>
               <Text style={styles.imageUploadLabel}>{t('restaurantMenu.dishPhoto')}</Text>
               <TextInput
@@ -611,6 +729,31 @@ const RestaurantMenuScreen = ({navigation}: any) => {
                 </TouchableOpacity>
               )}
             </View>
+            <TextInput
+              style={styles.input}
+              placeholder={t('restaurantMenu.weightPlaceholder')}
+              value={dishWeight}
+              onChangeText={setDishWeight}
+              placeholderTextColor={Colors.textLight}
+              keyboardType="number-pad"
+            />
+            <Text style={styles.imageUploadLabel}>{t('restaurantMenu.allergensLabel')}</Text>
+            <Text style={styles.clientPriceHint}>{t('restaurantMenu.allergensHint')}</Text>
+            <View style={styles.allergenGrid}>
+              {ALLERGEN_CODES.map(code => {
+                const selected = dishAllergens.includes(code);
+                return (
+                  <TouchableOpacity
+                    key={code}
+                    onPress={() => setDishAllergens(prev => (selected ? prev.filter(a => a !== code) : [...prev, code]))}
+                    style={[styles.allergenChip, selected && styles.allergenChipSelected]}>
+                    <Text style={[styles.allergenChipText, selected && styles.allergenChipTextSelected]}>
+                      {t(`allergens.${code}`)}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })}
+            </View>
             <View style={styles.toggleRow}>
               <View style={styles.toggleInfo}>
                 <Text style={styles.toggleLabel}>{t('restaurantMenu.cateringOnly')}</Text>
@@ -627,7 +770,11 @@ const RestaurantMenuScreen = ({navigation}: any) => {
               style={[styles.submitBtn, submitting && styles.submitBtnDisabled]}
               onPress={handleCreateDish}
               disabled={submitting}>
-              <Text style={styles.submitBtnText}>{submitting ? t('restaurantMenu.creating') : t('restaurantMenu.createDish')}</Text>
+              <Text style={styles.submitBtnText}>
+                {editingDish
+                  ? submitting ? t('restaurantMenu.saving') : t('restaurantMenu.saveDish')
+                  : submitting ? t('restaurantMenu.creating') : t('restaurantMenu.createDish')}
+              </Text>
             </TouchableOpacity>
           </ScrollView>
         </KeyboardAvoidingView>
@@ -705,26 +852,6 @@ const RestaurantMenuScreen = ({navigation}: any) => {
         </KeyboardAvoidingView>
       </Modal>
 
-      <ConfirmModal
-        visible={confirmCreateDish}
-        title={t('restaurantMenu.createDishConfirmTitle')}
-        message={t('restaurantMenu.createDishConfirmMessage', {name: dishName.trim() || '—', price: dishPrice || '0'})}
-        confirmLabel={t('restaurantMenu.create')}
-        cancelLabel={t('restaurantMenu.cancel')}
-        variant="primary"
-        onConfirm={doCreateDish}
-        onCancel={() => setConfirmCreateDish(false)}
-      />
-      <ConfirmModal
-        visible={confirmCreateMenu}
-        title={t('restaurantMenu.createMenuConfirmTitle')}
-        message={t('restaurantMenu.createMenuConfirmMessage', {name: menuName.trim() || '—', priceSuffix: menuPrice.trim() ? ` • ${menuPrice} €` : ''})}
-        confirmLabel={t('restaurantMenu.create')}
-        cancelLabel={t('restaurantMenu.cancel')}
-        variant="primary"
-        onConfirm={doCreateMenu}
-        onCancel={() => setConfirmCreateMenu(false)}
-      />
       {/* Modal Nouveau supplément (slide vers le haut, comme Nouveau plat) */}
       <Modal visible={modalSupplement} animationType="fade" presentationStyle="pageSheet">
         <KeyboardAvoidingView
@@ -858,92 +985,160 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
   },
-  emptyScroll: {
-    padding: 16,
-    paddingBottom: 32,
-  },
   centered: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  addActionsBlock: {
-    backgroundColor: Colors.white,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-    paddingHorizontal: 16,
-    paddingTop: 12,
-    paddingBottom: 12,
-  },
-  addRow: {
+  tabs: {
     flexDirection: 'row',
+    marginHorizontal: 16,
+    marginTop: 12,
+    padding: 4,
+    borderRadius: Radius.pill,
+    backgroundColor: Colors.surface,
+    ...Shadows.sm,
+  },
+  tab: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 9,
+    paddingHorizontal: 4,
+    borderRadius: Radius.pill,
+  },
+  tabActive: {
+    backgroundColor: Colors.darkGreen,
+  },
+  tabText: {
+    fontSize: 14,
+    fontFamily: secondaryFont,
+    color: Colors.text,
+  },
+  tabTextActive: {
+    color: Colors.white,
+    fontFamily: fontButton,
+  },
+  card: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    backgroundColor: Colors.surface,
+    padding: 12,
+    marginBottom: 12,
+    borderRadius: Radius.md,
+    ...Shadows.sm,
+  },
+  availabilityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 8,
+  },
+  cardActions: {
+    alignItems: 'center',
     gap: 12,
   },
-  addButton: {
+  iconBtn: {
+    padding: 4,
+  },
+  menuCard: {
+    backgroundColor: Colors.surface,
+    padding: 16,
+    marginBottom: 12,
+    borderRadius: Radius.md,
+    ...Shadows.sm,
+  },
+  menuCardHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  menuCardTitleWrap: {
     flex: 1,
+    marginRight: 12,
+  },
+  menuCardTitle: {
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
+  },
+  metaText: {
+    fontSize: 13,
+    color: Colors.textLight,
+    marginTop: 2,
+  },
+  menuDishRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 8,
+    borderTopWidth: 1,
+    borderTopColor: Colors.border,
+  },
+  menuDishName: {
+    flex: 1,
+    fontSize: 15,
+    color: Colors.text,
+    marginRight: 12,
+  },
+  menuDishPrice: {
+    fontSize: 15,
+    color: Colors.darkGreen,
+    fontFamily: fontButton,
+  },
+  supplementCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.surface,
+    padding: 14,
+    marginBottom: 10,
+    borderRadius: Radius.md,
+    ...Shadows.sm,
+  },
+  createBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 8,
-    backgroundColor: Colors.darkGreen,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 10,
+    minHeight: 52,
+    backgroundColor: Colors.mustard,
+    paddingHorizontal: 20,
+    borderRadius: Radius.pill,
   },
-  addButtonText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: Colors.white,
-  },
-  addButtonSupplement: {
-    marginTop: 10,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: Colors.darkGreen,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-    borderRadius: 10,
-  },
-  addButtonSupplementText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: Colors.white,
+  createBtnText: {
+    fontSize: 16,
+    fontFamily: fontButton,
+    color: Colors.text,
   },
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.pill,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
     marginHorizontal: 16,
     marginTop: 12,
-    marginBottom: 4,
     gap: 8,
+    ...Shadows.sm,
   },
   searchInput: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.darkGreen,
     paddingVertical: 4,
   },
   inputLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 8,
+    fontFamily: fontButton,
   },
   dishPickList: {
     marginBottom: 16,
     maxHeight: 220,
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     overflow: 'hidden',
   },
   dishPickRow: {
@@ -959,7 +1154,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundLight,
   },
   dishPickName: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.darkGreen,
     flex: 1,
   },
@@ -971,80 +1166,36 @@ const styles = StyleSheet.create({
   modalBtnCancel: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.border,
     alignItems: 'center',
   },
   modalBtnConfirm: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.darkGreen,
     alignItems: 'center',
   },
   modalBtnCancelText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   modalBtnConfirmText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.white,
+    fontFamily: fontButton,
   },
   listContent: {
     padding: 16,
-    paddingBottom: 32,
-  },
-  sectionHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    backgroundColor: Colors.darkGreen,
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    marginTop: 16,
-    borderRadius: 10,
-    gap: 10,
-  },
-  sectionHeaderLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    flex: 1,
-  },
-  deleteIconBtn: {
-    padding: 4,
-  },
-  deleteIconBtnRow: {
-    padding: 4,
-    marginLeft: 8,
-  },
-  dishRight: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  sectionTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: Colors.white,
-    fontFamily: secondaryFont,
-  },
-  dishRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    backgroundColor: Colors.white,
-    padding: 14,
-    marginTop: 8,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    // Laisse la place au bouton + flottant
+    paddingBottom: 100,
   },
   dishThumbWrap: {
     width: 64,
     height: 64,
-    borderRadius: 10,
+    borderRadius: 16,
     marginRight: 12,
     backgroundColor: Colors.gray[100],
     overflow: 'hidden',
@@ -1056,33 +1207,27 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   dishName: {
-    fontSize: 16,
-    fontWeight: '600',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   dishDesc: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginTop: 4,
   },
   dishPrice: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
     color: Colors.darkGreen,
+    marginTop: 6,
+    fontFamily: fontButton,
   },
   empty: {
     alignItems: 'center',
     paddingVertical: 48,
   },
-  emptyTitle: {
-    fontSize: 18,
-    fontWeight: '600',
-    color: Colors.text,
-    marginTop: 16,
-  },
   emptyText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginTop: 8,
     textAlign: 'center',
@@ -1101,9 +1246,8 @@ const styles = StyleSheet.create({
   },
   modalFullTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   modalCloseBtn: {
     padding: 4,
@@ -1147,17 +1291,16 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     marginBottom: 12,
   },
@@ -1170,7 +1313,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.gray[100],
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     marginBottom: 16,
@@ -1180,13 +1323,12 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   toggleLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   toggleSub: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     marginTop: 2,
     fontFamily: secondaryFont,
@@ -1194,7 +1336,7 @@ const styles = StyleSheet.create({
   submitBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -1202,19 +1344,24 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   submitBtnText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.white,
+    fontFamily: fontButton,
   },
   imageUploadSection: {
     marginBottom: 16,
   },
+  clientPriceHint: {
+    fontSize: 13,
+    color: Colors.textLight,
+    marginTop: -6,
+    marginBottom: 12,
+  },
   imageUploadLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   imagePreviewWrap: {
     flexDirection: 'row',
@@ -1234,9 +1381,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
   },
   changeImageBtnText: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.white,
+    fontFamily: fontButton,
   },
   uploadImageBtn: {
     flexDirection: 'row',
@@ -1245,18 +1392,42 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 14,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.darkGreen,
     borderWidth: 1,
     borderColor: Colors.darkGreen,
   },
   uploadImageBtnText: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.white,
+    fontFamily: fontButton,
   },
   uploadBtnDisabled: {
     opacity: 0.6,
+  },
+  allergenGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    marginBottom: 16,
+  },
+  allergenChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: Radius.pill,
+    borderWidth: 1,
+    borderColor: Colors.border,
+  },
+  allergenChipSelected: {
+    backgroundColor: Colors.darkGreen,
+    borderColor: Colors.darkGreen,
+  },
+  allergenChipText: {
+    fontSize: 13,
+    color: Colors.text,
+  },
+  allergenChipTextSelected: {
+    color: Colors.cream,
   },
   supplementsRow: {
     flexDirection: 'row',
@@ -1265,19 +1436,15 @@ const styles = StyleSheet.create({
     marginTop: 6,
   },
   supplementChip: {
-    fontSize: 11,
+    fontSize: 12,
     color: Colors.textLight,
     backgroundColor: Colors.border,
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 6,
   },
-  addToMenuBtn: {
-    padding: 4,
-    marginLeft: 8,
-  },
   modalSubtitle: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     marginBottom: 12,
   },
@@ -1291,7 +1458,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.border,
   },
   menuPickName: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -1301,12 +1468,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   cancelBtnText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   mutedText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.textLight,
     paddingVertical: 12,
     textAlign: 'center',

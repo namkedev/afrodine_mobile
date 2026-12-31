@@ -10,7 +10,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 
 export interface ConfirmModalProps {
   visible: boolean;
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   box: {
     width: '100%',
     maxWidth: 340,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: 16,
     padding: 24,
     ...(Platform.OS === 'web' && {
@@ -98,18 +98,17 @@ const styles = StyleSheet.create({
     }),
   },
   title: {
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 19,
     color: Colors.text,
-    fontFamily: secondaryFont,
     marginBottom: 8,
+    fontFamily: fontButton,
   },
   message: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.textLight,
     fontFamily: secondaryFont,
     marginBottom: 24,
-    lineHeight: 22,
+    lineHeight: 23,
   },
   actions: {
     flexDirection: 'row',
@@ -119,7 +118,7 @@ const styles = StyleSheet.create({
   button: {
     paddingVertical: 12,
     paddingHorizontal: 20,
-    borderRadius: 10,
+    borderRadius: 16,
     minWidth: 100,
     alignItems: 'center',
   },
@@ -127,17 +126,15 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.gray[100],
   },
   cancelText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   confirmButton: {},
   confirmText: {
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 16,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import {View} from 'react-native';
+import {renderPapillon} from './CustomIcon';
 
 function getIconSource() {
   try {
@@ -27,6 +28,9 @@ interface IconWrapperProps {
 }
 
 const IconWrapper: React.FC<IconWrapperProps> = ({name, size = 24, color = '#000', style}) => {
+  const dessin = renderPapillon(name, size, color, style);
+  if (dessin) return dessin;
+
   if (iconSource.type === 'react-icons' && iconSource.io5) {
     const IoName = toIo5Name(name);
     const IconSvg = (iconSource.io5 as Record<string, React.ComponentType<{size?: number; color?: string; style?: any}> | undefined>)[IoName];

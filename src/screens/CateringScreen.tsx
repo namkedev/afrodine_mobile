@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {Colors, Radius} from '../utils/colors';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import {fontButton, fontDisplay, fontDisplayMedium, fontHeading, fontUI} from '../utils/fonts';
 import {getCateringFormulas, type CateringFormulaApi} from '../services/catering';
 import {getAbsoluteImageUrl} from '../utils/api';
@@ -19,6 +19,7 @@ import {getAbsoluteImageUrl} from '../utils/api';
 const namkeFallback = require('../assets/namke-fallback.png');
 
 const CateringScreen = ({navigation}: any) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t} = useTranslation();
   const [formulas, setFormulas] = useState<CateringFormulaApi[]>([]);
   const [loading, setLoading] = useState(true);
@@ -70,7 +71,7 @@ const CateringScreen = ({navigation}: any) => {
 
       <ScrollView
         style={styles.content}
-        contentContainerStyle={styles.contentContainer}
+        contentContainerStyle={[styles.contentContainer, {paddingBottom: tabBarHeight + 40}]}
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[Colors.primary]} />
         }>
@@ -162,16 +163,17 @@ const styles = StyleSheet.create({
   },
   hero: {
     backgroundColor: Colors.darkGreen,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
     paddingHorizontal: 22,
     paddingTop: 18,
     paddingBottom: 22,
     gap: 6,
   },
   heroEyebrow: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontFamily: fontHeading,
     letterSpacing: 1.2,
-    textTransform: 'uppercase',
     color: Colors.mustard,
   },
   heroTitle: {
@@ -180,10 +182,10 @@ const styles = StyleSheet.create({
     color: Colors.cream,
   },
   heroSubtitle: {
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: fontUI,
     color: 'rgba(251,249,217,0.82)',
-    lineHeight: 20,
+    lineHeight: 21,
   },
   content: {
     flex: 1,
@@ -193,7 +195,7 @@ const styles = StyleSheet.create({
     paddingBottom: GLOBAL_TAB_BAR_HEIGHT + 40,
   },
   emptyText: {
-    fontSize: 15,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.textLight,
     fontStyle: 'italic',
@@ -201,9 +203,7 @@ const styles = StyleSheet.create({
     paddingVertical: 40,
   },
   featuredCard: {
-    backgroundColor: Colors.background,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     marginBottom: 14,
@@ -226,10 +226,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   featuredBadgeText: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontFamily: fontHeading,
     letterSpacing: 0.3,
-    textTransform: 'uppercase',
     color: Colors.namkeBlack,
   },
   featuredBody: {
@@ -242,13 +241,13 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   featuredDescription: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 19,
+    lineHeight: 20,
   },
   featuredMeta: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -264,7 +263,7 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   featuredPriceUnit: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -276,7 +275,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   detailButtonText: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontButton,
     color: Colors.namkeWhite,
   },
@@ -300,12 +299,12 @@ const styles = StyleSheet.create({
     gap: 3,
   },
   compactName: {
-    fontSize: 16.5,
+    fontSize: 17.5,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   compactMeta: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -313,12 +312,12 @@ const styles = StyleSheet.create({
     alignItems: 'flex-end',
   },
   compactPrice: {
-    fontSize: 18,
+    fontSize: 19,
     fontFamily: fontDisplay,
     color: Colors.text,
   },
   compactPriceUnit: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },

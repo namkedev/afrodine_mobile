@@ -11,8 +11,8 @@ import {
 import {useTranslation} from 'react-i18next';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
-import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {Colors, Radius} from '../../utils/colors';
+import {secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {
   getRestaurantAnalytics,
   getRevenueAnalytics,
@@ -67,7 +67,7 @@ function BarChart<T extends { date: string }>({
             const v = Number((point as Record<string, unknown>)[valueKey]) || 0;
             const h = max > 0 ? (v / max) * BAR_MAX_HEIGHT : 0;
             return (
-              <View key={point.date} style={[styles.barWrapper, { width: barWidth + gap }]}>
+              <View key={point.date} style={[styles.barWrapper, { flex: 1 }]}>
                 <View
                   style={[
                     styles.bar,
@@ -321,45 +321,22 @@ const RestaurantAnalyticsScreen = ({navigation}: any) => {
         refreshControl={
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} colors={[Colors.darkGreen]} />
         }>
-        <View style={styles.card}>
-          <View style={styles.cardRow}>
-            <IconWrapper name="receipt-outline" size={28} color={Colors.darkGreen} />
-            <View style={styles.cardBody}>
-              <Text style={styles.cardLabel}>{t('restaurantAnalytics.ordersToday')}</Text>
-              <Text style={styles.cardValue}>{todayOrders}</Text>
-              <Text style={styles.cardChange}>{ordersChange}</Text>
+        <View style={styles.tiles}>
+          {[
+            {icon: 'wallet-outline', label: t('restaurantAnalytics.revenueToday'), value: `${todayRevenue.toFixed(2)} €`, change: revenueChange, color: Colors.sun},
+            {icon: 'receipt-outline', label: t('restaurantAnalytics.ordersToday'), value: String(todayOrders), change: ordersChange, color: Colors.leaf},
+            {icon: 'people-outline', label: t('restaurantAnalytics.uniqueCustomers'), value: String(uniqueCustomers), change: customersChange, color: Colors.surface},
+            {icon: 'pricetag-outline', label: t('restaurantAnalytics.averageOrder'), value: `${averageOrder.toFixed(2)} €`, change: averageOrderChange, color: Colors.blush},
+          ].map(tile => (
+            <View key={tile.icon} style={[styles.tile, {backgroundColor: tile.color}]}>
+              <View style={styles.tileTop}>
+                <IconWrapper name={tile.icon} size={22} color={Colors.darkGreen} />
+                <Text style={styles.tileChange}>{tile.change}</Text>
+              </View>
+              <Text style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>{tile.value}</Text>
+              <Text style={styles.tileLabel}>{tile.label}</Text>
             </View>
-          </View>
-        </View>
-        <View style={styles.card}>
-          <View style={styles.cardRow}>
-            <IconWrapper name="cash-outline" size={28} color={Colors.darkGreen} />
-            <View style={styles.cardBody}>
-              <Text style={styles.cardLabel}>{t('restaurantAnalytics.revenueToday')}</Text>
-              <Text style={styles.cardValue}>{todayRevenue.toFixed(2)} €</Text>
-              <Text style={styles.cardChange}>{revenueChange}</Text>
-            </View>
-          </View>
-        </View>
-        <View style={styles.card}>
-          <View style={styles.cardRow}>
-            <IconWrapper name="people-outline" size={28} color={Colors.darkGreen} />
-            <View style={styles.cardBody}>
-              <Text style={styles.cardLabel}>{t('restaurantAnalytics.uniqueCustomers')}</Text>
-              <Text style={styles.cardValue}>{uniqueCustomers}</Text>
-              <Text style={styles.cardChange}>{customersChange}</Text>
-            </View>
-          </View>
-        </View>
-        <View style={styles.card}>
-          <View style={styles.cardRow}>
-            <IconWrapper name="pricetag-outline" size={28} color={Colors.darkGreen} />
-            <View style={styles.cardBody}>
-              <Text style={styles.cardLabel}>{t('restaurantAnalytics.averageOrder')}</Text>
-              <Text style={styles.cardValue}>{averageOrder.toFixed(2)} €</Text>
-              <Text style={styles.cardChange}>{averageOrderChange}</Text>
-            </View>
-          </View>
+          ))}
         </View>
 
         <BarChart
@@ -427,54 +404,51 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  card: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    padding: 16,
-    marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
-  },
-  cardRow: {
+  tiles: {
     flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
+    flexWrap: 'wrap',
+    gap: 12,
+    marginBottom: 12,
   },
-  cardBody: {
-    flex: 1,
+  tile: {
+    flexBasis: '45%',
+    flexGrow: 1,
+    borderRadius: Radius.lg,
+    padding: 18,
+    gap: 4,
   },
-  cardLabel: {
+  tileTop: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+  },
+  tileChange: {
     fontSize: 13,
-    color: Colors.textLight,
-    marginBottom: 4,
+    color: Colors.text,
+    fontFamily: fontButton,
   },
-  cardValue: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: Colors.darkGreen,
+  tileValue: {
+    fontSize: 32,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
+  },
+  tileLabel: {
+    fontSize: 14,
+    color: Colors.gray[700],
     fontFamily: secondaryFont,
   },
-  cardChange: {
-    fontSize: 13,
-    color: Colors.darkGreen,
-    marginTop: 4,
-    fontWeight: '600',
-  },
   chartCard: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.lg,
     padding: 16,
     marginTop: 8,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   chartTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginBottom: 16,
+    fontFamily: fontButton,
   },
   chartContainer: {
     height: CHART_HEIGHT,
@@ -494,15 +468,15 @@ const styles = StyleSheet.create({
     minHeight: 4,
   },
   barValue: {
-    fontSize: 10,
-    fontWeight: '600',
+    fontSize: 11,
     color: Colors.darkGreen,
     marginTop: 4,
     maxWidth: 48,
     textAlign: 'center',
+    fontFamily: fontButton,
   },
   barLabel: {
-    fontSize: 9,
+    fontSize: 10,
     color: Colors.textLight,
     marginTop: 2,
     maxWidth: 48,
@@ -520,7 +494,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
   },
   legendText: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -534,13 +508,11 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   topDishesCard: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.lg,
     padding: 16,
     marginTop: 8,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   topDishesRow: {
     flexDirection: 'row',
@@ -550,7 +522,7 @@ const styles = StyleSheet.create({
   },
   topDishesLabel: {
     width: 100,
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.text,
     flexShrink: 1,
   },
@@ -569,10 +541,10 @@ const styles = StyleSheet.create({
   },
   topDishesValue: {
     width: 36,
-    fontSize: 13,
-    fontWeight: '700',
+    fontSize: 14,
     color: Colors.darkGreen,
     textAlign: 'right',
+    fontFamily: fontButton,
   },
 });
 

@@ -50,28 +50,28 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   subtitle: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.textLight,
     marginBottom: 22,
   },
   sectionCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 16,
     marginBottom: 14,
     gap: 10,
   },
   sectionTitle: {
-    fontSize: 15.5,
+    fontSize: 16.5,
     fontFamily: fontHeading,
     color: Colors.darkGreen,
   },
   paragraph: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.text,
-    lineHeight: 20,
+    lineHeight: 21,
   },
 });
 

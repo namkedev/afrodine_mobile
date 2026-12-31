@@ -15,7 +15,7 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {
   getManagementCateringServices,
   createManagementCateringService,
@@ -477,22 +477,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.darkGreen,
     marginBottom: 16,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   inputArea: {
     minHeight: 90,
@@ -515,16 +512,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
   },
   typeChipActive: {
     backgroundColor: Colors.darkGreen,
     borderColor: Colors.darkGreen,
   },
   typeChipText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.darkGreen,
     fontFamily: secondaryFont,
   },
@@ -541,14 +536,14 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   switchLabel: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.darkGreen,
     fontFamily: secondaryFont,
   },
   saveBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 24,
   },
@@ -556,10 +551,9 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveBtnText: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   feeRow: {
     flexDirection: 'row',
@@ -571,7 +565,7 @@ const styles = StyleSheet.create({
   },
   feeLabel: {
     flex: 1,
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -580,7 +574,7 @@ const styles = StyleSheet.create({
     marginBottom: 0,
   },
   hint: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
     marginTop: 6,

@@ -16,7 +16,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {
   createManagementPromotion,
   updateManagementPromotion,
@@ -31,8 +31,12 @@ import {
 } from '../../services/restaurantManagement';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
-  calculatePromotionPrice,
+  calculatePromotionServiceFee,
+  getConfigForFormat,
+  getBasePrice,
+  loadPricingConfig,
   formatPromotionPrice,
+  type PricingConfig,
   getFormatDescription,
   DISPLAY_FORMATS,
   DURATION_OPTIONS,
@@ -88,7 +92,17 @@ const PromotionFormScreen = ({navigation, route}: any) => {
 
   const canUseVideo = displayFormat === 'floating_left' || displayFormat === 'section';
   const effectiveMediaType = canUseVideo ? mediaType : 'image';
-  const estimatedPrice = calculatePromotionPrice(displayFormat, slideDuration, effectiveMediaType);
+  const [pricingConfigs, setPricingConfigs] = useState<PricingConfig[]>([]);
+  useEffect(() => {
+    loadPricingConfig().then(setPricingConfigs);
+  }, []);
+  const formatConfig = getConfigForFormat(pricingConfigs, displayFormat);
+  const estimatedPrice = calculatePromotionServiceFee(formatConfig, displayFormat, {
+    startDate: startDate.trim() || null,
+    endDate: endDate.trim() || null,
+    displayDurationSeconds: slideDuration,
+    mediaType: effectiveMediaType,
+  });
 
   useEffect(() => {
     if (promotion) {
@@ -120,7 +134,7 @@ const PromotionFormScreen = ({navigation, route}: any) => {
         setDisplayFormat(df);
       }
       if (mt === 'image' || mt === 'video') setMediaType(mt);
-      const sd = p.slide_duration;
+      const sd = p.display_duration_seconds ?? p.slide_duration;
       if (typeof sd === 'number' && sd >= 5 && sd <= 30) setSlideDuration(sd);
       setBackgroundColor(p.background_color ?? '#FFFFFF');
       setLabel(p.label ?? '');
@@ -260,6 +274,7 @@ const PromotionFormScreen = ({navigation, route}: any) => {
       start_date: startDate.trim() || undefined,
       end_date: endDate.trim() || undefined,
       is_featured: false,
+      display_duration_seconds: slideDuration,
       requires_payment: true,
       cta_label: ctaText.trim() || undefined,
       cta_url: undefined,
@@ -417,7 +432,7 @@ const PromotionFormScreen = ({navigation, route}: any) => {
             </TouchableOpacity>
           </View>
           {targetType === 'dish' && (
-            <View style={styles.listBox}>
+            <ScrollView style={styles.listBox} nestedScrollEnabled keyboardShouldPersistTaps="handled">
               {loadingData ? (
                 <Text style={styles.hint}>{t('restaurantPromotionForm.loading')}</Text>
               ) : dishes.length === 0 ? (
@@ -441,10 +456,10 @@ const PromotionFormScreen = ({navigation, route}: any) => {
                   ))}
                 </>
               )}
-            </View>
+            </ScrollView>
           )}
           {targetType === 'menu' && (
-            <View style={styles.listBox}>
+            <ScrollView style={styles.listBox} nestedScrollEnabled keyboardShouldPersistTaps="handled">
               {loadingData ? (
                 <Text style={styles.hint}>{t('restaurantPromotionForm.loading')}</Text>
               ) : menus.length === 0 ? (
@@ -467,7 +482,7 @@ const PromotionFormScreen = ({navigation, route}: any) => {
                   ))}
                 </>
               )}
-            </View>
+            </ScrollView>
           )}
 
           <Text style={styles.sectionTitle}>{t('restaurantPromotionForm.displayFormat')}</Text>
@@ -485,9 +500,7 @@ const PromotionFormScreen = ({navigation, route}: any) => {
                   {getFormatDescription(f)}
                 </Text>
                 <Text style={styles.formatPrice}>
-                  {f === 'floating_left' && '7$'}
-                  {f === 'top_banner' && '10$'}
-                  {f === 'section' && '5$'}
+                  {formatPromotionPrice(getBasePrice(getConfigForFormat(pricingConfigs, f), f))}
                 </Text>
               </TouchableOpacity>
             ))}
@@ -665,9 +678,7 @@ const PromotionFormScreen = ({navigation, route}: any) => {
             <Text style={styles.estimatorTitle}>{t('restaurantPromotionForm.costEstimate')}</Text>
             <Text style={styles.estimatorPrice}>{formatPromotionPrice(estimatedPrice)}</Text>
             <Text style={styles.estimatorDetail}>
-              {displayFormat === 'floating_left' && '7$ base + 0.5$/s'}
-              {displayFormat === 'top_banner' && '10$ base + 0.7$/s'}
-              {displayFormat === 'section' && '5$ base + 0.3$/s'}
+              {formatPromotionPrice(getBasePrice(formatConfig, displayFormat))} base
               {effectiveMediaType === 'video' && ' × 1.25'}
             </Text>
           </View>
@@ -706,29 +717,25 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   sectionTitle: {
-    fontSize: 16,
-    fontWeight: '700',
+    fontSize: 17,
     color: Colors.darkGreen,
     marginTop: 20,
     marginBottom: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
@@ -738,11 +745,9 @@ const styles = StyleSheet.create({
   },
   imagePicker: {
     height: 160,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderRadius: 16,
     borderStyle: 'dashed',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -753,7 +758,7 @@ const styles = StyleSheet.create({
     height: '100%',
   },
   imagePickerText: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginTop: 8,
     fontFamily: secondaryFont,
@@ -761,7 +766,7 @@ const styles = StyleSheet.create({
   },
   imagePickerLoading: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(5,16,4,0.35)',
+    backgroundColor: 'rgba(11,31,20,0.35)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -770,16 +775,15 @@ const styles = StyleSheet.create({
     bottom: 8,
     right: 8,
     maxWidth: '70%',
-    backgroundColor: 'rgba(5,16,4,0.75)',
-    borderRadius: 999,
+    backgroundColor: 'rgba(11,31,20,0.75)',
+    borderRadius: 16,
     paddingVertical: 6,
     paddingHorizontal: 12,
   },
   imagePickerBadgeText: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   row: {
     flexDirection: 'row',
@@ -790,7 +794,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     paddingHorizontal: 12,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -803,10 +807,9 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   optionBtnText: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionBtnTextActive: {
     color: Colors.darkGreen,
@@ -814,14 +817,13 @@ const styles = StyleSheet.create({
   optionBtnTextDisabled: {
     color: Colors.textLight,
   },
+  // Appliqué à une ScrollView : la liste défile dans le cadre au lieu de déborder sur la suite
   listBox: {
     maxHeight: 200,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 8,
     marginBottom: 16,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   checkRow: {
     flexDirection: 'row',
@@ -831,13 +833,13 @@ const styles = StyleSheet.create({
   },
   checkLabel: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     marginLeft: 8,
     fontFamily: secondaryFont,
   },
   checkPrice: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
@@ -849,28 +851,26 @@ const styles = StyleSheet.create({
   formatBtn: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
-    borderColor: Colors.border,
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   formatBtnActive: {
     borderColor: Colors.darkGreen,
     backgroundColor: Colors.olive + '30',
   },
   formatBtnText: {
-    fontSize: 12,
-    fontWeight: '600',
+    fontSize: 13,
     color: Colors.text,
-    fontFamily: secondaryFont,
     textAlign: 'center',
+    fontFamily: fontButton,
   },
   formatBtnTextActive: {
     color: Colors.darkGreen,
   },
   formatPrice: {
-    fontSize: 10,
+    fontSize: 11,
     color: Colors.textLight,
     marginTop: 4,
     fontFamily: secondaryFont,
@@ -891,10 +891,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
   },
   durationBtnText: {
-    fontSize: 13,
-    fontWeight: '600',
+    fontSize: 14,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   durationBtnTextActive: {
     color: Colors.white,
@@ -906,7 +905,7 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   hint: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     fontFamily: secondaryFont,
     marginBottom: 8,
@@ -915,26 +914,24 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.olive + '20',
     borderWidth: 1,
     borderColor: Colors.darkGreen,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 16,
     marginTop: 16,
     marginBottom: 16,
   },
   estimatorTitle: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.darkGreen,
     marginBottom: 4,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   estimatorPrice: {
     fontSize: 22,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   estimatorDetail: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     marginTop: 4,
     fontFamily: secondaryFont,
@@ -942,7 +939,7 @@ const styles = StyleSheet.create({
   submitBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -951,9 +948,8 @@ const styles = StyleSheet.create({
   },
   submitBtnText: {
     color: Colors.white,
-    fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
 });
 

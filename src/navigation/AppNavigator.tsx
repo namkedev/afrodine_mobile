@@ -1,14 +1,16 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {useContext, useEffect, useRef, useState} from 'react';
 import {View, Text, StyleSheet, Animated, TouchableOpacity, Platform} from 'react-native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {SafeAreaInsetsContext} from 'react-native-safe-area-context';
+import {createBottomTabNavigator, type BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import IconWrapper from '../components/IconWrapper';
-import CustomIcon, {type CustomIconName} from '../components/CustomIcon';
+
 import {useAuth} from '../contexts/AuthContext';
 import {useNotificationBadges} from '../hooks/useNotificationBadges';
 import {Colors} from '../utils/colors';
 import {secondaryFont} from '../utils/fonts';
+import {getActiveClientTab, useGlobalTabBarHeight} from './navigationRef';
 import {useTranslation} from 'react-i18next';
 
 const modalScreenOptions = (
@@ -39,6 +41,7 @@ const modalScreenOptions = (
 import SplashScreen from '../screens/SplashScreen';
 import OnboardingScreen, {ONBOARDING_SEEN_KEY} from '../screens/OnboardingScreen';
 import LoginScreen from '../screens/LoginScreen';
+import ForgotPasswordScreen from '../screens/ForgotPasswordScreen';
 import SignupScreen from '../screens/SignupScreen';
 import HomeScreen from '../screens/HomeScreen';
 import RestaurantsScreen from '../screens/RestaurantsScreen';
@@ -84,20 +87,28 @@ import EmployeesManagementScreen from '../screens/restaurant/EmployeesManagement
 import EmployeeFormScreen from '../screens/restaurant/EmployeeFormScreen';
 
 const Stack = createNativeStackNavigator();
+
+// Ces écrans gèrent déjà la barre d'onglets globale (padding ou barre d'action au-dessus)
+const SCREENS_HANDLING_TAB_BAR = new Set([
+  'MainTabs',
+  'DishDetails',
+  'RestaurantDetails',
+  'GroceryProductDetail',
+  'CateringFormulaDetail',
+  'Catering',
+]);
 const Tab = createBottomTabNavigator();
 const SHOULD_USE_NATIVE_DRIVER = Platform.OS !== 'web';
 
 const TabBarIconWithHighlight = ({
   focused,
   name,
-  customIcon,
   size,
   color,
   title,
 }: {
   focused: boolean;
   name: string;
-  customIcon?: CustomIconName;
   size: number;
   color: string;
   title: string;
@@ -126,11 +137,7 @@ const TabBarIconWithHighlight = ({
         styles.tabIconWrapper,
         { opacity: opacityAnim, transform: [{ scale: scaleAnim }] },
       ]}>
-      {customIcon ? (
-        <CustomIcon name={customIcon} fallbackName={name} size={size} color={color} />
-      ) : (
-        <IconWrapper name={name} size={size} color={color} />
-      )}
+      <IconWrapper name={name} size={size} color={color} />
       <Text
         style={focused ? [styles.tabTitleActive, { color }] : styles.tabTitleInactive}
         numberOfLines={1}>
@@ -161,7 +168,7 @@ const MainTabs = () => {
         component={HomeScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="home-outline" customIcon="home" size={size} color={color} title={t('nav.home')} />
+            <TabBarIconWithHighlight focused={focused} name="home-outline" size={size} color={color} title={t('nav.home')} />
           ),
           title: t('nav.home'),
         }}
@@ -171,7 +178,7 @@ const MainTabs = () => {
         component={RestaurantsScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="restaurant-outline" customIcon="cook" size={size} color={color} title={t('nav.restaurants')} />
+            <TabBarIconWithHighlight focused={focused} name="restaurant-outline" size={size} color={color} title={t('nav.restaurants')} />
           ),
           title: t('nav.restaurants'),
         }}
@@ -181,7 +188,7 @@ const MainTabs = () => {
         component={CateringScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="calendar-outline" customIcon="catering" size={size} color={color} title={t('nav.catering')} />
+            <TabBarIconWithHighlight focused={focused} name="calendar-outline" size={size} color={color} title={t('nav.catering')} />
           ),
           title: t('nav.catering'),
         }}
@@ -191,7 +198,7 @@ const MainTabs = () => {
         component={CartScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="cart-outline" customIcon="cart" size={size} color={color} title={t('nav.cart')} />
+            <TabBarIconWithHighlight focused={focused} name="cart-outline" size={size} color={color} title={t('nav.cart')} />
           ),
           title: t('nav.cart'),
         }}
@@ -201,7 +208,7 @@ const MainTabs = () => {
         component={ProfileScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="person-outline" customIcon="profile" size={size} color={color} title={t('nav.profile')} />
+            <TabBarIconWithHighlight focused={focused} name="person-outline" size={size} color={color} title={t('nav.profile')} />
           ),
           title: t('nav.profile'),
           tabBarBadge: profileBadge,
@@ -212,6 +219,39 @@ const MainTabs = () => {
 };
 
 // Restaurant Tab Navigator for restaurant owners (badges selon contexte: commandes, tableau de bord)
+// Barre d'onglets restaurateur dessinée ici : le conteneur d'icône de bottom-tabs a une taille fixe
+// et écrasait l'icône + libellé (TabBarIconWithHighlight) en quelques pixels sur iOS.
+const RestaurantTabBar = ({state, descriptors, navigation}: BottomTabBarProps) => {
+  // iOS : le bas de l'écran n'est pas réservé (App.tsx), la barre absorbe l'indicateur d'accueil
+  const insets = useContext(SafeAreaInsetsContext);
+  const bottomInset = Platform.OS === 'ios' ? insets?.bottom ?? 0 : 0;
+  return (
+    <View style={[styles.restaurantTabBar, {height: 64 + bottomInset, paddingBottom: 8 + bottomInset}]}>
+      {state.routes.map((route, index) => {
+        const {options} = descriptors[route.key];
+        const focused = state.index === index;
+        const color = focused ? Colors.terracotta : Colors.textLight;
+        const onPress = () => {
+          const event = navigation.emit({type: 'tabPress', target: route.key, canPreventDefault: true});
+          if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
+        };
+        return (
+          <TouchableOpacity key={route.key} style={styles.restaurantTabItem} onPress={onPress} activeOpacity={0.75}>
+            <View>
+              {options.tabBarIcon?.({focused, color, size: 24})}
+              {options.tabBarBadge != null ? (
+                <View style={styles.restaurantTabBadge}>
+                  <Text style={styles.restaurantTabBadgeText}>{options.tabBarBadge}</Text>
+                </View>
+              ) : null}
+            </View>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+};
+
 const RestaurantTabs = () => {
   const {t} = useTranslation();
   const {byCategory} = useNotificationBadges();
@@ -222,18 +262,8 @@ const RestaurantTabs = () => {
   const ordersBadge = ordersBadgeCount > 0 ? (ordersBadgeCount > 99 ? '99+' : ordersBadgeCount) : undefined;
   return (
     <Tab.Navigator
+      tabBar={(props) => <RestaurantTabBar {...props} />}
       screenOptions={{
-        tabBarActiveTintColor: Colors.terracotta,
-        tabBarInactiveTintColor: Colors.textLight,
-        tabBarStyle: {
-          backgroundColor: Colors.background,
-          borderTopColor: Colors.border,
-          borderTopWidth: 1,
-          height: 64,
-          paddingBottom: 8,
-          paddingTop: 8,
-        },
-        tabBarShowLabel: false,
         headerShown: false,
       }}>
       <Tab.Screen
@@ -241,7 +271,7 @@ const RestaurantTabs = () => {
         component={RestaurantDashboardScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="grid-outline" size={size} color={color} title={t('nav.dashboard')} />
+            <TabBarIconWithHighlight focused={focused} name="home-outline" size={size} color={color} title={t('nav.dashboard')} />
           ),
           title: t('nav.dashboard'),
           tabBarBadge: dashboardBadge,
@@ -282,12 +312,17 @@ const RestaurantTabs = () => {
   );
 };
 
-const SPLASH_MIN_DURATION_MS = 3000; // Durée minimale d'affichage du splash (3 s)
+const SPLASH_MIN_DURATION_MS = 800; // Durée minimale d'affichage du splash, juste assez pour éviter un flash
 
-const AppNavigator = () => {
+interface AppNavigatorProps {
+  /** Mobile : le splash est un calque posé par App.tsx ; prévenu ici quand il peut disparaître. */
+  onSplashDone?: () => void;
+}
+
+const AppNavigator = ({onSplashDone}: AppNavigatorProps) => {
   const {isAuthenticated, isLoading, isRestaurant} = useAuth();
 
-  // Durée minimale du splash pour qu'il soit toujours visible au moins 3 s
+  // Durée minimale du splash
   const [splashMinReached, setSplashMinReached] = useState(false);
   // Timeout de sécurité pour éviter le chargement infini
   const [hasTimedOut, setHasTimedOut] = useState(false);
@@ -317,20 +352,36 @@ const AppNavigator = () => {
 
   const authReady = !isLoading || hasTimedOut;
   const showSplash = !splashMinReached || !authReady || hasSeenOnboarding === null;
+  const globalTabBarHeight = useGlobalTabBarHeight();
   const authNavigatorKey = !isAuthenticated
     ? 'guest'
     : isRestaurant
       ? 'restaurant'
       : 'user';
 
+  useEffect(() => {
+    if (!showSplash) onSplashDone?.();
+  }, [showSplash, onSplashDone]);
+
   if (showSplash) {
-    return <SplashScreen />;
+    return onSplashDone ? null : <SplashScreen />;
   }
+
+  // Écrans client sous la barre d'onglets globale qui ne réservent pas eux-mêmes sa hauteur
+  const padForGlobalTabBar = (routeName: string) =>
+    !isRestaurant && getActiveClientTab(routeName) != null && !SCREENS_HANDLING_TAB_BAR.has(routeName)
+      ? {paddingBottom: globalTabBarHeight}
+      : undefined;
 
   return (
     <Stack.Navigator
       key={authNavigatorKey}
-      screenOptions={{headerShown: false}}
+      // iOS affiche par défaut le nom de l'écran précédent (ex. "MainTabs") à côté du chevron
+      screenOptions={({route}) => ({
+        headerShown: false,
+        headerBackButtonDisplayMode: 'minimal',
+        contentStyle: padForGlobalTabBar(route.name),
+      })}
       initialRouteName={
         !isAuthenticated
           ? hasSeenOnboarding
@@ -344,6 +395,7 @@ const AppNavigator = () => {
         <>
           <Stack.Screen name="Onboarding" component={OnboardingScreen} />
           <Stack.Screen name="Login" component={LoginScreen} />
+          <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} />
           <Stack.Screen name="Signup" component={SignupScreen} />
           <Stack.Screen name="MainTabs" component={MainTabs} />
           <Stack.Screen
@@ -373,6 +425,8 @@ const AppNavigator = () => {
             component={DishDetailsScreen}
             options={({route}: any) => ({
               ...modalScreenOptions(route.params?.dishName || 'Plat', true),
+              // L'écran a sa propre flèche retour et son bouton favori sur la photo
+              headerShown: false,
             })}
           />
           <Stack.Screen
@@ -547,6 +601,8 @@ const AppNavigator = () => {
             component={DishDetailsScreen}
             options={({route}: any) => ({
               ...modalScreenOptions(route.params?.dishName || 'Plat', true),
+              // L'écran a sa propre flèche retour et son bouton favori sur la photo
+              headerShown: false,
             })}
           />
           <Stack.Screen
@@ -697,25 +753,51 @@ const AppNavigator = () => {
 };
 
 const styles = StyleSheet.create({
+  restaurantTabBar: {
+    flexDirection: 'row',
+    backgroundColor: Colors.white,
+    paddingTop: 8,
+  },
+  restaurantTabItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  restaurantTabBadge: {
+    position: 'absolute',
+    top: -4,
+    right: 4,
+    minWidth: 16,
+    height: 16,
+    borderRadius: 8,
+    paddingHorizontal: 3,
+    backgroundColor: Colors.terracotta,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  restaurantTabBadgeText: {
+    fontSize: 10,
+    color: Colors.white,
+    fontFamily: secondaryFont,
+  },
   tabIconWrapper: {
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
     paddingVertical: 2,
     gap: 4,
   },
   tabTitleActive: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: secondaryFont,
     fontWeight: '600',
-    maxWidth: 72,
+    maxWidth: 88,
   },
   tabTitleInactive: {
-    fontSize: 11,
+    fontSize: 12,
     fontFamily: secondaryFont,
     color: Colors.textLight,
-    maxWidth: 64,
+    maxWidth: 88,
   },
 });
 

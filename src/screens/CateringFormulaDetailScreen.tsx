@@ -13,7 +13,7 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../utils/alert';
 import IconWrapper from '../components/IconWrapper';
 import {Colors, Radius} from '../utils/colors';
-import {GLOBAL_TAB_BAR_HEIGHT} from '../navigation/navigationRef';
+import {GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight} from '../navigation/navigationRef';
 import {fontButton, fontDisplay, fontDisplayMedium, fontHeading, fontUI} from '../utils/fonts';
 import {
   getCateringFormulaBySlug,
@@ -30,6 +30,7 @@ import {CATERING_OCCASION_IDS, DIETARY_IDS} from '../utils/catering';
 const namkeFallback = require('../assets/namke-fallback.png');
 
 const CateringFormulaDetailScreen = ({navigation, route}: any) => {
+  const tabBarHeight = useGlobalTabBarHeight();
   const {t} = useTranslation();
   const {slug} = route.params || {};
   const {user, isAuthenticated} = useAuth();
@@ -421,7 +422,7 @@ const CateringFormulaDetailScreen = ({navigation, route}: any) => {
         </View>
       </ScrollView>
 
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, {marginBottom: tabBarHeight}]}>
         <TouchableOpacity
           style={[styles.submitButton, submitting && styles.submitButtonDisabled]}
           onPress={handleSubmit}
@@ -448,9 +449,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: Radius.pill,
-    borderWidth: 1,
-    borderColor: Colors.gray[300],
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   chipActive: {
     backgroundColor: Colors.darkGreen,
@@ -458,7 +457,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     fontFamily: fontUI,
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.text,
   },
   chipTextActive: {
@@ -466,7 +465,7 @@ const styles = StyleSheet.create({
   },
   estimateNote: {
     fontFamily: fontUI,
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     marginTop: 8,
   },
@@ -480,7 +479,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    fontSize: 16,
+    fontSize: 17,
     color: Colors.textLight,
     fontFamily: fontUI,
   },
@@ -519,10 +518,9 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   typeBadgeText: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontFamily: fontHeading,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
     color: Colors.namkeBlack,
   },
   titleRow: {
@@ -542,24 +540,23 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   metaLine: {
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: fontHeading,
     color: Colors.textLight,
   },
   description: {
-    fontSize: 14.5,
+    fontSize: 15.5,
     fontFamily: fontUI,
     color: Colors.text,
-    lineHeight: 21,
+    lineHeight: 22,
   },
   block: {
     gap: 9,
   },
   blockLabel: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontHeading,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
     color: Colors.textLight,
   },
   includeRow: {
@@ -568,7 +565,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   includeText: {
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: fontUI,
     color: Colors.text,
     flex: 1,
@@ -579,7 +576,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   menuCount: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -594,12 +591,12 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   includedDishName: {
-    fontSize: 14.5,
+    fontSize: 15.5,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   includedDishTag: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -624,12 +621,12 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   dishRowName: {
-    fontSize: 14.5,
+    fontSize: 15.5,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   dishRowDescription: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -667,12 +664,12 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   cookName: {
-    fontSize: 15.5,
+    fontSize: 16.5,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   cookMeta: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -682,7 +679,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   guestsValue: {
-    fontSize: 18,
+    fontSize: 19,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
@@ -730,7 +727,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   fieldInput: {
-    fontSize: 14.5,
+    fontSize: 15.5,
     fontFamily: fontUI,
     color: Colors.text,
     padding: 0,
@@ -750,12 +747,12 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   estimateLabel: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
   estimateValue: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.text,
   },
@@ -766,7 +763,7 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
   },
   estimateTotalLabel: {
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontFamily: fontUI,
     color: Colors.text,
   },
@@ -794,7 +791,7 @@ const styles = StyleSheet.create({
     opacity: 0.7,
   },
   submitButtonText: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontButton,
     color: Colors.namkeWhite,
   },

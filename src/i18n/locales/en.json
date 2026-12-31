@@ -5,7 +5,7 @@
     "catering": "Catering",
     "cart": "Cart",
     "profile": "Profile",
-    "dashboard": "Dashboard",
+    "dashboard": "Overview",
     "orders": "Orders",
     "menu": "Menu",
     "analytics": "Analytics",
@@ -25,7 +25,20 @@
     "continueAsGuest": "Continue as guest",
     "errorTitle": "Error",
     "fillAllFields": "Please fill in all fields",
-    "loginErrorTitle": "Login error"
+    "loginErrorTitle": "Login error",
+    "forgotPassword": "Forgot password?"
+  },
+  "forgotPassword": {
+    "title": "Forgot password",
+    "subtitle": "Enter your account email and we'll send you a link to choose a new password.",
+    "submit": "Send the link",
+    "sending": "Sending...",
+    "sentTitle": "Check your emails",
+    "sentMessage": "If an account exists for {{email}}, you'll receive a reset link. Open it to choose a new password, then come back to log in.",
+    "backToLogin": "Back to login",
+    "errorTitle": "Error",
+    "invalidEmail": "Please enter a valid email address.",
+    "sendFailed": "Unable to send the link right now."
   },
   "orderHistory": {
     "status": {
@@ -200,7 +213,18 @@
     "title": "Eat like home cooking",
     "subtitle": "African dishes simmered in the morning by neighbours in Neukölln, Kreuzberg and Wedding.",
     "start": "Get started",
-    "alreadyHaveAccount": "I already have an account"
+    "alreadyHaveAccount": "I already have an account",
+    "next": "Next",
+    "slide2Title": "Your neighbourhood kitchens",
+    "slide2Subtitle": "Browse restaurants near you, their dishes of the day, reviews and opening hours.",
+    "slide3Title": "Order in a few taps",
+    "slide3Subtitle": "Pay online, follow your order to your door, and book a caterer for your events."
+  },
+  "detailOptions": {
+    "share": "Share",
+    "report": "Report",
+    "viewRestaurant": "View restaurant",
+    "reportDish": "Report this dish"
   },
   "terms": {
     "title": "Terms of service",
@@ -335,7 +359,9 @@
     "addressPlaceholder": "Street, postal code, city…",
     "birthDate": "Date of birth (optional)",
     "birthDatePlaceholder": "YYYY-MM-DD",
-    "saveChanges": "Save changes"
+    "saveChanges": "Save changes",
+    "changePhoto": "Change photo",
+    "photoUploadError": "Unable to upload the photo."
   },
   "profile": {
     "errorTitle": "Error",
@@ -574,7 +600,10 @@
     "promoBadge": "PROMO",
     "add": "Add",
     "trending": "Trending",
-    "recommendedForYou": "Recommended for you"
+    "recommendedForYou": "Recommended for you",
+    "groceryShops": "Grocery shops",
+    "groceryShopsSoonTitle": "Grocery shops coming soon",
+    "groceryShopsSoonText": "African grocery shops from your neighbourhood are coming to Namké soon."
   },
   "dishDetails": {
     "loading": "Loading...",
@@ -583,7 +612,8 @@
     "allergens": "Allergens",
     "sideDishes": "Side dishes",
     "addToCartPrice": "Add · {{price}} €",
-    "plusDeliveryFee": "(+ {{fee}} € delivery)"
+    "plusDeliveryFee": "(+ {{fee}} € delivery)",
+    "weight": "Weight: about {{grams}} g"
   },
   "cart": {
     "requiredFieldTitle": "Required field",
@@ -682,7 +712,8 @@
     "loginToSeeBalance": "Log in to see your points balance.",
     "restaurantImages": "Restaurant images",
     "viewCart_one": "View cart · {{count}} item",
-    "viewCart_other": "View cart · {{count}} items"
+    "viewCart_other": "View cart · {{count}} items",
+    "notTakingOrders": "This seller is not taking orders right now."
   },
   "promoBanner": {
     "defaultSubtitle": "On your first\norder",
@@ -912,6 +943,9 @@
     "equipmentFeeLabel": "Equipment fee (€)"
   },
   "restaurantDashboard": {
+    "earnedToday": "earned today",
+    "pendingOrders": "Pending orders: {{count}}",
+    "viewOrders": "View orders",
     "title": "Dashboard",
     "dayLabels": [
       "S",
@@ -987,7 +1021,13 @@
     "amountToWithdraw": "Amount to withdraw (€)",
     "balance": "Balance: {{amount}} €",
     "cancel": "Cancel",
-    "confirm": "Confirm"
+    "confirm": "Confirm",
+    "shopOpen": "Shop open",
+    "shopClosed": "Shop closed",
+    "shopOpenHint": "Customers can order. Close it if you are overwhelmed or running late.",
+    "shopClosedHint": "No new orders possible.",
+    "shopToggleError": "Could not change the shop status.",
+    "kycPending": "Your shop is not visible yet: upload your trade licence (Gewerbeschein) and hygiene certificate on the namke website, then wait for the team to approve them."
   },
   "restaurantEmployeeForm": {
     "roles": {
@@ -1106,7 +1146,24 @@
       "cancelled": "Cancelled"
     },
     "groceryTitle": "Grocery orders",
-    "noGroceryOrders": "No product orders yet."
+    "noGroceryOrders": "No product orders yet.",
+    "tabs": {
+      "todo": "To do",
+      "inProgress": "In progress",
+      "ready": "Ready",
+      "done": "Done"
+    },
+    "actions": {
+      "accept": "Accept",
+      "startPreparing": "Start preparing",
+      "markReady": "Mark as ready",
+      "markDelivered": "Mark as delivered"
+    },
+    "moreItems_one": "+ {{count}} more",
+    "moreItems_other": "+ {{count}} more",
+    "deliveredConfirmTitle": "Order delivered?",
+    "deliveredConfirmMessage": "The order will be marked as delivered and the amount credited to the restaurant.",
+    "noOrdersInTab": "Nothing here for now."
   },
   "restaurantProfile": {
     "title": "Restaurant profile",
@@ -1138,7 +1195,18 @@
     "savedTitle": "Profile saved",
     "savedMessage": "The changes have been saved successfully.",
     "errorTitle": "Error",
-    "errorMessage": "Unable to save the profile. Please try again."
+    "errorMessage": "Unable to save the profile. Please try again.",
+    "photos": "Photos",
+    "logo": "Logo",
+    "banner": "Banner",
+    "mainPhoto": "Main photo",
+    "gallery": "Venue photos",
+    "addPhoto": "Add",
+    "uploadError": "Unable to upload the photo.",
+    "deletePhotoTitle": "Delete this photo?",
+    "deletePhotoMessage": "It will no longer be visible on your page.",
+    "delete": "Delete",
+    "cancel": "Cancel"
   },
   "restaurantReviews": {
     "title": "Reviews",
@@ -1367,7 +1435,8 @@
     "newDish": "New dish",
     "dishNamePlaceholder": "Dish name *",
     "description": "Description",
-    "pricePlaceholder": "Price (€) *",
+    "pricePlaceholder": "You receive (€) *",
+    "clientPriceHint": "Customer price: €{{price}} (incl. {{rate}}% commission: €{{commission}})",
     "dishPhoto": "Dish photo (URL or upload)",
     "imageUrlOptional": "Image URL (optional)",
     "uploading": "Uploading...",
@@ -1405,6 +1474,47 @@
     "addToMenu": "Add to a menu",
     "noMenuCreateFirst": "No menu. Create a menu first.",
     "dishAddedToMenu": "Dish added to menu \"{{name}}\".",
-    "addToMenuError": "Unable to add to the menu."
+    "addToMenuError": "Unable to add to the menu.",
+    "tabs": {
+      "dishes": "Dishes",
+      "menus": "Menus",
+      "supplements": "Extras"
+    },
+    "noDishes": "No dishes yet. Tap + to create one.",
+    "noMenus": "No menus yet. Tap + to create one.",
+    "noSupplements": "No extras yet. Tap + to create one.",
+    "noResults": "No results.",
+    "dishCount_one": "{{count}} dish",
+    "dishCount_other": "{{count}} dishes",
+    "menuEmpty": "No dishes in this menu. Add some from the Dishes tab.",
+    "forDish": "For: {{name}}",
+    "editDish": "Edit dish",
+    "saveDish": "Save",
+    "saving": "Saving...",
+    "dishUpdated": "Dish updated.",
+    "updateDishError": "Unable to update the dish.",
+    "weightPlaceholder": "Approximate weight (g) *",
+    "weightRequired": "Enter the approximate weight of the dish (in grams).",
+    "allergensLabel": "Allergens present",
+    "allergensHint": "Tap each allergen the dish contains.",
+    "available": "Available",
+    "soldOut": "Sold out",
+    "toggleError": "Could not change the dish availability."
+  },
+  "allergens": {
+    "gluten": "Gluten",
+    "crustaceans": "Crustaceans",
+    "eggs": "Eggs",
+    "fish": "Fish",
+    "peanuts": "Peanuts",
+    "soy": "Soy",
+    "milk": "Milk",
+    "nuts": "Tree nuts",
+    "celery": "Celery",
+    "mustard": "Mustard",
+    "sesame": "Sesame",
+    "sulphites": "Sulphites",
+    "lupin": "Lupin",
+    "molluscs": "Molluscs"
   }
 }

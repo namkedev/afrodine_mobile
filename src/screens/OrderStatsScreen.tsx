@@ -11,7 +11,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import * as ordersApi from '../services/orders';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -215,43 +215,40 @@ const styles = StyleSheet.create({
   },
   loadingText: {
     marginTop: 10,
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.textLight,
     fontFamily: secondaryFont,
   },
   errorTitle: {
     marginTop: 12,
     marginBottom: 6,
-    fontSize: 18,
-    fontWeight: '700',
+    fontSize: 19,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   errorText: {
     textAlign: 'center',
     color: Colors.textLight,
-    fontSize: 14,
+    fontSize: 15,
     marginBottom: 16,
     fontFamily: secondaryFont,
   },
   retryButton: {
     backgroundColor: Colors.primary,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 18,
     paddingVertical: 10,
   },
   retryButtonText: {
     color: Colors.white,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   sectionTitle: {
-    fontSize: 17,
-    fontWeight: '700',
+    fontSize: 18,
     color: Colors.primary,
     marginBottom: 10,
     marginTop: 6,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   metricsGrid: {
     flexDirection: 'row',
@@ -265,34 +262,29 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   metricLabel: {
-    fontSize: 13,
+    fontSize: 14,
     color: Colors.textLight,
     marginBottom: 6,
     fontFamily: secondaryFont,
   },
   metricValue: {
-    backgroundColor: Colors.white,
-    borderColor: Colors.gray[100],
-    borderWidth: 1,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingVertical: 14,
     paddingHorizontal: 12,
     color: Colors.text,
-    fontSize: 16,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontSize: 17,
+    fontFamily: fontButton,
   },
   card: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderColor: Colors.gray[100],
-    borderWidth: 1,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 12,
     marginBottom: 12,
   },
   emptyText: {
     color: Colors.textLight,
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: secondaryFont,
   },
   statusRow: {
@@ -313,13 +305,12 @@ const styles = StyleSheet.create({
   },
   statusLabel: {
     color: Colors.text,
-    fontSize: 14,
+    fontSize: 15,
     fontFamily: secondaryFont,
   },
   statusValue: {
     color: Colors.text,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   historyItem: {
     borderBottomColor: Colors.gray[100],
@@ -335,15 +326,13 @@ const styles = StyleSheet.create({
   historyRestaurant: {
     flex: 1,
     color: Colors.text,
-    fontSize: 15,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontSize: 16,
+    fontFamily: fontButton,
   },
   historyAmount: {
     color: Colors.primary,
-    fontSize: 14,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontSize: 15,
+    fontFamily: fontButton,
   },
   historyBottom: {
     marginTop: 4,
@@ -352,7 +341,7 @@ const styles = StyleSheet.create({
   },
   historyMeta: {
     color: Colors.textLight,
-    fontSize: 13,
+    fontSize: 14,
     fontFamily: secondaryFont,
   },
 });

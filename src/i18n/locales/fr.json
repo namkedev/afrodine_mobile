@@ -5,7 +5,7 @@
     "catering": "Traiteur",
     "cart": "Panier",
     "profile": "Profil",
-    "dashboard": "Tableau de bord",
+    "dashboard": "Accueil",
     "orders": "Commandes",
     "menu": "Menu",
     "analytics": "Statistiques",
@@ -25,7 +25,20 @@
     "continueAsGuest": "Continuer sans compte",
     "errorTitle": "Erreur",
     "fillAllFields": "Veuillez remplir tous les champs",
-    "loginErrorTitle": "Erreur de connexion"
+    "loginErrorTitle": "Erreur de connexion",
+    "forgotPassword": "Mot de passe oublié ?"
+  },
+  "forgotPassword": {
+    "title": "Mot de passe oublié",
+    "subtitle": "Saisissez l'email de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.",
+    "submit": "Envoyer le lien",
+    "sending": "Envoi...",
+    "sentTitle": "Vérifiez vos emails",
+    "sentMessage": "Si un compte existe pour {{email}}, vous allez recevoir un lien de réinitialisation. Ouvrez-le pour choisir un nouveau mot de passe, puis revenez vous connecter.",
+    "backToLogin": "Retour à la connexion",
+    "errorTitle": "Erreur",
+    "invalidEmail": "Veuillez saisir une adresse email valide.",
+    "sendFailed": "Impossible d'envoyer le lien pour le moment."
   },
   "orderHistory": {
     "status": {
@@ -200,7 +213,18 @@
     "title": "Mangez comme à la maison",
     "subtitle": "Des plats africains mijotés le matin par des voisin·e·s de Neukölln, Kreuzberg et Wedding.",
     "start": "Commencer",
-    "alreadyHaveAccount": "J'ai déjà un compte"
+    "alreadyHaveAccount": "J'ai déjà un compte",
+    "next": "Suivant",
+    "slide2Title": "Les cuisines du quartier",
+    "slide2Subtitle": "Parcourez les restaurants près de chez vous, leurs plats du jour, leurs avis et leurs horaires.",
+    "slide3Title": "Commandez en quelques touches",
+    "slide3Subtitle": "Payez en ligne, suivez votre commande jusqu'à votre porte, et réservez un traiteur pour vos événements."
+  },
+  "detailOptions": {
+    "share": "Partager",
+    "report": "Signaler",
+    "viewRestaurant": "Voir le restaurant",
+    "reportDish": "Signaler ce plat"
   },
   "terms": {
     "title": "Conditions de service",
@@ -335,7 +359,9 @@
     "addressPlaceholder": "Rue, code postal, ville…",
     "birthDate": "Date de naissance (optionnel)",
     "birthDatePlaceholder": "AAAA-MM-JJ",
-    "saveChanges": "Enregistrer les modifications"
+    "saveChanges": "Enregistrer les modifications",
+    "changePhoto": "Changer la photo",
+    "photoUploadError": "Impossible d'envoyer la photo."
   },
   "profile": {
     "errorTitle": "Erreur",
@@ -574,7 +600,10 @@
     "promoBadge": "PROMO",
     "add": "Ajouter",
     "trending": "En vogue",
-    "recommendedForYou": "Recommandé pour vous"
+    "recommendedForYou": "Recommandé pour vous",
+    "groceryShops": "Épiceries",
+    "groceryShopsSoonTitle": "Bientôt des épiceries",
+    "groceryShopsSoonText": "Les épiceries africaines du quartier arrivent bientôt sur Namké."
   },
   "dishDetails": {
     "loading": "Chargement...",
@@ -583,7 +612,8 @@
     "allergens": "Allergènes",
     "sideDishes": "Accompagnements",
     "addToCartPrice": "Ajouter · {{price}} €",
-    "plusDeliveryFee": "(+ {{fee}} € livr.)"
+    "plusDeliveryFee": "(+ {{fee}} € livr.)",
+    "weight": "Poids : environ {{grams}} g"
   },
   "cart": {
     "requiredFieldTitle": "Champ requis",
@@ -682,7 +712,8 @@
     "loginToSeeBalance": "Connectez-vous pour voir votre solde de points.",
     "restaurantImages": "Images du restaurant",
     "viewCart_one": "Voir le panier · {{count}} article",
-    "viewCart_other": "Voir le panier · {{count}} articles"
+    "viewCart_other": "Voir le panier · {{count}} articles",
+    "notTakingOrders": "Ce vendeur ne prend pas de commandes pour le moment."
   },
   "promoBanner": {
     "defaultSubtitle": "Sur votre première\ncommande",
@@ -912,6 +943,9 @@
     "equipmentFeeLabel": "Frais de matériel (€)"
   },
   "restaurantDashboard": {
+    "earnedToday": "encaissés aujourd'hui",
+    "pendingOrders": "Commandes en attente : {{count}}",
+    "viewOrders": "Voir les commandes",
     "title": "Tableau de bord",
     "dayLabels": [
       "D",
@@ -975,7 +1009,7 @@
     "cateringService": "Service traiteur",
     "cateringHint": "Gérez vos demandes traiteur et formules pour événements.",
     "goToCatering": "Accéder au traiteur",
-    "groceryShop": "Grocery shop",
+    "groceryShop": "Épicerie",
     "groceryHint": "Gérez votre magasin d'épicerie et son catalogue de produits.",
     "manageGrocery": "Gérer le grocery shop",
     "promotions": "Promotions",
@@ -987,7 +1021,13 @@
     "amountToWithdraw": "Montant à retirer (€)",
     "balance": "Solde : {{amount}} €",
     "cancel": "Annuler",
-    "confirm": "Confirmer"
+    "confirm": "Confirmer",
+    "shopOpen": "Boutique ouverte",
+    "shopClosed": "Boutique fermée",
+    "shopOpenHint": "Les clients peuvent commander. Fermez si vous êtes débordé ou en retard.",
+    "shopClosedHint": "Aucune nouvelle commande possible.",
+    "shopToggleError": "Impossible de changer l'état de la boutique.",
+    "kycPending": "Votre boutique n'est pas encore visible : envoyez votre Gewerbeschein et votre certificat d'hygiène depuis le site namke, puis attendez la validation de l'équipe."
   },
   "restaurantEmployeeForm": {
     "roles": {
@@ -1046,7 +1086,7 @@
     "deleteConfirmButton": "Supprimer"
   },
   "restaurantGroceryManagement": {
-    "title": "Grocery shop",
+    "title": "Épicerie",
     "requiredFieldTitle": "Champ requis",
     "nameRequired": "Le nom du magasin est obligatoire.",
     "errorTitle": "Erreur",
@@ -1106,7 +1146,24 @@
       "cancelled": "Annulée"
     },
     "groceryTitle": "Commandes grocery",
-    "noGroceryOrders": "Aucune commande de produits pour le moment."
+    "noGroceryOrders": "Aucune commande de produits pour le moment.",
+    "tabs": {
+      "todo": "À traiter",
+      "inProgress": "En cours",
+      "ready": "Prêtes",
+      "done": "Terminées"
+    },
+    "actions": {
+      "accept": "Accepter",
+      "startPreparing": "Lancer la préparation",
+      "markReady": "Marquer prête",
+      "markDelivered": "Marquer livrée"
+    },
+    "moreItems_one": "+ {{count}} autre",
+    "moreItems_other": "+ {{count}} autres",
+    "deliveredConfirmTitle": "Commande livrée ?",
+    "deliveredConfirmMessage": "La commande sera marquée comme livrée et le montant crédité au restaurant.",
+    "noOrdersInTab": "Rien ici pour le moment."
   },
   "restaurantProfile": {
     "title": "Profil restaurant",
@@ -1138,7 +1195,18 @@
     "savedTitle": "Profil enregistré",
     "savedMessage": "Les modifications ont bien été enregistrées.",
     "errorTitle": "Erreur",
-    "errorMessage": "Impossible d'enregistrer le profil. Réessayez."
+    "errorMessage": "Impossible d'enregistrer le profil. Réessayez.",
+    "photos": "Photos",
+    "logo": "Logo",
+    "banner": "Bannière",
+    "mainPhoto": "Photo principale",
+    "gallery": "Photos de l'établissement",
+    "addPhoto": "Ajouter",
+    "uploadError": "Impossible d'envoyer la photo.",
+    "deletePhotoTitle": "Supprimer la photo ?",
+    "deletePhotoMessage": "Elle ne sera plus visible sur votre page.",
+    "delete": "Supprimer",
+    "cancel": "Annuler"
   },
   "restaurantReviews": {
     "title": "Avis",
@@ -1367,7 +1435,8 @@
     "newDish": "Nouveau plat",
     "dishNamePlaceholder": "Nom du plat *",
     "description": "Description",
-    "pricePlaceholder": "Prix (€) *",
+    "pricePlaceholder": "Vous recevez (€) *",
+    "clientPriceHint": "Prix client : {{price}} € (dont commission {{rate}} % : {{commission}} €)",
     "dishPhoto": "Photo du plat (URL ou upload)",
     "imageUrlOptional": "URL de l'image (optionnel)",
     "uploading": "Upload...",
@@ -1405,6 +1474,47 @@
     "addToMenu": "Ajouter à un menu",
     "noMenuCreateFirst": "Aucun menu. Créez d'abord un menu.",
     "dishAddedToMenu": "Plat ajouté au menu « {{name}} ».",
-    "addToMenuError": "Impossible d'ajouter au menu."
+    "addToMenuError": "Impossible d'ajouter au menu.",
+    "tabs": {
+      "dishes": "Plats",
+      "menus": "Menus",
+      "supplements": "Suppléments"
+    },
+    "noDishes": "Aucun plat pour le moment. Touchez + pour en créer un.",
+    "noMenus": "Aucun menu pour le moment. Touchez + pour en créer un.",
+    "noSupplements": "Aucun supplément pour le moment. Touchez + pour en créer un.",
+    "noResults": "Aucun résultat.",
+    "dishCount_one": "{{count}} plat",
+    "dishCount_other": "{{count}} plats",
+    "menuEmpty": "Aucun plat dans ce menu. Ajoutez-en depuis l'onglet Plats.",
+    "forDish": "Pour : {{name}}",
+    "editDish": "Modifier le plat",
+    "saveDish": "Enregistrer",
+    "saving": "Enregistrement...",
+    "dishUpdated": "Plat modifié.",
+    "updateDishError": "Impossible de modifier le plat.",
+    "weightPlaceholder": "Poids approximatif (g) *",
+    "weightRequired": "Indiquez le poids approximatif du plat (en grammes).",
+    "allergensLabel": "Allergènes présents",
+    "allergensHint": "Touchez chaque allergène contenu dans le plat.",
+    "available": "Disponible",
+    "soldOut": "Épuisé",
+    "toggleError": "Impossible de changer la disponibilité du plat."
+  },
+  "allergens": {
+    "gluten": "Gluten",
+    "crustaceans": "Crustacés",
+    "eggs": "Œufs",
+    "fish": "Poisson",
+    "peanuts": "Arachides",
+    "soy": "Soja",
+    "milk": "Lait",
+    "nuts": "Fruits à coque",
+    "celery": "Céleri",
+    "mustard": "Moutarde",
+    "sesame": "Sésame",
+    "sulphites": "Sulfites",
+    "lupin": "Lupin",
+    "molluscs": "Mollusques"
   }
 }

@@ -30,7 +30,7 @@ export default function WebAppRoot() {
                   ref={navigationRef}
                   onReady={() => setCurrentRoute(navigationRef.getCurrentRoute()?.name)}
                   onStateChange={() => setCurrentRoute(navigationRef.getCurrentRoute()?.name)}>
-                  <StatusBar barStyle="dark-content" backgroundColor={Colors.primary} />
+                  <StatusBar barStyle="dark-content" />
                   <AppNavigatorComponent />
                 </NavigationContainer>
                 <GlobalTabBar currentRoute={currentRoute} />

@@ -112,25 +112,24 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
-    padding: 12,
-    marginBottom: 12,
-    ...Shadows.sm,
+    marginBottom: 16,
+    ...Shadows.md,
   },
+  // Coins arrondis découpés ici et non sur container : overflow hidden masque l'ombre sur iOS
   contentTouchable: {
     flex: 1,
+    borderRadius: Radius.lg,
+    overflow: 'hidden',
   },
   content: {
-    flexDirection: 'row',
+    flexDirection: 'column',
   },
   image: {
-    width: 96,
-    height: 96,
-    borderRadius: Radius.md,
-    marginRight: 12,
+    width: '100%',
+    height: 170,
   },
   details: {
-    flex: 1,
-    minWidth: 0,
+    padding: 14,
   },
   header: {
     flexDirection: 'row',
@@ -139,7 +138,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   name: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
     flex: 1,
@@ -149,11 +148,11 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   description: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontUI,
     color: Colors.textLight,
     marginBottom: 8,
-    lineHeight: 16,
+    lineHeight: 17,
   },
   meta: {
     flexDirection: 'row',
@@ -165,18 +164,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   ratingText: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontHeading,
     color: Colors.text,
     marginLeft: 4,
   },
   separator: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.gray[400],
     marginHorizontal: 8,
   },
   deliveryTime: {
-    fontSize: 12,
+    fontSize: 13,
     fontFamily: fontUI,
     color: Colors.textLight,
   },
@@ -186,7 +185,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   price: {
-    fontSize: 16,
+    fontSize: 17,
     fontFamily: fontHeading,
     color: Colors.primary,
   },

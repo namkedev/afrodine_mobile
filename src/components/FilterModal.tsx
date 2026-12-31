@@ -15,7 +15,7 @@ import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import FilterDropdown from './FilterDropdown';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 
 const {height: SCREEN_HEIGHT} = Dimensions.get('window');
 const DRAG_CLOSE_THRESHOLD = 50;
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   slideHint: {
-    fontSize: 12,
+    fontSize: 13,
     color: Colors.textLight,
     textAlign: 'center',
     marginBottom: 4,
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Colors.gray[100],
   },
   title: {
-    fontSize: 18,
+    fontSize: 19,
     fontWeight: 'bold',
     color: Colors.text,
     fontFamily: secondaryFont,
@@ -438,9 +438,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: 4,
   },
   resetText: {
-    fontSize: 15,
+    fontSize: 16,
     color: Colors.error,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   content: {
     flexGrow: 0,
@@ -454,12 +454,11 @@ const styles = StyleSheet.create({
     marginBottom: 4,
   },
   sectionLabel: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 15,
     color: Colors.textLight,
     marginBottom: 8,
     marginTop: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionsRow: {
     flexDirection: 'row',
@@ -479,13 +478,13 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
   },
   optionChipText: {
-    fontSize: 14,
+    fontSize: 15,
     color: Colors.text,
     fontFamily: secondaryFont,
   },
   optionChipTextActive: {
     color: Colors.white,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   footer: {
     paddingHorizontal: 20,
@@ -493,13 +492,13 @@ const styles = StyleSheet.create({
   },
   applyButton: {
     backgroundColor: Colors.primary,
-    borderRadius: 12,
+    borderRadius: 16,
     paddingVertical: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
   applyButtonText: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: 'bold',
     color: Colors.white,
     fontFamily: secondaryFont,
