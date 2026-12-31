@@ -64,7 +64,6 @@ const LoginScreen = () => {
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
           <Image source={require('../assets/refonte/logo-vert.png')} style={styles.brandLogo} resizeMode="contain" />
-          <Text style={styles.eyebrow}>{t('login.eyebrow')}</Text>
           <Text style={styles.title}>{t('login.title')}</Text>
           <Text style={styles.subtitle}>{t('login.subtitle')}</Text>
         </View>
@@ -170,13 +169,6 @@ const styles = StyleSheet.create({
     width: 140,
     height: 46,
     marginBottom: 24,
-  },
-  eyebrow: {
-    fontSize: 13.5,
-    fontFamily: fontHeading,
-    letterSpacing: 1,
-    color: Colors.terracotta,
-    marginBottom: 8,
   },
   title: {
     fontSize: 34,

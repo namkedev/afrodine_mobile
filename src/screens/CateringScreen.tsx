@@ -62,7 +62,6 @@ const CateringScreen = ({navigation}: any) => {
   return (
     <View style={styles.container}>
       <View style={styles.hero}>
-        <Text style={styles.heroEyebrow}>{t('catering.eyebrow')}</Text>
         <Text style={styles.heroTitle}>{t('catering.heroTitle')}</Text>
         <Text style={styles.heroSubtitle}>
           {t('catering.heroSubtitle', {count: formulas.length})}
@@ -170,12 +169,6 @@ const styles = StyleSheet.create({
     paddingBottom: 22,
     gap: 6,
   },
-  heroEyebrow: {
-    fontSize: 12.5,
-    fontFamily: fontHeading,
-    letterSpacing: 1.2,
-    color: Colors.mustard,
-  },
   heroTitle: {
     fontSize: 26,
     fontFamily: fontDisplay,
@@ -203,7 +196,7 @@ const styles = StyleSheet.create({
     paddingVertical: 40,
   },
   featuredCard: {
-    backgroundColor: Colors.surface,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     marginBottom: 14,

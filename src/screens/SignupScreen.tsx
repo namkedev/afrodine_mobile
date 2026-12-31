@@ -173,7 +173,6 @@ const SignupScreen = () => {
 
   const renderTypeStep = () => (
     <View style={styles.stepBlock}>
-      <Text style={styles.eyebrow}>{t('signup.eyebrow')}</Text>
       <Text style={styles.title}>{t('signup.typeStep.title')}</Text>
       <Text style={styles.subtitle}>{t('signup.typeStep.subtitle')}</Text>
 
@@ -230,7 +229,6 @@ const SignupScreen = () => {
 
   const renderFormStep = () => (
     <View style={styles.stepBlock}>
-      <Text style={styles.eyebrow}>{t('signup.eyebrow')}</Text>
       <Text style={styles.title}>{isRestaurant ? t('signup.formStep.restaurantTitle') : t('signup.formStep.clientTitle')}</Text>
       <Text style={styles.subtitle}>
         {isRestaurant
@@ -470,12 +468,6 @@ const styles = StyleSheet.create({
   },
   stepBlock: {
     gap: 10,
-  },
-  eyebrow: {
-    fontSize: 13.5,
-    fontFamily: fontHeading,
-    letterSpacing: 1,
-    color: Colors.terracotta,
   },
   title: {
     fontSize: 30,
