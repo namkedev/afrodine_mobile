@@ -11,7 +11,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 
 export interface FilterDropdownOption<T = string | number | undefined> {
   value: T;
@@ -116,19 +116,16 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: '600',
     color: Colors.textLight,
     marginBottom: 4,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   trigger: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.gray[200],
-    borderRadius: 10,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingVertical: 10,
     paddingHorizontal: 12,
     minHeight: 44,
@@ -162,9 +159,8 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 19,
-    fontWeight: '700',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionList: {
     maxHeight: 320,
@@ -187,8 +183,8 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   optionTextActive: {
-    fontWeight: '600',
     color: Colors.primary,
+    fontFamily: fontButton,
   },
 });
 

@@ -14,7 +14,7 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {
   createEmployee,
   updateEmployee,
@@ -235,27 +235,23 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '700',
     color: Colors.darkGreen,
     marginTop: 20,
     marginBottom: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   label: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
     fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
@@ -269,7 +265,7 @@ const styles = StyleSheet.create({
   optionBtn: {
     paddingVertical: 12,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -280,9 +276,8 @@ const styles = StyleSheet.create({
   },
   optionBtnText: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionBtnTextActive: {
     color: Colors.darkGreen,
@@ -290,7 +285,7 @@ const styles = StyleSheet.create({
   submitBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -300,8 +295,7 @@ const styles = StyleSheet.create({
   submitBtnText: {
     color: Colors.white,
     fontSize: 17,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

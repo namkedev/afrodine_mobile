@@ -7,6 +7,8 @@ import IconWrapper from '../IconWrapper';
 
 const namkeFallback = require('../../assets/namke-fallback.png');
 
+const PASTELS = [Colors.sun, Colors.leaf, Colors.blush];
+
 interface RestaurantCardProps {
   id: string;
   name: string;
@@ -36,9 +38,9 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
   name,
   cuisine,
   priceRange,
-  rating = 4.8,
-  deliveryTime = '25-30 min',
-  deliveryFee = '2.5€',
+  rating,
+  deliveryTime,
+  deliveryFee,
   imageUrl,
   restaurantImageUrl,
   description,
@@ -108,7 +110,7 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
     setImageIndex(0);
   }, [candidateUrls]);
   return (
-    <TouchableOpacity style={styles.container} onPress={onPress} activeOpacity={0.7}>
+    <TouchableOpacity style={[styles.container, {backgroundColor: PASTELS[(Number(id) || 0) % PASTELS.length]}]} onPress={onPress} activeOpacity={0.7}>
       <View style={styles.inner}>
       {uri ? (
         Platform.OS === 'web' ? (
@@ -134,31 +136,21 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
         <Image source={namkeFallback} style={styles.image} resizeMode="cover" />
       )}
       <View style={styles.content}>
-        <View style={styles.header}>
-          <Text style={styles.name} numberOfLines={1}>{name}</Text>
-          {isCertified ? (
-            <IconWrapper name="shield-checkmark" size={16} color={Colors.darkGreen} />
-          ) : null}
-          {rating != null && (
-            <View style={styles.ratingPill}>
-              <Text style={styles.rating}>★ {rating}</Text>
-            </View>
-          )}
-        </View>
+        <Text style={styles.name} numberOfLines={2}>{name}</Text>
+        {cuisine || description ? (
+          <Text style={styles.description} numberOfLines={3}>{description || cuisine}</Text>
+        ) : null}
         <View style={styles.tagsRow}>
-          {cuisine ? (
-            <View style={styles.cuisineTag}>
-              <Text style={styles.cuisineTagText} numberOfLines={1}>{cuisine}</Text>
+          {rating != null && rating > 0 ? (
+            <View style={styles.tag}>
+              <IconWrapper name="star" size={15} color={Colors.darkGreen} />
+              <Text style={styles.rating}>{rating}</Text>
             </View>
           ) : null}
-          <Text style={styles.meta} numberOfLines={1}>
-            {[deliveryTime, deliveryFee].filter(Boolean).join(' · ')}
-          </Text>
+          {isCertified ? <IconWrapper name="shield-checkmark" size={16} color={Colors.darkGreen} /> : null}
         </View>
-        {description ? (
-          <Text style={styles.description} numberOfLines={2}>
-            {description}
-          </Text>
+        {deliveryTime || deliveryFee ? (
+          <Text style={styles.meta} numberOfLines={1}>{[deliveryTime, deliveryFee].filter(Boolean).join(' · ')}</Text>
         ) : null}
       </View>
       </View>
@@ -168,74 +160,60 @@ const RestaurantCard: React.FC<RestaurantCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.white,
-    borderRadius: Radius.md,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.lg,
     marginBottom: 14,
     ...Shadows.md,
   },
   // Coins découpés ici et non sur container : overflow hidden masque l'ombre sur iOS
   inner: {
-    borderRadius: Radius.md,
+    flexDirection: 'row-reverse',
+    minHeight: 176,
+    borderRadius: Radius.lg,
     overflow: 'hidden',
   },
   image: {
-    width: '100%',
-    height: 118,
+    width: '42%',
+    alignSelf: 'stretch',
+    height: undefined,
   },
   content: {
-    padding: 14,
-    paddingTop: 12,
-    gap: 8,
-  },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
+    flex: 1,
+    padding: 18,
+    gap: 6,
   },
   name: {
-    flex: 1,
-    fontSize: 20,
+    fontSize: 22,
+    lineHeight: 27,
     fontFamily: fontDisplayMedium,
     color: Colors.text,
-  },
-  ratingPill: {
-    marginLeft: 'auto',
-    backgroundColor: Colors.mustard,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: Radius.pill,
   },
   rating: {
     fontSize: 14.5,
     fontFamily: fontHeading,
     color: Colors.darkGreen,
   },
+  tag: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+  },
   tagsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
-  },
-  cuisineTag: {
-    backgroundColor: 'rgba(239,76,35,0.12)',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: Radius.pill,
-  },
-  cuisineTagText: {
-    fontSize: 14,
-    fontFamily: fontHeading,
-    color: Colors.terracotta,
+    gap: 10,
+    marginTop: 'auto',
   },
   meta: {
-    fontSize: 15,
+    fontSize: 14,
     fontFamily: fontSub,
-    color: Colors.textLight,
+    color: Colors.gray[700],
   },
   description: {
     fontSize: 14,
     fontFamily: fontSub,
-    color: Colors.textLight,
-    lineHeight: 19,
+    color: Colors.gray[700],
+    lineHeight: 20,
   },
 });
 

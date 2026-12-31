@@ -449,9 +449,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: Radius.pill,
-    borderWidth: 1,
-    borderColor: Colors.gray[300],
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   chipActive: {
     backgroundColor: Colors.darkGreen,
@@ -523,7 +521,6 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: fontHeading,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
     color: Colors.namkeBlack,
   },
   titleRow: {
@@ -560,7 +557,6 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontFamily: fontHeading,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
     color: Colors.textLight,
   },
   includeRow: {
@@ -717,7 +713,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   fieldPill: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 18,
     minHeight: 52,

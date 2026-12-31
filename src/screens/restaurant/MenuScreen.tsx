@@ -18,9 +18,10 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
+import CustomToggle from '../../components/CustomToggle';
 import ConfirmModal from '../../components/ConfirmModal';
 import {Colors, Radius, Shadows} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
   getMenusWithDishes,
@@ -453,14 +454,16 @@ const RestaurantMenuScreen = ({navigation}: any) => {
             </View>
           )}
           <Text style={styles.dishPrice}>{item.price.toFixed(2)} €</Text>
-          <TouchableOpacity
-            onPress={() => handleToggleAvailability(item)}
-            disabled={togglingDishId === item.id}
-            style={[styles.availabilityPill, item.is_available === false && styles.availabilityPillSoldOut]}>
-            <Text style={[styles.availabilityText, item.is_available === false && styles.availabilityTextSoldOut]}>
+          <View style={styles.availabilityRow}>
+            <CustomToggle
+              value={item.is_available !== false}
+              onValueChange={() => handleToggleAvailability(item)}
+              disabled={togglingDishId === item.id}
+            />
+            <Text style={styles.metaText}>
               {item.is_available === false ? t('restaurantMenu.soldOut') : t('restaurantMenu.available')}
             </Text>
-          </TouchableOpacity>
+          </View>
         </View>
         <View style={styles.cardActions}>
           <TouchableOpacity
@@ -589,7 +592,14 @@ const RestaurantMenuScreen = ({navigation}: any) => {
 
   return (
     <View style={styles.container}>
-      <TopBar navigation={navigation} title={t('restaurantMenu.title')} />
+      <TopBar navigation={navigation} title={t('restaurantMenu.title')}>
+        <TouchableOpacity style={styles.createBtn} onPress={openCreateModal} activeOpacity={0.85}>
+          <IconWrapper name="add" size={20} color={Colors.text} />
+          <Text style={styles.createBtnText}>
+            {t(activeTab === 'dishes' ? 'restaurantMenu.newDish' : activeTab === 'menus' ? 'restaurantMenu.newMenu' : 'restaurantMenu.newSupplement')}
+          </Text>
+        </TouchableOpacity>
+      </TopBar>
       <View style={styles.tabs}>
         {tabs.map((tab) => {
           const active = tab.key === activeTab;
@@ -637,10 +647,6 @@ const RestaurantMenuScreen = ({navigation}: any) => {
             ? visibleSupplements.map(renderSupplementRow)
             : renderEmpty('restaurantMenu.noSupplements'))}
       </ScrollView>
-      <TouchableOpacity style={styles.fab} onPress={openCreateModal} activeOpacity={0.85}>
-        <IconWrapper name="add" size={30} color={Colors.white} />
-      </TouchableOpacity>
-
       <Modal visible={modalDish} animationType="fade" presentationStyle="pageSheet">
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : undefined}
@@ -990,7 +996,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     padding: 4,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     ...Shadows.sm,
   },
   tab: {
@@ -1011,16 +1017,22 @@ const styles = StyleSheet.create({
   },
   tabTextActive: {
     color: Colors.white,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   card: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     padding: 12,
     marginBottom: 12,
     borderRadius: Radius.md,
     ...Shadows.sm,
+  },
+  availabilityRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: 8,
   },
   cardActions: {
     alignItems: 'center',
@@ -1030,7 +1042,7 @@ const styles = StyleSheet.create({
     padding: 4,
   },
   menuCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     padding: 16,
     marginBottom: 12,
     borderRadius: Radius.md,
@@ -1046,10 +1058,9 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   menuCardTitle: {
-    fontSize: 18,
-    fontWeight: '700',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   metaText: {
     fontSize: 13,
@@ -1072,34 +1083,37 @@ const styles = StyleSheet.create({
   },
   menuDishPrice: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   supplementCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     padding: 14,
     marginBottom: 10,
     borderRadius: Radius.md,
     ...Shadows.sm,
   },
-  fab: {
-    position: 'absolute',
-    right: 20,
-    bottom: 20,
-    width: 58,
-    height: 58,
-    borderRadius: 29,
-    backgroundColor: Colors.terracotta,
+  createBtn: {
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    ...Shadows.md,
+    gap: 8,
+    minHeight: 52,
+    backgroundColor: Colors.mustard,
+    paddingHorizontal: 20,
+    borderRadius: Radius.pill,
+  },
+  createBtnText: {
+    fontSize: 16,
+    fontFamily: fontButton,
+    color: Colors.text,
   },
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 14,
     paddingVertical: 8,
@@ -1116,17 +1130,15 @@ const styles = StyleSheet.create({
   },
   inputLabel: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
     marginBottom: 8,
+    fontFamily: fontButton,
   },
   dishPickList: {
     marginBottom: 16,
     maxHeight: 220,
-    backgroundColor: Colors.white,
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     overflow: 'hidden',
   },
   dishPickRow: {
@@ -1154,26 +1166,26 @@ const styles = StyleSheet.create({
   modalBtnCancel: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.border,
     alignItems: 'center',
   },
   modalBtnConfirm: {
     flex: 1,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.darkGreen,
     alignItems: 'center',
   },
   modalBtnCancelText: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   modalBtnConfirmText: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.white,
+    fontFamily: fontButton,
   },
   listContent: {
     padding: 16,
@@ -1183,7 +1195,7 @@ const styles = StyleSheet.create({
   dishThumbWrap: {
     width: 64,
     height: 64,
-    borderRadius: 10,
+    borderRadius: 16,
     marginRight: 12,
     backgroundColor: Colors.gray[100],
     overflow: 'hidden',
@@ -1195,10 +1207,9 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   dishName: {
-    fontSize: 17,
-    fontWeight: '600',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   dishDesc: {
     fontSize: 14,
@@ -1207,9 +1218,9 @@ const styles = StyleSheet.create({
   },
   dishPrice: {
     fontSize: 17,
-    fontWeight: '700',
     color: Colors.darkGreen,
     marginTop: 6,
+    fontFamily: fontButton,
   },
   empty: {
     alignItems: 'center',
@@ -1235,9 +1246,8 @@ const styles = StyleSheet.create({
   },
   modalFullTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   modalCloseBtn: {
     padding: 4,
@@ -1281,14 +1291,13 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 17,
@@ -1304,7 +1313,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: Colors.gray[100],
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     marginBottom: 16,
@@ -1315,9 +1324,8 @@ const styles = StyleSheet.create({
   },
   toggleLabel: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   toggleSub: {
     fontSize: 13,
@@ -1328,7 +1336,7 @@ const styles = StyleSheet.create({
   submitBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 14,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -1337,8 +1345,8 @@ const styles = StyleSheet.create({
   },
   submitBtnText: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.white,
+    fontFamily: fontButton,
   },
   imageUploadSection: {
     marginBottom: 16,
@@ -1351,10 +1359,9 @@ const styles = StyleSheet.create({
   },
   imageUploadLabel: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   imagePreviewWrap: {
     flexDirection: 'row',
@@ -1375,8 +1382,8 @@ const styles = StyleSheet.create({
   },
   changeImageBtnText: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.white,
+    fontFamily: fontButton,
   },
   uploadImageBtn: {
     flexDirection: 'row',
@@ -1385,37 +1392,18 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingVertical: 14,
     paddingHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 16,
     backgroundColor: Colors.darkGreen,
     borderWidth: 1,
     borderColor: Colors.darkGreen,
   },
   uploadImageBtnText: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.white,
+    fontFamily: fontButton,
   },
   uploadBtnDisabled: {
     opacity: 0.6,
-  },
-  availabilityPill: {
-    alignSelf: 'flex-start',
-    marginTop: 8,
-    paddingHorizontal: 12,
-    paddingVertical: 5,
-    borderRadius: 999,
-    backgroundColor: '#DDEECB',
-  },
-  availabilityPillSoldOut: {
-    backgroundColor: Colors.terracotta,
-  },
-  availabilityText: {
-    fontSize: 12.5,
-    fontWeight: '600',
-    color: Colors.darkGreen,
-  },
-  availabilityTextSoldOut: {
-    color: Colors.namkeWhite,
   },
   allergenGrid: {
     flexDirection: 'row',
@@ -1426,7 +1414,7 @@ const styles = StyleSheet.create({
   allergenChip: {
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
   },

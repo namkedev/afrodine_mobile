@@ -62,7 +62,7 @@ const OnboardingScreen = ({navigation}: any) => {
         onMomentumScrollEnd={onScrollEnd}
         style={styles.slides}>
         {SLIDES.map((slide) => (
-          <View key={slide.key} style={{width}}>
+          <View key={slide.key} style={{width, height: '100%'}}>
             <View style={styles.imageWrap}>
               {slide.icon ? (
                 <View style={[styles.illustration, {backgroundColor: slide.bg}]}>
@@ -72,11 +72,9 @@ const OnboardingScreen = ({navigation}: any) => {
                 </View>
               ) : (
                 <>
-                  <Image source={require('../assets/namke-banner.png')} style={styles.image} resizeMode="cover" />
-                  <View style={styles.overlayTop} />
+                  <Image source={require('../assets/refonte/jollof-brochettes.jpg')} style={styles.image} resizeMode="cover" />
                 </>
               )}
-              <View style={styles.overlayBottom} />
             </View>
             <View style={styles.slideText}>
               <Text style={styles.title}>{t(slide.titleKey)}</Text>
@@ -122,6 +120,10 @@ const styles = StyleSheet.create({
   },
   imageWrap: {
     flex: 1,
+    borderBottomLeftRadius: 40,
+    borderBottomRightRadius: 40,
+    overflow: 'hidden',
+    marginBottom: 24,
     position: 'relative',
   },
   illustration: {
@@ -146,24 +148,6 @@ const styles = StyleSheet.create({
   image: {
     width: '100%',
     height: '100%',
-  },
-  overlayTop: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    height: '40%',
-    backgroundColor: Colors.namkeBlack,
-    opacity: 0.22,
-  },
-  overlayBottom: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: '35%',
-    backgroundColor: Colors.background,
-    opacity: 0.9,
   },
   skipButton: {
     position: 'absolute',
@@ -195,7 +179,7 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: Radius.pill,
-    backgroundColor: 'rgba(5,16,4,0.18)',
+    backgroundColor: 'rgba(11,31,20,0.18)',
   },
   dotActive: {
     width: 26,
@@ -203,7 +187,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 38,
-    lineHeight: 38,
+    lineHeight: 42,
     fontFamily: fontDisplay,
     color: Colors.text,
     letterSpacing: -0.5,

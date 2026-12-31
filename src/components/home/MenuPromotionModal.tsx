@@ -2,6 +2,7 @@ import React from 'react';
 import {Modal, View, Text, Image, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView} from 'react-native';
 import IconWrapper from '../IconWrapper';
 import {Colors} from '../../utils/colors';
+import {fontButton} from '../../utils/fonts';
 import type {MenuApi} from '../../services/menus';
 
 const namkeFallback = require('../../assets/namke-fallback.png');
@@ -98,9 +99,9 @@ const styles = StyleSheet.create({
   headerTitle: {
     flex: 1,
     fontSize: 19,
-    fontWeight: '700',
     color: Colors.primaryDark ?? Colors.primary,
     marginRight: 12,
+    fontFamily: fontButton,
   },
   closeButton: {
     width: 32,
@@ -151,7 +152,7 @@ const styles = StyleSheet.create({
   addButton: {
     marginTop: 12,
     backgroundColor: Colors.primary,
-    borderRadius: 14,
+    borderRadius: 16,
     paddingVertical: 14,
     flexDirection: 'row',
     justifyContent: 'center',
@@ -164,7 +165,7 @@ const styles = StyleSheet.create({
   addButtonText: {
     color: Colors.white,
     fontSize: 17,
-    fontWeight: '700',
+    fontFamily: fontButton,
   },
 });
 

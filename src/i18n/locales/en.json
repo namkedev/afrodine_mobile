@@ -5,7 +5,7 @@
     "catering": "Catering",
     "cart": "Cart",
     "profile": "Profile",
-    "dashboard": "Dashboard",
+    "dashboard": "Overview",
     "orders": "Orders",
     "menu": "Menu",
     "analytics": "Analytics",
@@ -943,6 +943,9 @@
     "equipmentFeeLabel": "Equipment fee (€)"
   },
   "restaurantDashboard": {
+    "earnedToday": "earned today",
+    "pendingOrders": "Pending orders: {{count}}",
+    "viewOrders": "View orders",
     "title": "Dashboard",
     "dayLabels": [
       "S",

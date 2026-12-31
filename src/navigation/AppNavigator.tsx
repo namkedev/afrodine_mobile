@@ -5,7 +5,7 @@ import {SafeAreaInsetsContext} from 'react-native-safe-area-context';
 import {createBottomTabNavigator, type BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import IconWrapper from '../components/IconWrapper';
-import CustomIcon, {type CustomIconName} from '../components/CustomIcon';
+
 import {useAuth} from '../contexts/AuthContext';
 import {useNotificationBadges} from '../hooks/useNotificationBadges';
 import {Colors} from '../utils/colors';
@@ -103,14 +103,12 @@ const SHOULD_USE_NATIVE_DRIVER = Platform.OS !== 'web';
 const TabBarIconWithHighlight = ({
   focused,
   name,
-  customIcon,
   size,
   color,
   title,
 }: {
   focused: boolean;
   name: string;
-  customIcon?: CustomIconName;
   size: number;
   color: string;
   title: string;
@@ -139,11 +137,7 @@ const TabBarIconWithHighlight = ({
         styles.tabIconWrapper,
         { opacity: opacityAnim, transform: [{ scale: scaleAnim }] },
       ]}>
-      {customIcon ? (
-        <CustomIcon name={customIcon} fallbackName={name} size={size} color={color} />
-      ) : (
-        <IconWrapper name={name} size={size} color={color} />
-      )}
+      <IconWrapper name={name} size={size} color={color} />
       <Text
         style={focused ? [styles.tabTitleActive, { color }] : styles.tabTitleInactive}
         numberOfLines={1}>
@@ -174,7 +168,7 @@ const MainTabs = () => {
         component={HomeScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="home-outline" customIcon="home" size={size} color={color} title={t('nav.home')} />
+            <TabBarIconWithHighlight focused={focused} name="home-outline" size={size} color={color} title={t('nav.home')} />
           ),
           title: t('nav.home'),
         }}
@@ -184,7 +178,7 @@ const MainTabs = () => {
         component={RestaurantsScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="restaurant-outline" customIcon="cook" size={size} color={color} title={t('nav.restaurants')} />
+            <TabBarIconWithHighlight focused={focused} name="restaurant-outline" size={size} color={color} title={t('nav.restaurants')} />
           ),
           title: t('nav.restaurants'),
         }}
@@ -194,7 +188,7 @@ const MainTabs = () => {
         component={CateringScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="calendar-outline" customIcon="catering" size={size} color={color} title={t('nav.catering')} />
+            <TabBarIconWithHighlight focused={focused} name="calendar-outline" size={size} color={color} title={t('nav.catering')} />
           ),
           title: t('nav.catering'),
         }}
@@ -204,7 +198,7 @@ const MainTabs = () => {
         component={CartScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="cart-outline" customIcon="cart" size={size} color={color} title={t('nav.cart')} />
+            <TabBarIconWithHighlight focused={focused} name="cart-outline" size={size} color={color} title={t('nav.cart')} />
           ),
           title: t('nav.cart'),
         }}
@@ -214,7 +208,7 @@ const MainTabs = () => {
         component={ProfileScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="person-outline" customIcon="profile" size={size} color={color} title={t('nav.profile')} />
+            <TabBarIconWithHighlight focused={focused} name="person-outline" size={size} color={color} title={t('nav.profile')} />
           ),
           title: t('nav.profile'),
           tabBarBadge: profileBadge,
@@ -277,7 +271,7 @@ const RestaurantTabs = () => {
         component={RestaurantDashboardScreen}
         options={{
           tabBarIcon: ({focused, color, size}) => (
-            <TabBarIconWithHighlight focused={focused} name="grid-outline" size={size} color={color} title={t('nav.dashboard')} />
+            <TabBarIconWithHighlight focused={focused} name="home-outline" size={size} color={color} title={t('nav.dashboard')} />
           ),
           title: t('nav.dashboard'),
           tabBarBadge: dashboardBadge,
@@ -761,9 +755,7 @@ const AppNavigator = ({onSplashDone}: AppNavigatorProps) => {
 const styles = StyleSheet.create({
   restaurantTabBar: {
     flexDirection: 'row',
-    backgroundColor: Colors.background,
-    borderTopColor: Colors.border,
-    borderTopWidth: 1,
+    backgroundColor: Colors.white,
     paddingTop: 8,
   },
   restaurantTabItem: {
@@ -792,7 +784,6 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 14,
     paddingVertical: 2,
     gap: 4,
   },
@@ -800,13 +791,13 @@ const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: secondaryFont,
     fontWeight: '600',
-    maxWidth: 72,
+    maxWidth: 88,
   },
   tabTitleInactive: {
     fontSize: 12,
     fontFamily: secondaryFont,
     color: Colors.textLight,
-    maxWidth: 64,
+    maxWidth: 88,
   },
 });
 

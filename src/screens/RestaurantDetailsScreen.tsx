@@ -963,12 +963,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 999,
+    borderRadius: Radius.pill,
     overflow: 'hidden',
     backgroundColor: Colors.terracotta,
     color: Colors.namkeWhite,
     fontSize: 13,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   tabContainer: {
     flexDirection: 'row',
@@ -1056,7 +1056,7 @@ const styles = StyleSheet.create({
   galleryItem: {
     width: 140,
     height: 140,
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: 'hidden',
     marginRight: 12,
   },
@@ -1123,7 +1123,7 @@ const styles = StyleSheet.create({
   reviewInput: {
     borderWidth: 1,
     borderColor: Colors.border,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
     fontSize: 15,
     color: Colors.text,
@@ -1212,12 +1212,11 @@ const styles = StyleSheet.create({
   dishRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 14,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    gap: 14,
     borderRadius: Radius.lg,
     padding: 12,
     marginBottom: 12,
+    backgroundColor: Colors.surface,
   },
   dishRowImage: {
     width: 74,

@@ -132,7 +132,6 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: fontHeading,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
     color: Colors.darkGreen,
   },
   title: {
@@ -150,11 +149,9 @@ const styles = StyleSheet.create({
   },
   messageCard: {
     width: '100%',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 18,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   message: {
     fontSize: 16.5,

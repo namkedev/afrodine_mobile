@@ -4,7 +4,7 @@ import Svg, {Rect, Path} from 'react-native-svg';
 import {useTranslation} from 'react-i18next';
 import {setAppLanguage, SUPPORTED_LANGUAGES, SupportedLanguage} from '../i18n';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {fontButton} from '../utils/fonts';
 
 // Emoji drapeaux (🇫🇷/🇬🇧/🇩🇪) non fiables selon plateforme/police (ex. web sous Windows
 // les affiche comme du texte "FR"/"GB"/"DE") — on utilise de vrais SVG, comme sur le web.
@@ -92,9 +92,8 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 13,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   labelActive: {
     color: Colors.white,

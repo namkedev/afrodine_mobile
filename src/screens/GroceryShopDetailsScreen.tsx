@@ -424,7 +424,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontFamily: fontHeading,
     letterSpacing: 0.4,
-    textTransform: 'uppercase',
     color: Colors.namkeBlack,
   },
   subLine: {
@@ -495,16 +494,15 @@ const styles = StyleSheet.create({
   productRow: {
     flexDirection: 'row',
     gap: 13,
-    alignItems: 'center',
-    borderWidth: 1,
-    borderColor: Colors.border,
+    alignItems: 'center',
     borderRadius: Radius.lg,
     padding: 11,
+    backgroundColor: Colors.surface,
   },
   productImage: {
     width: 64,
     height: 64,
-    borderRadius: 15,
+    borderRadius: 16,
     backgroundColor: Colors.gray[100],
   },
   productInfo: {
@@ -554,12 +552,11 @@ const styles = StyleSheet.create({
     gap: 12,
     paddingVertical: 14,
   },
-  reviewCard: {
-    borderWidth: 1,
-    borderColor: Colors.border,
+  reviewCard: {
     borderRadius: Radius.lg,
     padding: 14,
     gap: 4,
+    backgroundColor: Colors.surface,
   },
   reviewRating: {
     fontSize: 14,

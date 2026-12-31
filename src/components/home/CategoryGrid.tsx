@@ -1,8 +1,7 @@
 import React from 'react';
-import {View, Text, TouchableOpacity, StyleSheet, ScrollView, Image} from 'react-native';
+import {Text, TouchableOpacity, StyleSheet, ScrollView} from 'react-native';
 import {Colors} from '../../utils/colors';
 import {fontHeading, fontUI} from '../../utils/fonts';
-import {getGroceryCategoryIcon} from '../../utils/groceryCategoryIcon';
 
 export interface Category {
   id: string;
@@ -45,13 +44,6 @@ const CategoryGrid: React.FC<CategoryGridProps> = ({
             style={styles.categoryItem}
             onPress={() => onCategoryPress?.(category)}
             activeOpacity={0.85}>
-            <View style={[styles.iconContainer, isActive && styles.iconContainerActive]}>
-              <Image
-                source={getGroceryCategoryIcon(category.name)}
-                style={styles.iconImage}
-                resizeMode="cover"
-              />
-            </View>
             <Text
               style={[styles.categoryName, isActive && styles.categoryNameActive]}
               numberOfLines={1}>
@@ -71,35 +63,17 @@ const styles = StyleSheet.create({
     gap: 18,
   },
   categoryItem: {
-    width: 62,
-    alignItems: 'center',
-    gap: 8,
-  },
-  iconContainer: {
-    width: 58,
-    height: 58,
-    borderRadius: 999,
+    minHeight: 44,
     justifyContent: 'center',
-    alignItems: 'center',
-    overflow: 'hidden',
-    backgroundColor: Colors.surface,
-  },
-  iconContainerActive: {
-    backgroundColor: Colors.terracotta,
-  },
-  iconImage: {
-    width: '100%',
-    height: '100%',
   },
   categoryName: {
-    fontSize: 13,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.textLight,
-    textAlign: 'center',
   },
   categoryNameActive: {
     fontFamily: fontHeading,
-    color: Colors.text,
+    color: Colors.primary,
   },
 });
 

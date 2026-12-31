@@ -11,7 +11,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import * as ordersApi from '../services/orders';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -201,12 +201,10 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   orderCard: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 12,
-    borderWidth: 1,
-    borderColor: Colors.gray[100],
   },
   orderHeader: {
     flexDirection: 'row',
@@ -228,8 +226,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 13,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   orderMeta: {
     flexDirection: 'row',
@@ -292,7 +289,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 16,
   },
   browseButtonText: {
     color: Colors.white,
@@ -311,8 +308,7 @@ const styles = StyleSheet.create({
   detailButtonText: {
     color: Colors.primary,
     fontSize: 15,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

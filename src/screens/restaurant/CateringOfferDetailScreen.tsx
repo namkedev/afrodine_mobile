@@ -15,7 +15,7 @@ import {useTranslation} from 'react-i18next';
 import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {
   getManagementCateringServices,
   createManagementCateringService,
@@ -478,21 +478,18 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 17,
     color: Colors.darkGreen,
     marginBottom: 16,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   inputArea: {
     minHeight: 90,
@@ -515,9 +512,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: 20,
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
   },
   typeChipActive: {
     backgroundColor: Colors.darkGreen,
@@ -548,7 +543,7 @@ const styles = StyleSheet.create({
   saveBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 24,
   },
@@ -557,9 +552,8 @@ const styles = StyleSheet.create({
   },
   saveBtnText: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   feeRow: {
     flexDirection: 'row',

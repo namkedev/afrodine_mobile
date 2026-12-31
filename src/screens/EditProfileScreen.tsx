@@ -16,7 +16,7 @@ import TopBar from '../components/TopBar';
 import IconWrapper from '../components/IconWrapper';
 import {useTranslation} from 'react-i18next';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import {
   getClientProfile,
   updateClientProfile,
@@ -304,20 +304,16 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   section: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '700',
     color: Colors.primary,
-    fontFamily: secondaryFont,
-    textTransform: 'uppercase',
     marginBottom: 12,
+    fontFamily: fontButton,
   },
   field: {
     marginBottom: 14,
@@ -329,15 +325,13 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   inputMultiline: {
     minHeight: 96,
@@ -349,7 +343,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: Colors.primary,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     marginTop: 8,
   },
   saveButtonDisabled: {
@@ -360,9 +354,8 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     fontSize: 17,
-    fontWeight: '700',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   bottomPad: {
     height: 24,

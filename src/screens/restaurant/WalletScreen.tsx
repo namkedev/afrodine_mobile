@@ -15,7 +15,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {formatAxiosError} from '../../utils/formatApiError';
 import {
   getLedgerBalance,
@@ -249,11 +249,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   section: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
     marginBottom: 16,
   },
   sectionHeaderRow: {
@@ -264,17 +262,15 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginBottom: 12,
+    fontFamily: fontButton,
   },
   walletBalance: {
     fontSize: 19,
-    fontWeight: '600',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
     marginBottom: 12,
+    fontFamily: fontButton,
   },
   payoutButton: {
     flexDirection: 'row',
@@ -284,7 +280,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
     paddingVertical: 14,
     paddingHorizontal: 20,
-    borderRadius: 12,
+    borderRadius: 16,
     marginTop: 4,
   },
   payoutButtonDisabled: {
@@ -292,9 +288,8 @@ const styles = StyleSheet.create({
   },
   payoutButtonText: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   connectRow: {
     flexDirection: 'row',
@@ -315,21 +310,19 @@ const styles = StyleSheet.create({
   connectValue: {
     fontSize: 15,
     color: Colors.darkGreen,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   connectButton: {
     marginTop: 12,
     backgroundColor: Colors.darkGreen,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 16,
     alignItems: 'center',
   },
   connectButtonText: {
     color: Colors.white,
-    fontWeight: '600',
     fontSize: 15,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   hintText: {
     fontSize: 14,
@@ -364,9 +357,8 @@ const styles = StyleSheet.create({
   },
   payoutAmount: {
     fontSize: 16,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

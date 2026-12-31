@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import {useSearch} from '../contexts/SearchContext';
 import SearchBar, {type SearchSuggestion} from '../components/home/SearchBar';
 import DishCard from '../components/home/DishCard';
@@ -267,8 +267,7 @@ const styles = StyleSheet.create({
     fontSize: 19,
     color: Colors.text,
     marginTop: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   emptySubtext: {
     fontSize: 15,

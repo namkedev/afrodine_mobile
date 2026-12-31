@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   cardName: {
-    fontSize: 18,
+    fontSize: 19,
     color: Colors.text,
     fontFamily: fontDisplayMedium,
   },

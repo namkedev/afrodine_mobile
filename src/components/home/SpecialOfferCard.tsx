@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     paddingRight: 12,
   },
   discountBadge: {
-    backgroundColor: Colors.white + '33', // 20% opacity
+    backgroundColor: Colors.surface + '33', // 20% opacity
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: Radius.pill,
@@ -97,7 +97,7 @@ const styles = StyleSheet.create({
   },
   button: {
     alignSelf: 'flex-start',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: Radius.pill,

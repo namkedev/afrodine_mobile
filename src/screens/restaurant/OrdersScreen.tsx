@@ -14,7 +14,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors, Radius, Shadows} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {
   getRestaurantOrders,
   getGroceryShopOrders,
@@ -27,15 +27,17 @@ const STATUS_OPTIONS = ['pending', 'confirmed', 'preparing', 'ready', 'delivered
 // Onglets calqués sur le travail en cuisine : chaque statut appartient à un seul onglet
 type TabKey = 'todo' | 'inProgress' | 'ready' | 'done';
 const TABS: {key: TabKey; statuses: string[]}[] = [
-  {key: 'todo', statuses: ['pending']},
+  {key: 'todo', statuses: ['pending', 'paid']},
   {key: 'inProgress', statuses: ['confirmed', 'preparing']},
   {key: 'ready', statuses: ['ready']},
-  {key: 'done', statuses: ['delivered', 'paid', 'cancelled']},
+  {key: 'done', statuses: ['delivered', 'cancelled']},
 ];
 
 // Étape suivante proposée sur la carte, selon le statut courant
 const NEXT_STEP: Record<string, {status: string; labelKey: string}> = {
   pending: {status: 'confirmed', labelKey: 'restaurantOrders.actions.accept'},
+  // Payée par carte : elle attend la cuisine comme les autres
+  paid: {status: 'preparing', labelKey: 'restaurantOrders.actions.startPreparing'},
   confirmed: {status: 'preparing', labelKey: 'restaurantOrders.actions.startPreparing'},
   preparing: {status: 'ready', labelKey: 'restaurantOrders.actions.markReady'},
   ready: {status: 'delivered', labelKey: 'restaurantOrders.actions.markDelivered'},
@@ -135,15 +137,13 @@ const RestaurantOrdersScreen = ({navigation, route}: any) => {
     const items = item.items ?? [];
     const total = item.total ?? item.restaurant_total;
     return (
-      <TouchableOpacity style={styles.orderCard} onPress={() => setSelectedOrder(item)} activeOpacity={0.8}>
+      <TouchableOpacity style={[styles.orderCard, {backgroundColor: CARD_COLOR[item.status] ?? Colors.surface}]} onPress={() => setSelectedOrder(item)} activeOpacity={0.8}>
         <View style={styles.orderHeader}>
           <View style={styles.orderHeaderLeft}>
             <Text style={styles.orderNumber}>{item.orderNumber}</Text>
             <Text style={styles.orderDate}>{item.orderTime ?? item.orderDate ?? item.created_at}</Text>
           </View>
-          <View style={[styles.statusBadge, {backgroundColor: statusColor(item.status)}]}>
-            <Text style={styles.statusText}>{statusLabels[item.status] ?? item.status}</Text>
-          </View>
+          <Text style={styles.statusText}>{statusLabels[item.status] ?? item.status}</Text>
         </View>
 
         {item.customer?.name ? (
@@ -202,7 +202,7 @@ const RestaurantOrdersScreen = ({navigation, route}: any) => {
 
   return (
     <View style={styles.container}>
-      <TopBar navigation={navigation} title={title} {...topBarBack} />
+      <TopBar navigation={navigation} title={title} {...topBarBack}>
       <View style={styles.tabs}>
         {TABS.map((tab) => {
           const active = tab.key === activeTab;
@@ -225,6 +225,7 @@ const RestaurantOrdersScreen = ({navigation, route}: any) => {
           );
         })}
       </View>
+      </TopBar>
       <FlatList
         data={visibleOrders}
         keyExtractor={(item) => String(item.id)}
@@ -296,18 +297,13 @@ const RestaurantOrdersScreen = ({navigation, route}: any) => {
   );
 };
 
-function statusColor(s: string): string {
-  const map: Record<string, string> = {
-    pending: Colors.warning,
-    confirmed: '#FBC7B4',
-    preparing: Colors.terracotta,
-    ready: Colors.success,
-    delivered: Colors.darkGreen,
-    paid: Colors.success,
-    cancelled: Colors.error,
-  };
-  return map[s] ?? Colors.gray[400];
-}
+const CARD_COLOR: Record<string, string> = {
+  pending: Colors.sun,
+  paid: Colors.sun,
+  confirmed: Colors.blush,
+  preparing: Colors.blush,
+  ready: Colors.leaf,
+};
 
 const styles = StyleSheet.create({
   container: {
@@ -321,12 +317,7 @@ const styles = StyleSheet.create({
   },
   tabs: {
     flexDirection: 'row',
-    marginHorizontal: 16,
-    marginTop: 12,
-    padding: 4,
-    borderRadius: Radius.pill,
-    backgroundColor: Colors.white,
-    ...Shadows.sm,
+    gap: 4,
   },
   tab: {
     flex: 1,
@@ -339,17 +330,17 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   tabActive: {
-    backgroundColor: Colors.darkGreen,
+    backgroundColor: Colors.white,
   },
   tabText: {
     fontSize: 13,
     fontFamily: secondaryFont,
-    color: Colors.text,
+    color: Colors.leaf,
     flexShrink: 1,
   },
   tabTextActive: {
-    color: Colors.white,
-    fontWeight: '600',
+    color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   tabCount: {
     minWidth: 18,
@@ -361,23 +352,23 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.terracotta,
   },
   tabCountActive: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.darkGreen,
   },
   tabCountText: {
     fontSize: 11,
-    fontWeight: '700',
     color: Colors.white,
+    fontFamily: fontButton,
   },
   tabCountTextActive: {
-    color: Colors.darkGreen,
+    color: Colors.white,
   },
   listContent: {
     padding: 16,
     paddingBottom: 32,
   },
   orderCard: {
-    backgroundColor: Colors.white,
-    borderRadius: Radius.md,
+    backgroundColor: Colors.surface,
+    borderRadius: Radius.lg,
     padding: 16,
     marginBottom: 12,
     ...Shadows.sm,
@@ -392,25 +383,19 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   orderNumber: {
-    fontSize: 17,
-    fontWeight: '700',
-    color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontSize: 19,
+    color: Colors.text,
+    fontFamily: fontDisplayMedium,
   },
   orderDate: {
     fontSize: 13,
     color: Colors.textLight,
     marginTop: 2,
   },
-  statusBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: Radius.pill,
-  },
   statusText: {
-    fontSize: 13,
-    color: Colors.white,
-    fontWeight: '600',
+    fontSize: 14,
+    color: Colors.text,
+    fontFamily: fontButton,
   },
   customerRow: {
     flexDirection: 'row',
@@ -425,13 +410,11 @@ const styles = StyleSheet.create({
   },
   itemsBlock: {
     marginTop: 10,
-    paddingTop: 10,
-    borderTopWidth: 1,
-    borderTopColor: Colors.border,
     gap: 2,
   },
   itemLine: {
-    fontSize: 15,
+    fontSize: 18,
+    fontFamily: fontDisplayMedium,
     color: Colors.text,
   },
   moreItems: {
@@ -446,8 +429,8 @@ const styles = StyleSheet.create({
   },
   orderTotal: {
     fontSize: 19,
-    fontWeight: '700',
     color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   nextButton: {
     minWidth: 140,
@@ -462,9 +445,8 @@ const styles = StyleSheet.create({
   },
   nextButtonText: {
     fontSize: 15,
-    fontWeight: '700',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   empty: {
     alignItems: 'center',
@@ -495,16 +477,15 @@ const styles = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   modalLabel: {
     fontSize: 13,
-    fontWeight: '600',
     color: Colors.textLight,
     marginTop: 12,
     marginBottom: 4,
+    fontFamily: fontButton,
   },
   modalText: {
     fontSize: 15,
@@ -513,9 +494,9 @@ const styles = StyleSheet.create({
   },
   modalTotal: {
     fontSize: 19,
-    fontWeight: '700',
     color: Colors.darkGreen,
     marginTop: 12,
+    fontFamily: fontButton,
   },
   statusButtons: {
     flexDirection: 'row',
@@ -527,12 +508,12 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.darkGreen,
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 16,
   },
   statusBtnText: {
     fontSize: 14,
     color: Colors.white,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
 });
 

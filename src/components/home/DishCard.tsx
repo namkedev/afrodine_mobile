@@ -110,7 +110,7 @@ const DishCard: React.FC<DishCardProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     marginBottom: 16,
     ...Shadows.md,

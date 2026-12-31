@@ -192,7 +192,7 @@ const styles = StyleSheet.create({
   // Variante compacte (carrousel)
   compactCard: {
     width: 210,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     ...Shadows.sm,

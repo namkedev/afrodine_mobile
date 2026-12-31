@@ -61,7 +61,7 @@ const PromoBanner: React.FC<PromoBannerProps> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     ...Shadows.sm,

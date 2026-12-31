@@ -63,7 +63,7 @@ const styles = StyleSheet.create({
     paddingBottom: 36,
   },
   sheet: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     ...Shadows.md,

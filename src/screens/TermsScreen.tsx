@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
   sectionCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 16,
     marginBottom: 14,

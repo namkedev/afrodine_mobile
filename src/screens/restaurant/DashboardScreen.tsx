@@ -7,14 +7,14 @@ import {
   RefreshControl,
   ActivityIndicator,
   TouchableOpacity,
-  Switch,
 } from 'react-native';
 import {alert} from '../../utils/alert';
 import {useTranslation} from 'react-i18next';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
+import CustomToggle from '../../components/CustomToggle';
 import {Colors, Radius, Spacing, Shadows} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontDisplay, fontButton, fontDisplayMedium} from '../../utils/fonts';
 import {
   getDashboardStats,
   getRevenueAnalytics,
@@ -102,9 +102,9 @@ const dashboardStyles = StyleSheet.create({
   hChartRank: {
     width: 18,
     fontSize: 14,
-    fontWeight: '700',
     color: Colors.textLight,
     textAlign: 'center',
+    fontFamily: fontButton,
   },
   hChartBody: {
     flex: 1,
@@ -123,8 +123,8 @@ const dashboardStyles = StyleSheet.create({
   },
   hChartValue: {
     fontSize: 14,
-    fontWeight: '600',
     color: Colors.text,
+    fontFamily: fontButton,
   },
   hChartBarBg: {
     height: 8,
@@ -155,6 +155,7 @@ const RestaurantDashboardScreen = ({navigation}: any) => {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [chartPeriod, setChartPeriod] = useState<ChartPeriod>('7d');
+  const [shopName, setShopName] = useState('');
   const [shopOpen, setShopOpen] = useState(true);
   const [certified, setCertified] = useState(true);
   const [togglingShop, setTogglingShop] = useState(false);
@@ -163,6 +164,7 @@ const RestaurantDashboardScreen = ({navigation}: any) => {
     try {
       const profile = await getRestaurantProfile();
       if (profile) {
+        setShopName(profile.name ?? '');
         setShopOpen(profile.is_accepting_orders !== false);
         setCertified(profile.is_certified !== false);
       }
@@ -313,14 +315,24 @@ const RestaurantDashboardScreen = ({navigation}: any) => {
     <View style={styles.container}>
       <TopBar
         navigation={navigation}
-        title={t('restaurantDashboard.title')}
+        title={shopName || t('restaurantDashboard.title')}
         showOptionsMenu
         showNotifications={true}
         optionsMenuItems={[
           { label: t('restaurantDashboard.menuProfile'), onPress: () => navigation.navigate('RestaurantProfile') },
           { label: t('restaurantDashboard.menuSettings'), onPress: () => navigation.navigate('Settings') },
-        ]}
-      />
+        ]}>
+        <Text style={styles.heroValue}>{todayRev.toFixed(0)} €</Text>
+        <Text style={styles.heroLabel}>{t('restaurantDashboard.earnedToday')}</Text>
+        <TouchableOpacity
+          style={styles.heroButton}
+          onPress={() => navigation.navigate('Orders')}
+          activeOpacity={0.85}>
+          <Text style={styles.heroButtonText}>
+            {pending > 0 ? t('restaurantDashboard.pendingOrders', {count: pending}) : t('restaurantDashboard.viewOrders')}
+          </Text>
+        </TouchableOpacity>
+      </TopBar>
       <ScrollView
         style={styles.content}
         contentContainerStyle={styles.contentInner}
@@ -336,13 +348,7 @@ const RestaurantDashboardScreen = ({navigation}: any) => {
               {shopOpen ? t('restaurantDashboard.shopOpenHint') : t('restaurantDashboard.shopClosedHint')}
             </Text>
           </View>
-          <Switch
-            value={shopOpen}
-            onValueChange={toggleShop}
-            disabled={togglingShop}
-            trackColor={{ false: Colors.namkeWhite, true: Colors.darkGreen }}
-            thumbColor={Colors.white}
-          />
+          <CustomToggle value={shopOpen} onValueChange={toggleShop} disabled={togglingShop} />
         </View>
         {!certified && (
           <View style={styles.kycCard}>
@@ -350,15 +356,6 @@ const RestaurantDashboardScreen = ({navigation}: any) => {
             <Text style={styles.kycText}>{t('restaurantDashboard.kycPending')}</Text>
           </View>
         )}
-        <View style={styles.hero}>
-          <Text style={styles.heroLabel}>{t('restaurantDashboard.today')}</Text>
-          <Text style={styles.heroValue}>{todayRev.toFixed(0)} €</Text>
-          <View style={styles.heroPill}>
-            <View style={styles.heroDot} />
-            <Text style={styles.heroPillText}>{pending} {t('restaurantDashboard.pending')}</Text>
-          </View>
-        </View>
-
         <View style={styles.statsRow}>
           <View style={styles.stat}>
             <Text style={styles.statValue}>{totalOrders}</Text>
@@ -509,13 +506,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing[3],
-    backgroundColor: '#DDEECB',
+    backgroundColor: Colors.leaf,
     borderRadius: Radius.lg,
     paddingHorizontal: Spacing[4],
     paddingVertical: Spacing[3],
   },
   shopCardClosed: {
-    backgroundColor: Colors.terracotta,
+    backgroundColor: Colors.primaryLight,
   },
   shopCardText: {
     flex: 1,
@@ -523,21 +520,21 @@ const styles = StyleSheet.create({
   },
   shopTitle: {
     fontSize: 17,
-    fontWeight: '700',
     color: Colors.darkGreen,
+    fontFamily: fontButton,
   },
   shopHint: {
     fontSize: 13,
     color: Colors.text,
   },
   shopTextClosed: {
-    color: Colors.namkeWhite,
+    color: Colors.text,
   },
   kycCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: Spacing[2],
-    backgroundColor: '#FEF0EA',
+    backgroundColor: Colors.blush,
     borderRadius: Radius.md,
     padding: Spacing[3],
   },
@@ -545,51 +542,36 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 13,
     lineHeight: 18,
-    color: '#7A200B',
-  },
-  hero: {
-    backgroundColor: Colors.darkGreen,
-    borderRadius: Radius.lg,
-    padding: Spacing[6],
+    color: Colors.primaryDark,
   },
   heroLabel: {
-    fontSize: 14,
-    color: 'rgba(255,255,255,0.7)',
+    fontSize: 16,
+    color: Colors.leaf,
     fontFamily: secondaryFont,
   },
   heroValue: {
-    fontSize: 40,
-    fontWeight: '700',
+    fontSize: 60,
+    lineHeight: 68,
     color: Colors.white,
-    fontFamily: secondaryFont,
-    marginTop: Spacing[1],
+    fontFamily: fontDisplay,
   },
-  heroPill: {
-    flexDirection: 'row',
+  heroButton: {
+    marginTop: 18,
+    minHeight: 54,
     alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: 6,
-    marginTop: Spacing[3],
-    paddingVertical: 6,
-    paddingHorizontal: Spacing[3],
-    borderRadius: Radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.12)',
-  },
-  heroDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
+    justifyContent: 'center',
     backgroundColor: Colors.mustard,
+    borderRadius: Radius.pill,
   },
-  heroPillText: {
-    fontSize: 14,
-    color: Colors.white,
-    fontFamily: secondaryFont,
+  heroButtonText: {
+    fontSize: 16,
+    color: Colors.text,
+    fontFamily: fontButton,
   },
   statsRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     paddingVertical: Spacing[4],
     ...Shadows.sm,
@@ -604,10 +586,9 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.border,
   },
   statValue: {
-    fontSize: 19,
-    fontWeight: '700',
+    fontSize: 24,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontDisplayMedium,
   },
   statLabel: {
     fontSize: 13,
@@ -628,7 +609,7 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
   },
   segmentActive: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.darkGreen,
     ...Shadows.sm,
   },
   segmentText: {
@@ -637,11 +618,11 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   segmentTextActive: {
-    color: Colors.text,
-    fontWeight: '600',
+    color: Colors.white,
+    fontFamily: fontButton,
   },
   card: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: Spacing[4],
     ...Shadows.sm,
@@ -653,19 +634,17 @@ const styles = StyleSheet.create({
     marginBottom: Spacing[2],
   },
   cardTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 19,
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontDisplayMedium,
   },
   cardTitleSpaced: {
     marginTop: Spacing[4],
   },
   link: {
     fontSize: 14,
-    fontWeight: '600',
     color: Colors.primary,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   listCard: {
     paddingVertical: 0,
@@ -695,9 +674,8 @@ const styles = StyleSheet.create({
   },
   rowTitle: {
     fontSize: 16,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   rowHint: {
     fontSize: 14,
@@ -719,8 +697,8 @@ const styles = StyleSheet.create({
   },
   reviewRating: {
     fontSize: 14,
-    fontWeight: '700',
     color: Colors.text,
+    fontFamily: fontButton,
   },
   reviewComment: {
     fontSize: 15,

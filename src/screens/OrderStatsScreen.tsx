@@ -11,7 +11,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import * as ordersApi from '../services/orders';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -223,9 +223,8 @@ const styles = StyleSheet.create({
     marginTop: 12,
     marginBottom: 6,
     fontSize: 19,
-    fontWeight: '700',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   errorText: {
     textAlign: 'center',
@@ -236,22 +235,20 @@ const styles = StyleSheet.create({
   },
   retryButton: {
     backgroundColor: Colors.primary,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 18,
     paddingVertical: 10,
   },
   retryButtonText: {
     color: Colors.white,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   sectionTitle: {
     fontSize: 18,
-    fontWeight: '700',
     color: Colors.primary,
     marginBottom: 10,
     marginTop: 6,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   metricsGrid: {
     flexDirection: 'row',
@@ -271,22 +268,17 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   metricValue: {
-    backgroundColor: Colors.white,
-    borderColor: Colors.gray[100],
-    borderWidth: 1,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingVertical: 14,
     paddingHorizontal: 12,
     color: Colors.text,
     fontSize: 17,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   card: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderColor: Colors.gray[100],
-    borderWidth: 1,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 12,
     marginBottom: 12,
   },
@@ -318,8 +310,7 @@ const styles = StyleSheet.create({
   },
   statusValue: {
     color: Colors.text,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   historyItem: {
     borderBottomColor: Colors.gray[100],
@@ -336,14 +327,12 @@ const styles = StyleSheet.create({
     flex: 1,
     color: Colors.text,
     fontSize: 16,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   historyAmount: {
     color: Colors.primary,
     fontSize: 15,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   historyBottom: {
     marginTop: 4,

@@ -270,7 +270,7 @@ const styles = StyleSheet.create({
     paddingBottom: 4,
   },
   title: {
-    fontSize: 30,
+    fontSize: 34,
     fontFamily: fontDisplay,
     color: Colors.text,
   },
@@ -283,15 +283,13 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   chip: {
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 18,
     paddingVertical: 11,
   },
   chipActive: {
     backgroundColor: Colors.darkGreen,
-    borderColor: Colors.darkGreen,
   },
   chipText: {
     fontSize: 14.5,
@@ -299,14 +297,13 @@ const styles = StyleSheet.create({
     color: Colors.text,
   },
   chipTextActive: {
-    color: Colors.cream,
+    color: Colors.white,
   },
   filterChip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 18,
     paddingVertical: 11,

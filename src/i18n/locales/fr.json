@@ -5,7 +5,7 @@
     "catering": "Traiteur",
     "cart": "Panier",
     "profile": "Profil",
-    "dashboard": "Tableau de bord",
+    "dashboard": "Accueil",
     "orders": "Commandes",
     "menu": "Menu",
     "analytics": "Statistiques",
@@ -943,6 +943,9 @@
     "equipmentFeeLabel": "Frais de matériel (€)"
   },
   "restaurantDashboard": {
+    "earnedToday": "encaissés aujourd'hui",
+    "pendingOrders": "Commandes en attente : {{count}}",
+    "viewOrders": "Voir les commandes",
     "title": "Tableau de bord",
     "dayLabels": [
       "D",
@@ -1006,7 +1009,7 @@
     "cateringService": "Service traiteur",
     "cateringHint": "Gérez vos demandes traiteur et formules pour événements.",
     "goToCatering": "Accéder au traiteur",
-    "groceryShop": "Grocery shop",
+    "groceryShop": "Épicerie",
     "groceryHint": "Gérez votre magasin d'épicerie et son catalogue de produits.",
     "manageGrocery": "Gérer le grocery shop",
     "promotions": "Promotions",
@@ -1083,7 +1086,7 @@
     "deleteConfirmButton": "Supprimer"
   },
   "restaurantGroceryManagement": {
-    "title": "Grocery shop",
+    "title": "Épicerie",
     "requiredFieldTitle": "Champ requis",
     "nameRequired": "Le nom du magasin est obligatoire.",
     "errorTitle": "Erreur",

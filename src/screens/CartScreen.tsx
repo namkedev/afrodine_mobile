@@ -877,7 +877,7 @@ const styles = StyleSheet.create({
     fontFamily: fontDisplay,
   },
   checkoutInput: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     paddingHorizontal: 20,
     paddingVertical: 14,

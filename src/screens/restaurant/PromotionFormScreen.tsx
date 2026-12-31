@@ -16,7 +16,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {
   createManagementPromotion,
   updateManagementPromotion,
@@ -718,27 +718,23 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontSize: 17,
-    fontWeight: '700',
     color: Colors.darkGreen,
     marginTop: 20,
     marginBottom: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   label: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   input: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
     fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
@@ -749,11 +745,9 @@ const styles = StyleSheet.create({
   },
   imagePicker: {
     height: 160,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderRadius: 16,
     borderStyle: 'dashed',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -772,7 +766,7 @@ const styles = StyleSheet.create({
   },
   imagePickerLoading: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(5,16,4,0.35)',
+    backgroundColor: 'rgba(11,31,20,0.35)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -781,16 +775,15 @@ const styles = StyleSheet.create({
     bottom: 8,
     right: 8,
     maxWidth: '70%',
-    backgroundColor: 'rgba(5,16,4,0.75)',
-    borderRadius: 999,
+    backgroundColor: 'rgba(11,31,20,0.75)',
+    borderRadius: 16,
     paddingVertical: 6,
     paddingHorizontal: 12,
   },
   imagePickerBadgeText: {
     fontSize: 13,
-    fontWeight: '600',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   row: {
     flexDirection: 'row',
@@ -801,7 +794,7 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 12,
     paddingHorizontal: 12,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
     borderColor: Colors.border,
     alignItems: 'center',
@@ -815,9 +808,8 @@ const styles = StyleSheet.create({
   },
   optionBtnText: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionBtnTextActive: {
     color: Colors.darkGreen,
@@ -828,12 +820,10 @@ const styles = StyleSheet.create({
   // Appliqué à une ScrollView : la liste défile dans le cadre au lieu de déborder sur la suite
   listBox: {
     maxHeight: 200,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 8,
     marginBottom: 16,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   checkRow: {
     flexDirection: 'row',
@@ -861,11 +851,10 @@ const styles = StyleSheet.create({
   formatBtn: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 10,
+    borderRadius: 16,
     borderWidth: 2,
-    borderColor: Colors.border,
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   formatBtnActive: {
     borderColor: Colors.darkGreen,
@@ -873,10 +862,9 @@ const styles = StyleSheet.create({
   },
   formatBtnText: {
     fontSize: 13,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
     textAlign: 'center',
+    fontFamily: fontButton,
   },
   formatBtnTextActive: {
     color: Colors.darkGreen,
@@ -904,9 +892,8 @@ const styles = StyleSheet.create({
   },
   durationBtnText: {
     fontSize: 14,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   durationBtnTextActive: {
     color: Colors.white,
@@ -927,23 +914,21 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.olive + '20',
     borderWidth: 1,
     borderColor: Colors.darkGreen,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 16,
     marginTop: 16,
     marginBottom: 16,
   },
   estimatorTitle: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.darkGreen,
     marginBottom: 4,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   estimatorPrice: {
     fontSize: 22,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   estimatorDetail: {
     fontSize: 13,
@@ -954,7 +939,7 @@ const styles = StyleSheet.create({
   submitBtn: {
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     marginTop: 8,
   },
@@ -964,8 +949,7 @@ const styles = StyleSheet.create({
   submitBtnText: {
     color: Colors.white,
     fontSize: 17,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

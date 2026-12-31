@@ -2,18 +2,18 @@ import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {StackActions} from '@react-navigation/native';
-import CustomIcon, {type CustomIconName} from './CustomIcon';
+import IconWrapper from './IconWrapper';
 import {useAuth} from '../contexts/AuthContext';
 import {useNotificationBadges} from '../hooks/useNotificationBadges';
 import {Colors, Shadows} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import {getActiveClientTab, navigationRef, GLOBAL_TAB_BAR_HEIGHT, useGlobalTabBarHeight, type ClientTabName} from '../navigation/navigationRef';
 
 interface GlobalTabBarProps {
   currentRoute?: string;
 }
 
-const TABS: {key: ClientTabName; icon: CustomIconName; labelKey: string}[] = [
+const TABS: {key: ClientTabName; icon: string; labelKey: string}[] = [
   {key: 'Home', icon: 'home', labelKey: 'nav.home'},
   {key: 'Restaurants', icon: 'cook', labelKey: 'nav.restaurants'},
   {key: 'Catering', icon: 'catering', labelKey: 'nav.catering'},
@@ -62,7 +62,7 @@ const GlobalTabBar: React.FC<GlobalTabBarProps> = ({currentRoute}) => {
               activeOpacity={0.75}
               onPress={() => goToTab(tab.key)}>
               <View>
-                <CustomIcon name={tab.icon} fallbackName={tab.icon} size={24} color={color} />
+                <IconWrapper name={tab.icon} size={24} color={color} />
                 {badge ? (
                   <View style={styles.badge}>
                     <Text style={styles.badgeText}>{badge}</Text>
@@ -91,9 +91,7 @@ const styles = StyleSheet.create({
   },
   bar: {
     flexDirection: 'row',
-    backgroundColor: Colors.background,
-    borderTopColor: Colors.border,
-    borderTopWidth: 1,
+    backgroundColor: Colors.white,
     paddingTop: 8,
     ...Shadows.md,
   },
@@ -109,7 +107,7 @@ const styles = StyleSheet.create({
     maxWidth: 72,
   },
   labelActive: {
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   badge: {
     position: 'absolute',

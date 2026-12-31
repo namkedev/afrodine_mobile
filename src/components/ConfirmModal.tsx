@@ -10,7 +10,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 
 export interface ConfirmModalProps {
   visible: boolean;
@@ -83,7 +83,7 @@ const styles = StyleSheet.create({
   box: {
     width: '100%',
     maxWidth: 340,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: 16,
     padding: 24,
     ...(Platform.OS === 'web' && {
@@ -99,10 +99,9 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 19,
-    fontWeight: '700',
     color: Colors.text,
-    fontFamily: secondaryFont,
     marginBottom: 8,
+    fontFamily: fontButton,
   },
   message: {
     fontSize: 16,
@@ -119,7 +118,7 @@ const styles = StyleSheet.create({
   button: {
     paddingVertical: 12,
     paddingHorizontal: 20,
-    borderRadius: 10,
+    borderRadius: 16,
     minWidth: 100,
     alignItems: 'center',
   },
@@ -128,16 +127,14 @@ const styles = StyleSheet.create({
   },
   cancelText: {
     fontSize: 16,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   confirmButton: {},
   confirmText: {
     fontSize: 16,
-    fontWeight: '600',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

@@ -259,15 +259,14 @@ const styles = StyleSheet.create({
     fontFamily: fontHeading,
     color: Colors.text,
   },
-  passwordInput: {
-    borderWidth: 1,
-    borderColor: Colors.border,
+  passwordInput: {
     borderRadius: Radius.lg,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 16,
     fontFamily: fontUI,
     color: Colors.text,
+    backgroundColor: Colors.surface,
   },
   passwordActions: {
     flexDirection: 'row',
@@ -298,7 +297,6 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: fontHeading,
     letterSpacing: 0.5,
-    textTransform: 'uppercase',
     color: Colors.textLight,
   },
   codeValue: {

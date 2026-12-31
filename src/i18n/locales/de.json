@@ -943,6 +943,9 @@
     "equipmentFeeLabel": "Ausstattungsgebühr (€)"
   },
   "restaurantDashboard": {
+    "earnedToday": "heute eingenommen",
+    "pendingOrders": "Offene Bestellungen: {{count}}",
+    "viewOrders": "Bestellungen ansehen",
     "title": "Übersicht",
     "dayLabels": [
       "So",

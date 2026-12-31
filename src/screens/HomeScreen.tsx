@@ -292,7 +292,6 @@ const HomeScreen = ({navigation}: any) => {
             navigation.navigate('RestaurantDetails', {restaurantId: item.id});
           }}
           onPress={() => navigation.navigate('SearchResults')}
-          pillColor={Colors.background}
         />
       </View>
       <ScrollView
@@ -344,9 +343,10 @@ const HomeScreen = ({navigation}: any) => {
                   horizontal
                   showsHorizontalScrollIndicator={false}
                   contentContainerStyle={styles.horizontalScroll}>
-                  {featuredDishes.map(dish => (
+                  {featuredDishes.map((dish, index) => (
                     <View key={dish.id} style={styles.dishCardWrap}>
                       <DishCardCompact
+                        color={[Colors.sun, Colors.leaf, Colors.blush][index % 3]}
                         name={dish.name}
                         price={dish.price}
                         rating={dish.rating}
@@ -495,7 +495,7 @@ const HomeScreen = ({navigation}: any) => {
                       />
                       {index === 0 && (
                         <View style={styles.menuOfDayBadge}>
-                          <Text style={styles.menuOfDayBadgeText}>🔥 {t('home.mostRequested')}</Text>
+                          <Text style={styles.menuOfDayBadgeText}>{t('home.mostRequested')}</Text>
                         </View>
                       )}
                       {promoMenuIds.has(menu.id) && (
@@ -607,7 +607,7 @@ const styles = StyleSheet.create({
     paddingBottom: GLOBAL_TAB_BAR_HEIGHT + 16,
   },
   headerCard: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.background,
     paddingBottom: 4,
   },
   categoryRow: {
@@ -623,7 +623,7 @@ const styles = StyleSheet.create({
   },
   menuOfDayCard: {
     width: 290,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     ...Shadows.md,
@@ -752,7 +752,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 16,
   },
@@ -782,7 +782,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 14,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 12,
     ...Shadows.md,
@@ -801,11 +801,6 @@ const styles = StyleSheet.create({
     fontSize: 17.5,
     fontFamily: fontDisplay,
     color: Colors.text,
-    alignSelf: 'flex-start',
-    backgroundColor: Colors.mustard,
-    paddingHorizontal: 6,
-    paddingVertical: 1,
-    borderRadius: 6,
   },
   nearbyMeta: {
     fontSize: 14,

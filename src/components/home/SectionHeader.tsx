@@ -44,7 +44,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   title: {
-    fontSize: 22,
+    fontSize: 26,
     color: Colors.text,
     fontFamily: fontDisplay,
   },

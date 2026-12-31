@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
   },
   contactCard: {
     flex: 1,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 16,
     gap: 4,
@@ -97,12 +97,11 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: fontHeading,
     letterSpacing: 0.7,
-    textTransform: 'uppercase',
-    color: 'rgba(5,16,4,0.58)',
+    color: 'rgba(11,31,20,0.58)',
     marginBottom: 10,
   },
   faqList: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 4,
   },

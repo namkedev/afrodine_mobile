@@ -47,17 +47,17 @@ export const fontUI = 'Poppins-Regular';
 /** CTA / boutons pleins ou contourés (Poppins SemiBold) */
 export const fontButton = 'Poppins-SemiBold';
 
-/** Grands titres — h1/h2/h3, en-têtes d'écran, prix hero (Fraunces Black) */
-export const fontDisplay = fraunces('Black');
+/** Grands titres — h1/h2/h3, en-têtes d'écran, prix hero (Fraunces SemiBold) */
+export const fontDisplay = fraunces('SemiBold');
 
 /** Titres de card — nom de plat/restaurant/cuisinier (Fraunces SemiBold) */
 export const fontDisplayMedium = fraunces('SemiBold');
 
-/** Labels, badges, onglets, liens courts, méta-infos (Archivo SemiBold) */
-export const fontHeading = 'Archivo-SemiBold';
+/** Labels, badges, onglets, liens courts, méta-infos (Poppins SemiBold) */
+export const fontHeading = 'Poppins-SemiBold';
 
-/** Sous-titres, descriptions secondaires (Archivo Regular) */
-export const fontSub = 'Archivo-Regular';
+/** Sous-titres, descriptions secondaires (Poppins Regular) */
+export const fontSub = 'Poppins-Regular';
 
 /** Alias conservé pour rétrocompatibilité avec les composants existants */
 export const secondaryFont = fontUI;

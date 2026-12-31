@@ -453,15 +453,14 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: fontHeading,
     letterSpacing: 0.7,
-    textTransform: 'uppercase',
-    color: 'rgba(5,16,4,0.58)',
+    color: 'rgba(11,31,20,0.58)',
     marginBottom: 8,
   },
   rowGroup: {
     backgroundColor: Colors.background,
     borderRadius: Radius.lg,
     borderWidth: 1,
-    borderColor: 'rgba(5,16,4,0.06)',
+    borderColor: 'rgba(11,31,20,0.06)',
     paddingHorizontal: 14,
   },
   row: {
@@ -486,12 +485,12 @@ const styles = StyleSheet.create({
   rowValue: {
     fontSize: 14,
     fontFamily: fontUI,
-    color: 'rgba(5,16,4,0.56)',
+    color: 'rgba(11,31,20,0.56)',
   },
   rowDivider: {
     height: 1,
     marginLeft: 46,
-    backgroundColor: 'rgba(5,16,4,0.08)',
+    backgroundColor: 'rgba(11,31,20,0.08)',
   },
   logoutRow: {
     minHeight: 48,
@@ -513,7 +512,7 @@ const styles = StyleSheet.create({
     width: 110,
     height: 110,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.surface,
+    backgroundColor: Colors.background,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 24,

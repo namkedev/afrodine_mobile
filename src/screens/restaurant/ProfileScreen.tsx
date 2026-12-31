@@ -17,7 +17,7 @@ import {alert} from '../../utils/alert';
 import TopBar from '../../components/TopBar';
 import IconWrapper from '../../components/IconWrapper';
 import {Colors} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import {
   getRestaurantProfile,
   updateRestaurantProfile,
@@ -442,20 +442,16 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   section: {
-    backgroundColor: Colors.white,
-    borderRadius: 12,
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
     padding: 16,
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: Colors.border,
   },
   sectionTitle: {
     fontSize: 15,
-    fontWeight: '700',
     color: Colors.darkGreen,
-    fontFamily: secondaryFont,
-    textTransform: 'uppercase',
     marginBottom: 12,
+    fontFamily: fontButton,
   },
   field: {
     marginBottom: 14,
@@ -467,15 +463,13 @@ const styles = StyleSheet.create({
     fontFamily: secondaryFont,
   },
   input: {
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 10,
+    borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 17,
     color: Colors.text,
     fontFamily: secondaryFont,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
   },
   inputMultiline: {
     minHeight: 80,
@@ -487,7 +481,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: Colors.darkGreen,
     paddingVertical: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     marginTop: 8,
   },
   saveButtonDisabled: {
@@ -498,15 +492,14 @@ const styles = StyleSheet.create({
   },
   saveButtonText: {
     fontSize: 17,
-    fontWeight: '700',
     color: Colors.white,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   bottomPad: {
     height: 24,
   },
   photoTile: {
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: Colors.gray[100],
     overflow: 'hidden',
     alignItems: 'center',
@@ -527,7 +520,7 @@ const styles = StyleSheet.create({
     bottom: 8,
     width: 30,
     height: 30,
-    borderRadius: 15,
+    borderRadius: 16,
     backgroundColor: 'rgba(5,70,37,0.85)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -547,7 +540,7 @@ const styles = StyleSheet.create({
   galleryItem: {
     width: 84,
     height: 84,
-    borderRadius: 10,
+    borderRadius: 16,
     overflow: 'hidden',
     backgroundColor: Colors.gray[100],
   },

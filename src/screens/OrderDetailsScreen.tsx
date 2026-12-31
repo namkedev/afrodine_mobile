@@ -10,7 +10,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import IconWrapper from '../components/IconWrapper';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 import * as ordersApi from '../services/orders';
 import {formatAxiosError} from '../utils/formatApiError';
 
@@ -222,13 +222,12 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 24,
     backgroundColor: Colors.primary,
-    borderRadius: 12,
+    borderRadius: 16,
   },
   backButtonText: {
     color: Colors.white,
     fontSize: 17,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   header: {
     flexDirection: 'row',
@@ -249,8 +248,7 @@ const styles = StyleSheet.create({
   },
   statusText: {
     fontSize: 14,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   date: {
     fontSize: 15,
@@ -261,17 +259,14 @@ const styles = StyleSheet.create({
   block: {
     marginBottom: 20,
     padding: 16,
-    backgroundColor: Colors.white,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: Colors.gray[100],
+    backgroundColor: Colors.surface,
+    borderRadius: 16,
   },
   blockTitle: {
     fontSize: 17,
-    fontWeight: '600',
     color: Colors.text,
     marginBottom: 8,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   blockText: {
     fontSize: 15,
@@ -280,11 +275,11 @@ const styles = StyleSheet.create({
   },
   paymentSuccess: {
     color: Colors.success,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   paymentPending: {
     color: Colors.warning,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   itemRow: {
     flexDirection: 'row',
@@ -302,9 +297,8 @@ const styles = StyleSheet.create({
   },
   itemPrice: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.primary,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   totalRow: {
     flexDirection: 'row',
@@ -313,7 +307,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
     paddingHorizontal: 16,
     backgroundColor: Colors.primaryLight + '15',
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: 24,
   },
   totalLabel: {
@@ -331,14 +325,13 @@ const styles = StyleSheet.create({
   detailButton: {
     backgroundColor: Colors.primary,
     paddingVertical: 14,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
   },
   detailButtonText: {
     color: Colors.white,
     fontSize: 17,
-    fontWeight: '600',
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
 });
 

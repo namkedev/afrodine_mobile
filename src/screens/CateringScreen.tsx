@@ -163,6 +163,8 @@ const styles = StyleSheet.create({
   },
   hero: {
     backgroundColor: Colors.darkGreen,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
     paddingHorizontal: 22,
     paddingTop: 18,
     paddingBottom: 22,
@@ -172,7 +174,6 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontFamily: fontHeading,
     letterSpacing: 1.2,
-    textTransform: 'uppercase',
     color: Colors.mustard,
   },
   heroTitle: {
@@ -202,9 +203,7 @@ const styles = StyleSheet.create({
     paddingVertical: 40,
   },
   featuredCard: {
-    backgroundColor: Colors.background,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     marginBottom: 14,
@@ -230,7 +229,6 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: fontHeading,
     letterSpacing: 0.3,
-    textTransform: 'uppercase',
     color: Colors.namkeBlack,
   },
   featuredBody: {

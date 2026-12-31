@@ -15,7 +15,7 @@ import {useTranslation} from 'react-i18next';
 import IconWrapper from './IconWrapper';
 import FilterDropdown from './FilterDropdown';
 import {Colors} from '../utils/colors';
-import {secondaryFont} from '../utils/fonts';
+import {secondaryFont, fontButton} from '../utils/fonts';
 
 const {height: SCREEN_HEIGHT} = Dimensions.get('window');
 const DRAG_CLOSE_THRESHOLD = 50;
@@ -440,7 +440,7 @@ const styles = StyleSheet.create({
   resetText: {
     fontSize: 16,
     color: Colors.error,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   content: {
     flexGrow: 0,
@@ -455,11 +455,10 @@ const styles = StyleSheet.create({
   },
   sectionLabel: {
     fontSize: 15,
-    fontWeight: '600',
     color: Colors.textLight,
     marginBottom: 8,
     marginTop: 12,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   optionsRow: {
     flexDirection: 'row',
@@ -485,7 +484,7 @@ const styles = StyleSheet.create({
   },
   optionChipTextActive: {
     color: Colors.white,
-    fontWeight: '600',
+    fontFamily: fontButton,
   },
   footer: {
     paddingHorizontal: 20,
@@ -493,7 +492,7 @@ const styles = StyleSheet.create({
   },
   applyButton: {
     backgroundColor: Colors.primary,
-    borderRadius: 12,
+    borderRadius: 16,
     paddingVertical: 16,
     alignItems: 'center',
     justifyContent: 'center',

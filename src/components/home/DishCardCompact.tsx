@@ -18,6 +18,8 @@ interface DishCardCompactProps {
   isPromo?: boolean;
   onPress?: () => void;
   onAddPress?: () => void;
+  /** Fond de la carte (sable par défaut, pastel dans les listes). */
+  color?: string;
 }
 
 const DishCardCompact: React.FC<DishCardCompactProps> = ({
@@ -30,6 +32,7 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
   isPromo,
   onPress,
   onAddPress,
+  color = Colors.surface,
 }) => {
   const {t} = useTranslation();
   const [imgError, setImgError] = useState(false);
@@ -42,7 +45,7 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
       : null;
 
   return (
-    <TouchableOpacity style={styles.card} onPress={onPress} activeOpacity={0.85}>
+    <TouchableOpacity style={[styles.card, {backgroundColor: color}]} onPress={onPress} activeOpacity={0.85}>
       <View style={styles.cardInner}>
       <View>
         {uri ? (
@@ -92,7 +95,7 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
               onAddPress?.();
             }}
             activeOpacity={0.8}>
-            <IconWrapper name="add" size={18} color={Colors.white} />
+            <IconWrapper name="add" size={22} color={Colors.white} />
           </TouchableOpacity>
         </View>
       </View>
@@ -104,7 +107,7 @@ const DishCardCompact: React.FC<DishCardCompactProps> = ({
 const styles = StyleSheet.create({
   card: {
     width: 250,
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     ...Shadows.md,
   },
@@ -134,9 +137,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   body: {
-    padding: 12,
-    paddingTop: 12,
-    paddingBottom: 14,
+    padding: 16,
     gap: 5,
   },
   name: {
@@ -167,10 +168,10 @@ const styles = StyleSheet.create({
   },
   addButton: {
     marginLeft: 'auto',
-    width: 34,
-    height: 34,
+    width: 44,
+    height: 44,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.terracotta,
+    backgroundColor: Colors.darkGreen,
     justifyContent: 'center',
     alignItems: 'center',
   },

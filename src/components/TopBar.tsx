@@ -30,6 +30,8 @@ interface TopBarProps {
   onOptionsPress?: () => void;
   /** Si fourni, un clic sur l’icône options ouvre un menu contextuel avec ces entrées (icône à l’extrême droite). */
   optionsMenuItems?: OptionsMenuItem[];
+  /** Contenu posé dans l'en-tête vert, sous le titre (chiffre du jour, bouton principal...). */
+  children?: React.ReactNode;
 }
 
 const TopBar: React.FC<TopBarProps> = ({
@@ -42,6 +44,7 @@ const TopBar: React.FC<TopBarProps> = ({
   onBackPress,
   onOptionsPress,
   optionsMenuItems,
+  children,
 }) => {
   const {isAuthenticated} = useAuth();
   const [optionsVisible, setOptionsVisible] = useState(false);
@@ -73,7 +76,7 @@ const TopBar: React.FC<TopBarProps> = ({
           )}
           <View style={styles.titleContainer}>
             {title === 'namke' ? (
-              <Image source={require('../assets/namke-logo-white.png')} style={styles.logo} resizeMode="contain" />
+              <Image source={require('../assets/refonte/logo-creme.png')} style={styles.logo} resizeMode="contain" />
             ) : (
               <Text style={styles.title}>{title}</Text>
             )}
@@ -103,6 +106,7 @@ const TopBar: React.FC<TopBarProps> = ({
           )}
         </View>
       </View>
+      {children ? <View style={styles.extra}>{children}</View> : null}
 
       {optionsMenuItems != null && optionsMenuItems.length > 0 && (
         <Modal
@@ -142,13 +146,17 @@ const styles = StyleSheet.create({
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
     paddingBottom: 12,
     paddingHorizontal: 18,
-    borderBottomLeftRadius: Radius.lg,
-    borderBottomRightRadius: Radius.lg,
+    borderBottomLeftRadius: 32,
+    borderBottomRightRadius: 32,
   },
   content: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+  },
+  extra: {
+    paddingTop: 14,
+    paddingBottom: 6,
   },
   leftSection: {
     flexDirection: 'row',
@@ -160,8 +168,8 @@ const styles = StyleSheet.create({
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: Radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 24,
+    backgroundColor: Colors.onGreen,
     marginRight: 12,
   },
   rightSection: {
@@ -173,8 +181,8 @@ const styles = StyleSheet.create({
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: Radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 24,
+    backgroundColor: Colors.onGreen,
     marginLeft: 8,
   },
   menuBackdrop: {
@@ -216,7 +224,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontSize: 22,
+    fontSize: 26,
     color: Colors.white,
     fontFamily: fontDisplay,
   },
@@ -229,8 +237,8 @@ const styles = StyleSheet.create({
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    borderRadius: Radius.pill,
-    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 24,
+    backgroundColor: Colors.onGreen,
     position: 'relative',
   },
   notificationBadge: {
@@ -239,7 +247,7 @@ const styles = StyleSheet.create({
     right: 4,
     width: 8,
     height: 8,
-    backgroundColor: Colors.terracotta,
+    backgroundColor: Colors.mustard,
     borderRadius: 4,
   },
 });

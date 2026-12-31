@@ -3,7 +3,7 @@ import {View, Text, StyleSheet, type LayoutChangeEvent} from 'react-native';
 import Svg, {Path, Defs, LinearGradient, Stop, Line, Circle} from 'react-native-svg';
 import {useTranslation} from 'react-i18next';
 import {Colors, Radius, Shadows} from '../../utils/colors';
-import {secondaryFont} from '../../utils/fonts';
+import {secondaryFont, fontButton} from '../../utils/fonts';
 import type {RevenueDataPoint, OrdersDataPoint} from '../../services/restaurantManagement';
 
 const CHART_HEIGHT = 130;
@@ -169,7 +169,7 @@ export default function LineChartCard({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     padding: 16,
     ...Shadows.sm,
@@ -181,9 +181,8 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 16,
-    fontWeight: '600',
     color: Colors.text,
-    fontFamily: secondaryFont,
+    fontFamily: fontButton,
   },
   period: {
     fontSize: 13,
@@ -192,10 +191,9 @@ const styles = StyleSheet.create({
   },
   heroValue: {
     fontSize: 26,
-    fontWeight: '700',
-    fontFamily: secondaryFont,
     marginTop: 4,
     marginBottom: 10,
+    fontFamily: fontButton,
   },
   chartArea: {
     height: CHART_HEIGHT,

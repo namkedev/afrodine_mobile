@@ -295,7 +295,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.backgroundLight,
   },
   section: {
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     marginTop: 16,
     marginHorizontal: 16,
     borderRadius: Radius.lg,
@@ -309,7 +309,6 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     fontFamily: fontHeading,
     letterSpacing: 0.6,
-    textTransform: 'uppercase',
   },
   settingItem: {
     flexDirection: 'row',
@@ -345,15 +344,14 @@ const styles = StyleSheet.create({
     color: Colors.textLight,
     lineHeight: 19,
   },
-  inlineInput: {
-    borderWidth: 1,
-    borderColor: Colors.border,
+  inlineInput: {
     borderRadius: Radius.lg,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
     fontFamily: fontUI,
     color: Colors.text,
+    backgroundColor: Colors.surface,
   },
   inlineFormActions: {
     flexDirection: 'row',

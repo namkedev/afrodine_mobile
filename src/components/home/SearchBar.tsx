@@ -141,8 +141,8 @@ const SearchBar: React.FC<SearchBarProps> = ({
           )}
         </View>
         {onFilterPress && (
-          <TouchableOpacity onPress={onFilterPress} style={[styles.filterButton, {backgroundColor: pillColor}]} activeOpacity={0.7}>
-            <IconWrapper name="filter-outline" size={22} color={Colors.primary} />
+          <TouchableOpacity onPress={onFilterPress} style={styles.filterButton} activeOpacity={0.7}>
+            <IconWrapper name="filter-outline" size={22} color={Colors.white} />
           </TouchableOpacity>
         )}
       </View>
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.surface,
+    backgroundColor: Colors.darkGreen,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -215,13 +215,11 @@ const styles = StyleSheet.create({
   },
   input: {
     flex: 1,
-    height: 48,
+    height: 52,
     paddingLeft: 48,
     paddingRight: 40,
     backgroundColor: Colors.white,
     borderRadius: Radius.pill,
-    borderWidth: 1.5,
-    borderColor: 'rgba(5,16,4,0.22)',
     fontSize: 15,
     fontFamily: fontUI,
     color: Colors.text,

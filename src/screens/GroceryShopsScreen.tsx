@@ -333,9 +333,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   featuredCard: {
-    backgroundColor: Colors.white,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.lg,
     overflow: 'hidden',
   },
@@ -363,7 +361,6 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
     fontFamily: fontHeading,
     letterSpacing: 0.4,
-    textTransform: 'uppercase',
     color: Colors.namkeBlack,
   },
   featuredBody: {

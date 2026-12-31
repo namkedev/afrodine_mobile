@@ -63,7 +63,7 @@ const LoginScreen = () => {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}>
         <View style={styles.header}>
-          <Image source={require('../assets/namke-logo-header.png')} style={styles.brandLogo} resizeMode="contain" />
+          <Image source={require('../assets/refonte/logo-vert.png')} style={styles.brandLogo} resizeMode="contain" />
           <Text style={styles.eyebrow}>{t('login.eyebrow')}</Text>
           <Text style={styles.title}>{t('login.title')}</Text>
           <Text style={styles.subtitle}>{t('login.subtitle')}</Text>
@@ -175,7 +175,6 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     fontFamily: fontHeading,
     letterSpacing: 1,
-    textTransform: 'uppercase',
     color: Colors.terracotta,
     marginBottom: 8,
   },
@@ -198,7 +197,7 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: Colors.white,
+    backgroundColor: Colors.surface,
     borderRadius: Radius.pill,
     marginBottom: 16,
     paddingHorizontal: 20,

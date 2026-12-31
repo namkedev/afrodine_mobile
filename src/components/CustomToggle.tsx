@@ -34,11 +34,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   trackOn: {
-    backgroundColor: Colors.olive,
+    backgroundColor: Colors.darkGreen,
     alignItems: 'flex-end',
   },
   trackOff: {
-    backgroundColor: 'rgba(5,16,4,0.2)',
+    backgroundColor: '#8A9088',
     alignItems: 'flex-start',
   },
   disabled: {
@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
   thumb: {
     width: 24,
     height: 24,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: Colors.namkeWhite,
   },
   thumbOn: {},
