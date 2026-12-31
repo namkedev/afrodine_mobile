@@ -69,6 +69,7 @@ fastlane/test_output
 
 # Build artifacts
 *.jar
+!android/gradle/wrapper/gradle-wrapper.jar
 *.aar
 
 # Debug / temp

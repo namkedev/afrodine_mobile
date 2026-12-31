@@ -27,6 +27,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Les polices Android ne sont pas suivies par git : copiées depuis src
+      - name: Copy fonts
+        run: |
+          mkdir -p android/app/src/main/assets/fonts
+          cp src/assets/fonts/*.ttf android/app/src/main/assets/fonts/
+
       # Sans ces secrets, l'APK est quand même construit, mais sans notifications ou non signé
       - name: Write Firebase config and signing key
         env:
