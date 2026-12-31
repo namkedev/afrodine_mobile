@@ -63,10 +63,7 @@ const App = () => {
                         ref={navigationRef}
                         onReady={() => setCurrentRoute(navigationRef.getCurrentRoute()?.name)}
                         onStateChange={() => setCurrentRoute(navigationRef.getCurrentRoute()?.name)}>
-                        <StatusBar
-                          barStyle="dark-content"
-                          backgroundColor={Colors.primary}
-                        />
+                        <StatusBar barStyle="dark-content" />
                         <AppNavigator onSplashDone={hideSplash} />
                       </NavigationContainer>
                       <GlobalTabBar currentRoute={currentRoute} />

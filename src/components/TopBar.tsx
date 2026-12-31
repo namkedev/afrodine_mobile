@@ -64,7 +64,7 @@ const TopBar: React.FC<TopBarProps> = ({
 
   return (
     <View style={styles.container}>
-      <StatusBar barStyle="light-content" backgroundColor={Colors.darkGreen} />
+      <StatusBar barStyle="light-content" />
       <View style={styles.content}>
         <View style={styles.leftSection}>
           {showBackButton && (

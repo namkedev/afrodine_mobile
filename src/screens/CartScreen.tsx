@@ -465,7 +465,7 @@ const CartScreen = ({navigation}: any) => {
         onRequestClose={() => setShowCheckoutModal(false)}
         statusBarTranslucent>
         <View style={styles.checkoutModalFullScreen}>
-          <StatusBar barStyle="light-content" backgroundColor={Colors.darkGreen} />
+          <StatusBar barStyle="light-content" />
           <View style={styles.checkoutModalHeader}>
             <TouchableOpacity
               style={styles.checkoutModalCloseBtn}

@@ -4,7 +4,7 @@ import {Platform} from 'react-native';
 import {SafeAreaInsetsContext} from 'react-native-safe-area-context';
 import {createNavigationContainerRef} from '@react-navigation/native';
 
-export const navigationRef = createNavigationContainerRef();
+export const navigationRef = createNavigationContainerRef<any>();
 
 /** Hauteur de <GlobalTabBar> — à réserver en bas des écrans du parcours client
  * (padding de scroll, ou décalage des barres d'action sticky) pour ne pas être masqués. */
