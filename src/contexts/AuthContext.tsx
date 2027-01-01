@@ -31,7 +31,7 @@ interface AuthContextType {
   user: User | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
+  login: (email: string, password: string, preferred?: 'user' | 'restaurant') => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   signup: (email: string, password: string, name: string) => Promise<void>;
   signupClient: (email: string, password: string, first_name: string, last_name: string, phone?: string, address?: string) => Promise<void>;
@@ -57,29 +57,36 @@ function mapRestaurantMeToUser(r: Record<string, unknown>): User {
 /**
  * Connexion alignée sur l’API FastAPI :
  * - Clients : POST /users/login (OAuth2 form : username, password)
- * - Restaurateurs : POST /restaurants/login (JSON email, password) si le premier renvoie 401
+ * - Restaurateurs : POST /restaurants/login (JSON email, password)
+ * Le type choisi à l'écran est essayé en premier, l'autre si la réponse est 401.
  * Les routes /auth/token et /token n’existent pas sur ce backend.
  */
 async function loginWithPassword(
   email: string,
   password: string,
+  preferred: 'user' | 'restaurant',
 ): Promise<{access_token: string; token_type?: string; account: 'user' | 'restaurant'}> {
-  const formData = new URLSearchParams();
-  formData.append('username', email);
-  formData.append('password', password);
-
-  try {
-    const response = await api.post('/users/login', formData.toString(), {
+  const attempt = async (account: 'user' | 'restaurant') => {
+    if (account === 'restaurant') {
+      const {data} = await api.post('/restaurants/login', {email, password});
+      return {...data, account};
+    }
+    const formData = new URLSearchParams();
+    formData.append('username', email);
+    formData.append('password', password);
+    const {data} = await api.post('/users/login', formData.toString(), {
       headers: {
         'Content-Type': 'application/x-www-form-urlencoded',
       },
     });
-    return {...response.data, account: 'user' as const};
+    return {...data, account};
+  };
+
+  try {
+    return await attempt(preferred);
   } catch (err: any) {
-    const status = err?.response?.status;
-    if (status === 401) {
-      const r2 = await api.post('/restaurants/login', {email, password});
-      return {...r2.data, account: 'restaurant' as const};
+    if (err?.response?.status === 401) {
+      return attempt(preferred === 'user' ? 'restaurant' : 'user');
     }
     throw err;
   }
@@ -141,10 +148,10 @@ export const AuthProvider: React.FC<{children: React.ReactNode}> = ({
     }
   };
 
-  const login = async (email: string, password: string) => {
+  const login = async (email: string, password: string, preferred: 'user' | 'restaurant' = 'user') => {
     try {
       console.log('Attempting login with:', { email, passwordLength: password.length });
-      const loginData = await loginWithPassword(email, password);
+      const loginData = await loginWithPassword(email, password, preferred);
       const {access_token, account} = loginData;
 
       if (!access_token) {

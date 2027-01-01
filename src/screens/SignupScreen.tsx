@@ -17,7 +17,7 @@ import IconWrapper from '../components/IconWrapper';
 import {useAuth} from '../contexts/AuthContext';
 import {Colors, Radius, Shadows} from '../utils/colors';
 import {fontButton, fontDisplay, fontHeading, fontUI} from '../utils/fonts';
-import {useNavigation} from '@react-navigation/native';
+import {useNavigation, useRoute} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 import type {SignupType} from '../contexts/AuthContext';
 import {getReferenceCountries, GeoCountry} from '../services/reference';
@@ -38,7 +38,8 @@ const SignupScreen = () => {
     t('signup.strength.strong'),
   ];
   const [step, setStep] = useState<Step>('type');
-  const [accountType, setAccountType] = useState<SignupType>('client');
+  const route = useRoute<any>();
+  const [accountType, setAccountType] = useState<SignupType>(route.params?.accountType ?? 'client');
 
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');

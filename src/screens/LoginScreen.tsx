@@ -10,6 +10,7 @@ import {
   Image,
 } from 'react-native';
 import IconWrapper from '../components/IconWrapper';
+import {GOOGLE_WEB_CLIENT_ID} from '../config/googleSignIn';
 import {useAuth} from '../contexts/AuthContext';
 import {alert} from '../utils/alert';
 import {Colors, Radius} from '../utils/colors';
@@ -17,14 +18,20 @@ import {fontButton, fontDisplay, fontHeading, fontUI} from '../utils/fonts';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslation} from 'react-i18next';
 
+// Le bouton Google n'apparaît qu'une fois la connexion Google configurée
+const GOOGLE_READY = !GOOGLE_WEB_CLIENT_ID.startsWith('REPLACE_ME');
+
 const LoginScreen = () => {
   const {t} = useTranslation();
+  const [role, setRole] = useState<'client' | 'restaurant'>('client');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const {login, loginWithGoogle} = useAuth();
-  const navigation = useNavigation();
+  const navigation = useNavigation<any>();
+  const isCook = role === 'restaurant';
 
   const handleLogin = async () => {
     if (!email || !password) {
@@ -34,7 +41,7 @@ const LoginScreen = () => {
 
     setLoading(true);
     try {
-      await login(email, password);
+      await login(email.trim(), password, isCook ? 'restaurant' : 'user');
       // Navigation handled by AppNavigator based on auth state
     } catch (error: any) {
       alert(t('login.loginErrorTitle'), error.message);
@@ -55,96 +62,127 @@ const LoginScreen = () => {
     }
   };
 
+  const renderRole = (value: 'client' | 'restaurant', label: string) => {
+    const active = role === value;
+    return (
+      <TouchableOpacity
+        style={[styles.role, active && styles.roleActive]}
+        onPress={() => setRole(value)}
+        accessibilityRole="radio"
+        accessibilityState={{checked: active}}
+        activeOpacity={0.85}>
+        <Text style={[styles.roleText, active && styles.roleTextActive]}>{label}</Text>
+      </TouchableOpacity>
+    );
+  };
+
   return (
     <View style={styles.container}>
       <StatusBar barStyle="dark-content" />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
+        automaticallyAdjustKeyboardInsets
         showsVerticalScrollIndicator={false}>
-        <View style={styles.header}>
-          <Image source={require('../assets/refonte/logo-vert.png')} style={styles.brandLogo} resizeMode="contain" />
-          <Text style={styles.title}>{t('login.title')}</Text>
-          <Text style={styles.subtitle}>{t('login.subtitle')}</Text>
+        <View style={styles.banner}>
+          <View style={styles.bannerBrand}>
+            <Image source={require('../assets/refonte/logo-creme.png')} style={styles.brandLogo} resizeMode="contain" />
+          </View>
+          <Image
+            source={isCook ? require('../assets/refonte/jollof-poisson.jpg') : require('../assets/refonte/jollof-brochettes.jpg')}
+            style={styles.bannerPhoto}
+            resizeMode="cover"
+          />
         </View>
 
-        <View style={styles.form}>
-          <View style={styles.inputContainer}>
-            <IconWrapper
-              name="mail-outline"
-              size={20}
-              color={Colors.textLight}
-              style={styles.inputIcon}
-            />
-            <TextInput
-              style={styles.input}
-              placeholder={t('login.emailPlaceholder')}
-              placeholderTextColor={Colors.textLight}
-              value={email}
-              onChangeText={setEmail}
-              keyboardType="email-address"
-              autoCapitalize="none"
-              autoCorrect={false}
-            />
-          </View>
+        <View>
+          <Text style={styles.title}>{t('login.title')}</Text>
+          <Text style={styles.subtitle}>{isCook ? t('login.subtitleCook') : t('login.subtitle')}</Text>
+        </View>
 
-          <View style={styles.inputContainer}>
-            <IconWrapper
-              name="lock-closed-outline"
-              size={20}
-              color={Colors.textLight}
-              style={styles.inputIcon}
-            />
+        <View style={styles.roles} accessibilityRole="radiogroup">
+          {renderRole('client', t('signup.typeStep.clientTitle'))}
+          {renderRole('restaurant', t('signup.typeStep.restaurantTitle'))}
+        </View>
+
+        <View style={styles.field}>
+          <Text style={styles.label}>{t('login.emailPlaceholder')}</Text>
+          <TextInput
+            style={styles.input}
+            accessibilityLabel={t('login.emailPlaceholder')}
+            placeholder={t('signup.placeholders.email')}
+            placeholderTextColor={Colors.textLight}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            textContentType="username"
+            autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+        </View>
+
+        <View style={styles.field}>
+          <View style={styles.labelRow}>
+            <Text style={styles.label}>{t('login.passwordPlaceholder')}</Text>
+            <TouchableOpacity
+              hitSlop={{top: 12, bottom: 12, left: 12, right: 12}}
+              onPress={() => navigation.navigate('ForgotPassword', {email: email.trim()})}>
+              <Text style={styles.link}>{t('login.forgotPassword')}</Text>
+            </TouchableOpacity>
+          </View>
+          <View>
             <TextInput
-              style={styles.input}
-              placeholder={t('login.passwordPlaceholder')}
-              placeholderTextColor={Colors.textLight}
+              style={[styles.input, styles.passwordInput]}
+              accessibilityLabel={t('login.passwordPlaceholder')}
               value={password}
               onChangeText={setPassword}
-              secureTextEntry
+              secureTextEntry={!showPassword}
+              textContentType="password"
+              autoComplete="password"
               autoCapitalize="none"
+              returnKeyType="go"
+              onSubmitEditing={handleLogin}
             />
+            <TouchableOpacity style={styles.passwordToggle} onPress={() => setShowPassword(!showPassword)}>
+              <Text style={styles.passwordToggleText}>{showPassword ? t('signup.hide') : t('signup.show')}</Text>
+            </TouchableOpacity>
           </View>
+        </View>
 
-          <TouchableOpacity
-            style={styles.forgotButton}
-            onPress={() => (navigation as any).navigate('ForgotPassword', {email: email.trim()})}>
-            <Text style={styles.forgotText}>{t('login.forgotPassword')}</Text>
-          </TouchableOpacity>
+        <TouchableOpacity
+          style={[styles.button, loading && styles.buttonDisabled]}
+          onPress={handleLogin}
+          disabled={loading}
+          activeOpacity={0.85}>
+          <Text style={styles.buttonText}>{loading ? t('login.connecting') : t('login.submit')}</Text>
+        </TouchableOpacity>
 
-          <TouchableOpacity
-            style={[styles.button, loading && styles.buttonDisabled]}
-            onPress={handleLogin}
-            disabled={loading}>
-            <Text style={styles.buttonText}>
-              {loading ? t('login.connecting') : t('login.submit')}
-            </Text>
-          </TouchableOpacity>
-
+        {GOOGLE_READY && (
           <TouchableOpacity
             style={[styles.googleButton, googleLoading && styles.buttonDisabled]}
             onPress={handleGoogleLogin}
-            disabled={googleLoading}>
-            <IconWrapper name="logo-google" size={20} color={Colors.text} style={styles.googleIcon} />
+            disabled={googleLoading}
+            activeOpacity={0.85}>
+            <IconWrapper name="logo-google" size={20} color={Colors.text} />
             <Text style={styles.googleButtonText}>
               {googleLoading ? t('login.connecting') : t('login.continueWithGoogle')}
             </Text>
           </TouchableOpacity>
+        )}
 
-          <View style={styles.footer}>
+        <View style={styles.footer}>
+          <View style={styles.signupRow}>
             <Text style={styles.footerText}>{t('login.noAccount')}</Text>
-            <TouchableOpacity onPress={() => navigation.navigate('Signup' as never)}>
-              <Text style={styles.footerLink}>{t('login.signup')}</Text>
+            <TouchableOpacity style={styles.footerLink} onPress={() => navigation.navigate('Signup', {accountType: role})}>
+              <Text style={styles.link}>{isCook ? t('login.signupCook') : t('login.signup')}</Text>
             </TouchableOpacity>
           </View>
-
-          <TouchableOpacity
-            style={styles.guestButton}
-            onPress={() => navigation.navigate('MainTabs' as never)}>
-            <Text style={styles.guestButtonText}>
-              {t('login.continueAsGuest')}
-            </Text>
-          </TouchableOpacity>
+          {!isCook && (
+            <TouchableOpacity style={styles.footerLink} onPress={() => navigation.navigate('MainTabs')}>
+              <Text style={styles.guestText}>{t('login.continueAsGuest')}</Text>
+            </TouchableOpacity>
+          )}
         </View>
       </ScrollView>
     </View>
@@ -158,121 +196,166 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     flexGrow: 1,
-    justifyContent: 'center',
-    padding: 20,
-    backgroundColor: Colors.background,
+    paddingHorizontal: 20,
+    paddingTop: 12,
+    paddingBottom: 32,
+    gap: 20,
   },
-  header: {
-    marginBottom: 28,
+  banner: {
+    flexDirection: 'row',
+    height: 148,
+    borderRadius: Radius.lg,
+    overflow: 'hidden',
+    backgroundColor: Colors.darkGreen,
+  },
+  bannerBrand: {
+    flex: 2,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   brandLogo: {
-    width: 140,
-    height: 46,
-    marginBottom: 24,
+    width: 104,
+    height: 60,
+  },
+  bannerPhoto: {
+    flex: 3,
+    height: '100%',
   },
   title: {
-    fontSize: 34,
+    fontSize: 40,
+    lineHeight: 45,
+    letterSpacing: -0.6,
     fontFamily: fontDisplay,
     color: Colors.text,
-    lineHeight: 38,
-    marginBottom: 8,
   },
   subtitle: {
-    fontSize: 17,
+    marginTop: 6,
+    fontSize: 16,
+    lineHeight: 23,
     fontFamily: fontUI,
     color: Colors.textLight,
-    lineHeight: 23,
   },
-  form: {
-    width: '100%',
-  },
-  inputContainer: {
+  roles: {
     flexDirection: 'row',
-    alignItems: 'center',
+    gap: 6,
+    padding: 6,
+    borderRadius: 20,
     backgroundColor: Colors.surface,
-    borderRadius: Radius.pill,
-    marginBottom: 16,
-    paddingHorizontal: 20,
-    height: 56,
   },
-  inputIcon: {
-    marginRight: 12,
+  role: {
+    flex: 1,
+    height: 48,
+    borderRadius: 15,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  roleActive: {
+    backgroundColor: Colors.darkGreen,
+  },
+  roleText: {
+    fontSize: 16,
+    fontFamily: fontButton,
+    color: Colors.textLight,
+  },
+  roleTextActive: {
+    color: Colors.white,
+  },
+  field: {
+    gap: 8,
+  },
+  labelRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    gap: 12,
+  },
+  label: {
+    fontSize: 15,
+    fontFamily: fontHeading,
+    color: Colors.text,
+  },
+  link: {
+    fontSize: 15,
+    fontFamily: fontHeading,
+    color: Colors.primary,
   },
   input: {
-    flex: 1,
-    fontSize: 17,
+    height: 58,
+    borderRadius: 18,
+    paddingHorizontal: 20,
+    backgroundColor: Colors.surface,
+    fontSize: 16,
     fontFamily: fontUI,
     color: Colors.text,
   },
-  forgotButton: {
-    alignSelf: 'flex-end',
-    paddingVertical: 4,
-    paddingHorizontal: 8,
-    marginTop: -6,
-    marginBottom: 10,
+  passwordInput: {
+    paddingRight: 116,
   },
-  forgotText: {
-    color: Colors.primary,
-    fontSize: 15,
-    fontFamily: fontHeading,
+  passwordToggle: {
+    position: 'absolute',
+    top: 7,
+    right: 7,
+    height: 44,
+    borderRadius: 14,
+    paddingHorizontal: 16,
+    justifyContent: 'center',
+    backgroundColor: Colors.background,
+  },
+  passwordToggleText: {
+    fontSize: 14,
+    fontFamily: fontButton,
+    color: Colors.darkGreen,
   },
   button: {
-    backgroundColor: Colors.primary,
-    borderRadius: Radius.pill,
-    height: 56,
+    height: 60,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 8,
-    marginBottom: 20,
+    backgroundColor: Colors.primary,
   },
   buttonDisabled: {
     opacity: 0.6,
   },
   buttonText: {
-    color: Colors.white,
-    fontSize: 17.5,
+    fontSize: 17,
     fontFamily: fontButton,
+    color: Colors.white,
   },
   googleButton: {
     flexDirection: 'row',
-    backgroundColor: Colors.surface,
-    borderRadius: Radius.pill,
-    height: 56,
+    gap: 10,
+    height: 60,
+    borderRadius: 20,
     justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 20,
-  },
-  googleIcon: {
-    marginRight: 10,
+    backgroundColor: Colors.surface,
   },
   googleButtonText: {
-    color: Colors.text,
     fontSize: 17,
     fontFamily: fontButton,
+    color: Colors.text,
   },
   footer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginBottom: 20,
-  },
-  footerText: {
-    color: Colors.textLight,
-    fontSize: 15,
-    fontFamily: fontUI,
-  },
-  footerLink: {
-    color: Colors.primary,
-    fontFamily: fontHeading,
-    fontSize: 15,
-  },
-  guestButton: {
-    padding: 12,
     alignItems: 'center',
   },
-  guestButtonText: {
-    color: Colors.primary,
+  signupRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  footerText: {
+    fontSize: 15,
+    fontFamily: fontUI,
+    color: Colors.textLight,
+  },
+  footerLink: {
+    minHeight: 44,
+    justifyContent: 'center',
+  },
+  guestText: {
     fontSize: 15,
     fontFamily: fontHeading,
+    color: Colors.darkGreen,
   },
 });
 
