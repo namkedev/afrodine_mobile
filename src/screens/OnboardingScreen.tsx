@@ -48,7 +48,9 @@ const OnboardingScreen = ({navigation}: any) => {
     } catch (_) {
       // ignore
     }
-    navigation.replace(next);
+    // Connexion reste sous l'inscription : « Retour » et « Se connecter » y ramènent
+    const routes = next === 'Signup' ? [{name: 'Login'}, {name: 'Signup'}] : [{name: 'Login'}];
+    navigation.reset({index: routes.length - 1, routes});
   };
 
   return (
